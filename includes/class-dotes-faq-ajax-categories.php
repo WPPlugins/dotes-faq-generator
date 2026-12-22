@@ -32,7 +32,7 @@ class Dotes_FAQ_Ajax_Categories {
         check_ajax_referer('dotes_faq_admin_nonce', 'nonce');
         
         if (!current_user_can(Dotes_FAQ_Generator::capability())) {
-            wp_send_json_error(__('Permissão negada.', 'dotes-faq-generator'));
+            wp_send_json_error(__('Permission denied.', 'dotes-faq-generator'));
         }
         
         $category_id = isset($_POST['category_id']) ? absint($_POST['category_id']) : 0;
@@ -45,7 +45,7 @@ class Dotes_FAQ_Ajax_Categories {
         
         
         if (empty($name)) {
-            wp_send_json_error(__('Nome é obrigatório.', 'dotes-faq-generator'));
+            wp_send_json_error(__('Name is required.', 'dotes-faq-generator'));
         }
         
         // Use provided slug or generate from name
@@ -68,7 +68,7 @@ class Dotes_FAQ_Ajax_Categories {
             // Check again
             $table_exists = $wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $wpdb->esc_like($table))) === $table;
             if (!$table_exists) {
-                wp_send_json_error(__('Erro: Tabela não existe e não foi possível criar.', 'dotes-faq-generator'));
+                wp_send_json_error(__('Error: the table does not exist and could not be created.', 'dotes-faq-generator'));
             }
         }
         
@@ -105,7 +105,7 @@ class Dotes_FAQ_Ajax_Categories {
         if ($category_id > 0) {
             // Update existing category
             $result = $wpdb->update($table, $data, array('id' => $category_id));
-            $message = __('Categoria atualizada com sucesso!', 'dotes-faq-generator');
+            $message = __('Category updated successfully!', 'dotes-faq-generator');
         } else {
             // Create new category
             $max_order = $wpdb->get_var($wpdb->prepare('SELECT MAX(sort_order) FROM %i', $table));
@@ -115,7 +115,7 @@ class Dotes_FAQ_Ajax_Categories {
             
             $result = $wpdb->insert($table, $data);
             $category_id = $wpdb->insert_id;
-            $message = __('Categoria criada com sucesso!', 'dotes-faq-generator');
+            $message = __('Category created successfully!', 'dotes-faq-generator');
             
         }
         
@@ -130,7 +130,7 @@ class Dotes_FAQ_Ajax_Categories {
             ));
         } else {
             /* translators: %s: database error message */
-            wp_send_json_error(sprintf(__('Erro ao salvar categoria: %s', 'dotes-faq-generator'), $wpdb->last_error ?: __('Erro desconhecido', 'dotes-faq-generator')));
+            wp_send_json_error(sprintf(__('Error saving category: %s', 'dotes-faq-generator'), $wpdb->last_error ?: __('Unknown error', 'dotes-faq-generator')));
         }
     }
 
@@ -142,7 +142,7 @@ class Dotes_FAQ_Ajax_Categories {
         check_ajax_referer('dotes_faq_admin_nonce', 'nonce');
         
         if (!current_user_can(Dotes_FAQ_Generator::capability())) {
-            wp_send_json_error(__('Permissão negada.', 'dotes-faq-generator'));
+            wp_send_json_error(__('Permission denied.', 'dotes-faq-generator'));
         }
         
         global $wpdb;
@@ -173,11 +173,11 @@ class Dotes_FAQ_Ajax_Categories {
         
         if ($wpdb->last_error) {
             /* translators: %s: error message. */
-            wp_send_json_error(sprintf(__('Erro no banco de dados: %s', 'dotes-faq-generator'), $wpdb->last_error));
+            wp_send_json_error(sprintf(__('Database error: %s', 'dotes-faq-generator'), $wpdb->last_error));
         }
         
         if ($categories === false) {
-            wp_send_json_error(__('Erro ao buscar categorias', 'dotes-faq-generator'));
+            wp_send_json_error(__('Error loading categories', 'dotes-faq-generator'));
         }
         
         wp_send_json_success($categories);
@@ -190,7 +190,7 @@ class Dotes_FAQ_Ajax_Categories {
         check_ajax_referer('dotes_faq_admin_nonce', 'nonce');
         
         if (!current_user_can(Dotes_FAQ_Generator::capability())) {
-            wp_send_json_error(__('Permissão negada.', 'dotes-faq-generator'));
+            wp_send_json_error(__('Permission denied.', 'dotes-faq-generator'));
         }
         
         $category_id = isset($_POST['category_id']) ? absint($_POST['category_id']) : 0;
@@ -204,7 +204,7 @@ class Dotes_FAQ_Ajax_Categories {
         ));
         
         if ($faq_count > 0) {
-            wp_send_json_error(__('Não é possível excluir uma categoria que possui FAQs.', 'dotes-faq-generator'));
+            wp_send_json_error(__('A category that has FAQs cannot be deleted.', 'dotes-faq-generator'));
         }
         
         $result = $wpdb->delete(
@@ -214,9 +214,9 @@ class Dotes_FAQ_Ajax_Categories {
         );
         
         if ($result) {
-            wp_send_json_success(__('Categoria excluída com sucesso!', 'dotes-faq-generator'));
+            wp_send_json_success(__('Category deleted successfully!', 'dotes-faq-generator'));
         } else {
-            wp_send_json_error(__('Erro ao excluir categoria.', 'dotes-faq-generator'));
+            wp_send_json_error(__('Error deleting category.', 'dotes-faq-generator'));
         }
     }
 }

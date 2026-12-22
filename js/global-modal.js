@@ -72,15 +72,15 @@ jQuery(document).ready(function($) {
             
             var newQuestion = '<div class="faq-question-item" data-index="' + index + '">' +
                 '<div class="faq-question-header">' +
-                    '<h4>' + $('<div>').text(sprintf(__('Pergunta %d', 'dotes-faq-generator'), index + 1)).html() + '</h4>' +
+                    '<h4>' + $('<div>').text(sprintf(__('Question %d', 'dotes-faq-generator'), index + 1)).html() + '</h4>' +
                     '<button type="button" class="remove-question button-link-delete">' +
-                        '<i class="fas fa-times"></i> ' + $('<div>').text(__('Remover', 'dotes-faq-generator')).html() +
+                        '<i class="fas fa-times"></i> ' + $('<div>').text(__('Remove', 'dotes-faq-generator')).html() +
                     '</button>' +
                 '</div>' +
                 '<div class="faq-question-fields">' +
-                    '<label class="question-label">' + $('<div>').text(__('Pergunta:', 'dotes-faq-generator')).html() + ' <span style="color: red;">*</span></label>' +
+                    '<label class="question-label">' + $('<div>').text(__('Question:', 'dotes-faq-generator')).html() + ' <span style="color: red;">*</span></label>' +
                     '<input type="text" name="global_faq_questions[' + index + '][question]" class="large-text faq-question-input" required>' +
-                    '<label class="answer-label">' + $('<div>').text(__('Resposta:', 'dotes-faq-generator')).html() + ' <span style="color: red;">*</span></label>' +
+                    '<label class="answer-label">' + $('<div>').text(__('Answer:', 'dotes-faq-generator')).html() + ' <span style="color: red;">*</span></label>' +
                     '<div class="answer-editor-container">' +
                         '<textarea name="global_faq_questions[' + index + '][answer]" id="' + editorId + '" class="faq-answer-textarea" rows="6" required></textarea>' +
                     '</div>' +
@@ -132,7 +132,7 @@ jQuery(document).ready(function($) {
             
             // Renumber questions
             $('#global-faq-questions-container .faq-question-item').each(function(index) {
-                $(this).find('h4').text(sprintf(__('Pergunta %d', 'dotes-faq-generator'), index + 1));
+                $(this).find('h4').text(sprintf(__('Question %d', 'dotes-faq-generator'), index + 1));
             });
             
             // Hide remove buttons if only one question remains
@@ -151,11 +151,11 @@ jQuery(document).ready(function($) {
         initializeMultipleQuestions();
         
         if (context.is_editing_post) {
-            var postTitle = context.current_post_title || (context.current_post_type === 'page' ? __('esta página', 'dotes-faq-generator') : __('este post', 'dotes-faq-generator'));
-            $('#global-faq-modal .dotes-modal-header h3').text(sprintf(__('Criar FAQ para: %s', 'dotes-faq-generator'), postTitle));
+            var postTitle = context.current_post_title || (context.current_post_type === 'page' ? __('this page', 'dotes-faq-generator') : __('this post', 'dotes-faq-generator'));
+            $('#global-faq-modal .dotes-modal-header h3').text(sprintf(__('Create FAQ for: %s', 'dotes-faq-generator'), postTitle));
             $('#global-faq-modal .faq-insert-position-row').show();
         } else {
-            $('#global-faq-modal .dotes-modal-header h3').text(__('Criar nova FAQ', 'dotes-faq-generator'));
+            $('#global-faq-modal .dotes-modal-header h3').text(__('Create new FAQ', 'dotes-faq-generator'));
             $('#global-faq-modal .faq-insert-position-row').hide();
         }
     }
@@ -172,7 +172,7 @@ jQuery(document).ready(function($) {
             success: function(response) {
                 if (response.success) {
                     var select = $('#global_faq_category');
-                    select.empty().append('<option value="">Selecione uma categoria</option>');
+                    select.empty().append($('<option value="">').text(__('Select a category', 'dotes-faq-generator')));
                     
                     $.each(response.data, function(index, category) {
                         select.append($('<option>').val(category.id).text(category.name));
@@ -217,7 +217,7 @@ jQuery(document).ready(function($) {
         $container.find('input.faq-question-id').remove();
         $container.find('.faq-question-item:first input').val('');
         $container.find('.faq-question-item:first textarea').val('');
-        $container.find('.faq-question-item:first h4').text(sprintf(__('Pergunta %d', 'dotes-faq-generator'), 1));
+        $container.find('.faq-question-item:first h4').text(sprintf(__('Question %d', 'dotes-faq-generator'), 1));
         $('.remove-question').hide();
         
         // Clear title field
@@ -248,7 +248,7 @@ jQuery(document).ready(function($) {
         
         // Validate category
         if (!categoryId) {
-            showGlobalModalNotice(__('Escolha uma categoria para a FAQ.', 'dotes-faq-generator'), 'error', $modal);
+            showGlobalModalNotice(__('Choose a category for the FAQ.', 'dotes-faq-generator'), 'error', $modal);
             $('#global_faq_category').focus();
             return;
         }
@@ -268,14 +268,14 @@ jQuery(document).ready(function($) {
             
             // Validate question
             if (!question || question.trim() === '') {
-                showGlobalModalNotice(sprintf(__('Preencha a pergunta %d.', 'dotes-faq-generator'), index + 1), 'error', $modal);
+                showGlobalModalNotice(sprintf(__('Fill in question %d.', 'dotes-faq-generator'), index + 1), 'error', $modal);
                 $item.find('input[name*="[question]"]').focus();
                 hasErrors = true;
                 return false;
             }
             
             if (question.trim().length < 5) {
-                showGlobalModalNotice(sprintf(__('A pergunta %d precisa de pelo menos 5 caracteres.', 'dotes-faq-generator'), index + 1), 'error', $modal);
+                showGlobalModalNotice(sprintf(__('Question %d must be at least 5 characters long.', 'dotes-faq-generator'), index + 1), 'error', $modal);
                 $item.find('input[name*="[question]"]').focus();
                 hasErrors = true;
                 return false;
@@ -283,14 +283,14 @@ jQuery(document).ready(function($) {
             
             // Validate answer
             if (!answer || answer.trim() === '') {
-                showGlobalModalNotice(sprintf(__('Preencha a resposta %d.', 'dotes-faq-generator'), index + 1), 'error', $modal);
+                showGlobalModalNotice(sprintf(__('Fill in answer %d.', 'dotes-faq-generator'), index + 1), 'error', $modal);
                 $item.find('textarea[name*="[answer]"]').focus();
                 hasErrors = true;
                 return false;
             }
             
             if (answer.trim().length < 10) {
-                showGlobalModalNotice(sprintf(__('A resposta %d precisa de pelo menos 10 caracteres.', 'dotes-faq-generator'), index + 1), 'error', $modal);
+                showGlobalModalNotice(sprintf(__('Answer %d must be at least 10 characters long.', 'dotes-faq-generator'), index + 1), 'error', $modal);
                 $item.find('textarea[name*="[answer]"]').focus();
                 hasErrors = true;
                 return false;
@@ -313,7 +313,7 @@ jQuery(document).ready(function($) {
             data: formData,
             success: function(response) {
                 if (response.success) {
-                    showGlobalModalNotice(__('FAQ salva.', 'dotes-faq-generator'), 'success', $modal);
+                    showGlobalModalNotice(__('FAQ saved.', 'dotes-faq-generator'), 'success', $modal);
                     
                     // Se estamos no contexto do editor, inserir FAQ no post
                     if (context.is_editing_post) {
@@ -330,11 +330,11 @@ jQuery(document).ready(function($) {
                         $('.global-modal-close').first().trigger('click');
                     }, 1500);
                 } else {
-                    showGlobalModalNotice(sprintf(__('Erro ao salvar a FAQ: %s', 'dotes-faq-generator'), response.data), 'error', $modal);
+                    showGlobalModalNotice(sprintf(__('Error saving the FAQ: %s', 'dotes-faq-generator'), response.data), 'error', $modal);
                 }
             },
             error: function() {
-                showGlobalModalNotice(__('Erro de conexão. Tente de novo.', 'dotes-faq-generator'), 'error', $modal);
+                showGlobalModalNotice(__('Connection error. Please try again.', 'dotes-faq-generator'), 'error', $modal);
             }
         });
     });
@@ -402,7 +402,7 @@ jQuery(document).ready(function($) {
         // Show message about shortcode insertion
         if (position === 'shortcode') {
             // Create a temporary notification for shortcode info
-            var shortcodeInfo = sprintf(__('FAQ criada. Use o shortcode %s para mostrá-la onde quiser.', 'dotes-faq-generator'), '[dotes_faq id="' + faqId + '"]');
+            var shortcodeInfo = sprintf(__('FAQ created. Use the shortcode %s to show it wherever you want.', 'dotes-faq-generator'), '[dotes_faq id="' + faqId + '"]');
 
             
             // Show via WordPress admin notice if possible

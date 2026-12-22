@@ -28,11 +28,11 @@ class Dotes_FAQ_Backup {
      */
     public function ajax_export_data() {
         if (!current_user_can('manage_options')) {
-            wp_send_json_error(__('Sem permissão para exportar dados.', 'dotes-faq-generator'));
+            wp_send_json_error(__('You do not have permission to export data.', 'dotes-faq-generator'));
         }
         
         if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'] ?? '')), 'dotes_faq_admin_nonce')) {
-            wp_send_json_error(__('Token de segurança inválido.', 'dotes-faq-generator'));
+            wp_send_json_error(__('Invalid security token.', 'dotes-faq-generator'));
         }
         
         // jQuery sends the checkbox states as "true"/"false".
@@ -49,11 +49,11 @@ class Dotes_FAQ_Backup {
             $export_data = $this->generate_export_data($include);
             
             if (empty($export_data) || empty($export_data['data'])) {
-                wp_send_json_error(__('Nenhum dado encontrado para exportação.', 'dotes-faq-generator'));
+                wp_send_json_error(__('No data found to export.', 'dotes-faq-generator'));
             }
         } catch (Exception $e) {
             /* translators: %s: error message. */
-            wp_send_json_error(sprintf(__('Erro ao gerar dados de exportação: %s', 'dotes-faq-generator'), $e->getMessage()));
+            wp_send_json_error(sprintf(__('Error generating export data: %s', 'dotes-faq-generator'), $e->getMessage()));
         }
         
         // Gerar arquivo de download
@@ -62,7 +62,7 @@ class Dotes_FAQ_Backup {
         
         if (!$json_data) {
             /* translators: %s: error message. */
-            wp_send_json_error(sprintf(__('Erro ao converter dados para JSON: %s', 'dotes-faq-generator'), json_last_error_msg()));
+            wp_send_json_error(sprintf(__('Error converting data to JSON: %s', 'dotes-faq-generator'), json_last_error_msg()));
         }
         
         // Tentar diferentes abordagens para criar o arquivo
@@ -86,15 +86,15 @@ class Dotes_FAQ_Backup {
      */
     public function ajax_import_data() {
         if (!current_user_can('manage_options')) {
-            wp_send_json_error(__('Sem permissão para importar dados.', 'dotes-faq-generator'));
+            wp_send_json_error(__('You do not have permission to import data.', 'dotes-faq-generator'));
         }
         
         if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'] ?? '')), 'dotes_faq_admin_nonce')) {
-            wp_send_json_error(__('Token de segurança inválido.', 'dotes-faq-generator'));
+            wp_send_json_error(__('Invalid security token.', 'dotes-faq-generator'));
         }
         
         if (!isset($_FILES['import_file']['error'], $_FILES['import_file']['tmp_name']) || $_FILES['import_file']['error'] !== UPLOAD_ERR_OK || !is_uploaded_file($_FILES['import_file']['tmp_name'])) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-            wp_send_json_error(__('Arquivo não encontrado ou erro no upload.', 'dotes-faq-generator'));
+            wp_send_json_error(__('File not found or upload error.', 'dotes-faq-generator'));
         }
         
         $file = $_FILES['import_file']; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- uploaded file array: the name is only checked with wp_check_filetype() and tmp_name was validated with is_uploaded_file().
@@ -103,7 +103,7 @@ class Dotes_FAQ_Backup {
         // Validar tipo de arquivo. wp_check_filetype() only knows the upload MIME list, which
         // has no "json" entry, so the extension is checked directly (the content is validated below).
         if ('json' !== strtolower((string) pathinfo(sanitize_file_name((string) $file['name']), PATHINFO_EXTENSION))) {
-            wp_send_json_error(__('Apenas arquivos JSON são permitidos.', 'dotes-faq-generator'));
+            wp_send_json_error(__('Only JSON files are allowed.', 'dotes-faq-generator'));
         }
         
         // Ler conteúdo do arquivo
@@ -112,12 +112,12 @@ class Dotes_FAQ_Backup {
         
         if (json_last_error() !== JSON_ERROR_NONE) {
             /* translators: %s: value. */
-            wp_send_json_error(sprintf(__('Arquivo JSON inválido: %s', 'dotes-faq-generator'), json_last_error_msg()));
+            wp_send_json_error(sprintf(__('Invalid JSON file: %s', 'dotes-faq-generator'), json_last_error_msg()));
         }
         
         // Validar estrutura do backup
         if (!$this->validate_import_data($import_data)) {
-            wp_send_json_error(__('Estrutura do arquivo de backup inválida.', 'dotes-faq-generator'));
+            wp_send_json_error(__('Invalid backup file structure.', 'dotes-faq-generator'));
         }
         
         $result = $this->process_import_data($import_data, $mode);
@@ -212,7 +212,7 @@ class Dotes_FAQ_Backup {
         
         $result = [
             'success' => true,
-            'message' => __('Importação realizada com sucesso!', 'dotes-faq-generator'),
+            'message' => __('Import completed successfully!', 'dotes-faq-generator'),
             'imported' => [
                 'categories' => 0,
                 'groups' => 0,
@@ -312,7 +312,7 @@ class Dotes_FAQ_Backup {
             return [
                 'success' => false,
                 /* translators: %s: error message. */
-                'message' => sprintf(__('Erro durante a importação: %s', 'dotes-faq-generator'), $e->getMessage())
+                'message' => sprintf(__('Error during import: %s', 'dotes-faq-generator'), $e->getMessage())
             ];
         }
         

@@ -79,7 +79,7 @@ jQuery(document).ready(function($) {
         var systemInfo = systemInfoText();
 
         navigator.clipboard.writeText(systemInfo).then(function() {
-            alert(__('Informações copiadas.', 'dotes-faq-generator'));
+            alert(__('Information copied.', 'dotes-faq-generator'));
         }).catch(function() {
             var textArea = document.createElement('textarea');
             textArea.value = systemInfo;
@@ -87,7 +87,7 @@ jQuery(document).ready(function($) {
             textArea.select();
             document.execCommand('copy');
             document.body.removeChild(textArea);
-            alert(__('Informações copiadas.', 'dotes-faq-generator'));
+            alert(__('Information copied.', 'dotes-faq-generator'));
         });
     });
 
@@ -128,19 +128,19 @@ jQuery(document).ready(function($) {
                     document.body.removeChild(link);
 
                     // Show success message
-                    $progress.html(notice('success', '<strong>' + esc(__('Backup criado.', 'dotes-faq-generator')) + '</strong><br>' +
-                        esc(sprintf(__('Arquivo: %1$s (%2$s)', 'dotes-faq-generator'), response.data.filename, response.data.file_size)) + '<br>' +
-                        esc(sprintf(__('Itens: %d', 'dotes-faq-generator'), response.data.total_items))));
+                    $progress.html(notice('success', '<strong>' + esc(__('Backup created.', 'dotes-faq-generator')) + '</strong><br>' +
+                        esc(sprintf(__('File: %1$s (%2$s)', 'dotes-faq-generator'), response.data.filename, response.data.file_size)) + '<br>' +
+                        esc(sprintf(__('Items: %d', 'dotes-faq-generator'), response.data.total_items))));
 
                     setTimeout(function() {
                         $progress.hide();
                     }, 5000);
                 } else {
-                    $progress.html(notice('error', esc(sprintf(__('Erro: %s', 'dotes-faq-generator'), response.data))));
+                    $progress.html(notice('error', esc(sprintf(__('Error: %s', 'dotes-faq-generator'), response.data))));
                 }
             })
             .fail(function(xhr, status, error) {
-                $progress.html(notice('error', esc(sprintf(__('Falha na comunicação com o servidor (%s).', 'dotes-faq-generator'), status))));
+                $progress.html(notice('error', esc(sprintf(__('Could not communicate with the server (%s).', 'dotes-faq-generator'), status))));
             })
             .always(function() {
                 $btn.prop('disabled', false);
@@ -156,13 +156,13 @@ jQuery(document).ready(function($) {
         var mode = $('input[name="import_mode"]:checked').val();
 
         if (!file) {
-            alert(__('Selecione um arquivo para importar.', 'dotes-faq-generator'));
+            alert(__('Select a file to import.', 'dotes-faq-generator'));
             return;
         }
 
         // Confirmation for replace mode
         if (mode === 'replace') {
-            if (!confirm(__('O modo "Substituir" apaga as FAQs e categorias atuais e importa as do arquivo. Isso não pode ser desfeito. Continuar?', 'dotes-faq-generator'))) {
+            if (!confirm(__('"Replace" mode deletes the current FAQs and categories and imports the ones from the file. This cannot be undone. Continue?', 'dotes-faq-generator'))) {
                 return;
             }
         }
@@ -187,14 +187,14 @@ jQuery(document).ready(function($) {
                 if (response.success) {
                     var imported = response.data.imported;
                     var summary = '<div class="notice notice-success inline">' +
-                        '<p><strong>' + esc(__('Importação concluída.', 'dotes-faq-generator')) + '</strong></p>' +
+                        '<p><strong>' + esc(__('Import complete.', 'dotes-faq-generator')) + '</strong></p>' +
                         '<ul>' +
-                        '<li>' + esc(sprintf(__('Categorias: %d', 'dotes-faq-generator'), imported.categories)) + '</li>' +
+                        '<li>' + esc(sprintf(__('Categories: %d', 'dotes-faq-generator'), imported.categories)) + '</li>' +
                         '<li>' + esc(sprintf(__('FAQs: %d', 'dotes-faq-generator'), imported.groups)) + '</li>' +
-                        '<li>' + esc(sprintf(__('Perguntas: %d', 'dotes-faq-generator'), imported.items)) + '</li>' +
-                        '<li>' + esc(imported.settings ? __('Configurações: importadas', 'dotes-faq-generator') : __('Configurações: não incluídas', 'dotes-faq-generator')) + '</li>' +
+                        '<li>' + esc(sprintf(__('Questions: %d', 'dotes-faq-generator'), imported.items)) + '</li>' +
+                        '<li>' + esc(imported.settings ? __('Settings: imported', 'dotes-faq-generator') : __('Settings: not included', 'dotes-faq-generator')) + '</li>' +
                         '</ul>' +
-                        '<p><em>' + esc(__('Recarregue a página para ver os dados importados.', 'dotes-faq-generator')) + '</em></p>' +
+                        '<p><em>' + esc(__('Reload the page to see the imported data.', 'dotes-faq-generator')) + '</em></p>' +
                         '</div>';
                     $status.html(summary);
 
@@ -202,11 +202,11 @@ jQuery(document).ready(function($) {
                     $('#import_file').val('');
                     $btn.prop('disabled', true);
                 } else {
-                    $status.html(notice('error', esc(sprintf(__('Erro: %s', 'dotes-faq-generator'), response.data))));
+                    $status.html(notice('error', esc(sprintf(__('Error: %s', 'dotes-faq-generator'), response.data))));
                 }
             },
             error: function() {
-                $status.html(notice('error', esc(__('Falha na comunicação com o servidor.', 'dotes-faq-generator'))));
+                $status.html(notice('error', esc(__('Could not communicate with the server.', 'dotes-faq-generator'))));
             },
             complete: function() {
                 $btn.prop('disabled', false);

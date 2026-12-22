@@ -4,7 +4,7 @@ Tags: faq, accordion, faq schema, structured data, block
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.3
+Stable tag: 1.3.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -49,7 +49,7 @@ The vote buttons work on cached pages: when the security token printed in a cach
 
 When a visitor votes on a FAQ ("Was this answer helpful?"), the plugin stores the vote in your own database: FAQ ID, vote, date, user ID (logged-in users) and IP address, to block duplicate votes.
 
-* The visitor IP address is **anonymised** before it is stored (last IPv4 octet / last 80 bits of IPv6 set to zero). You can disable IP storage in **FAQ Generator > Geral**.
+* The visitor IP address is **anonymised** before it is stored (last IPv4 octet / last 80 bits of IPv6 set to zero). You can disable IP storage in **FAQ Generator > General**.
 * The plugin adds a suggested text to **Settings > Privacy** and registers a personal data exporter and eraser for the votes of registered users.
 * Backup files are kept in a protected folder and are only downloadable by administrators; they are deleted after download, and files older than 24 hours are removed whenever a new export is created.
 * The plugin does not track views and does not contact any external service. No data is sent to Dotes or any third party.
@@ -69,7 +69,7 @@ This plugin does not connect to any external service. Every request it makes goe
 
 = Does it add FAQ structured data? =
 
-Yes. When "Dados estruturados" is enabled (the default), a FAQPage JSON-LD block with the questions shown on the page is printed in the page head; with Dotes Auto Schema active it goes into its `@graph`. Since 2023 Google shows the FAQ rich result only for government and health sites, but the markup still describes the questions and answers to search engines and AI assistants. If another plugin already outputs FAQPage for the same page, return false from the `dotes_faq_output_schema` filter.
+Yes. When "Structured data" is enabled (the default), a FAQPage JSON-LD block with the questions shown on the page is printed in the page head; with Dotes Auto Schema active it goes into its `@graph`. Since 2023 Google shows the FAQ rich result only for government and health sites, but the markup still describes the questions and answers to search engines and AI assistants. If another plugin already outputs FAQPage for the same page, return false from the `dotes_faq_output_schema` filter.
 
 = What happens to my data when I delete the plugin? =
 
@@ -91,6 +91,12 @@ Yes, Dotes FAQ Generator Pro is a separate add-on: display rules (show a FAQ on 
 
 == Changelog ==
 
+= 1.3.4 =
+* Translations: all interface strings are now in English in the code, so the plugin can be translated into any language on translate.wordpress.org.
+* The question and answer placeholders, the category selector and the default categories created on install are now translatable.
+* The Portuguese (Brazil) translation is included in the plugin.
+* Tested with WordPress 7.2.
+
 = 1.3.3 =
 * Fixed: the admin notice shown when a database table cannot be created now includes the database error (it was cleared by the table check).
 
@@ -107,16 +113,16 @@ Yes, Dotes FAQ Generator Pro is a separate add-on: display rules (show a FAQ on 
 
 = 1.3.0 =
 * New settings screen: Dotes header, tabs with a fade, sticky save bar, settings grouped in sections and a "Pro" tab describing the add-on.
-* FAQ list: "Avaliações" column with the helpful / not helpful votes of each FAQ; the unused search and category filter above the table were removed.
+* FAQ list: "Votes" column with the helpful / not helpful votes of each FAQ; the unused search and category filter above the table were removed.
 * Fixed: importing a backup always failed ("only JSON files"); imported rows are now sanitized.
 * Fixed: on a new install the FAQPage data and the vote buttons stayed off while the settings showed them on; saving with no data no longer turns every option on.
 * Fixed: with two FAQs on a page each vote was sent twice, and in list mode votes and search did not work. The vote state of all questions is now checked in one request.
-* Fixed: the "Criar FAQ" modal of the post editor did not close; the status button of the FAQ list changed the questions instead of the FAQ; "Destaque", "Busca", "Abrir a primeira pergunta" and the secondary colour had no effect; the categories tab could load empty; saving a category could create it twice.
+* Fixed: the "Create FAQ" modal of the post editor did not close; the status button of the FAQ list changed the questions instead of the FAQ; "Featured", "Search", "Open the first question automatically" and the secondary colour had no effect; the categories tab could load empty; saving a category could create it twice.
 * Question icons are drawn with CSS (no Font Awesome needed on the site); the primary colour marks the open question and the keyboard focus.
 * The admin styles no longer change WordPress screens outside the plugin (post editor, terms, block toolbar).
 * The automatic title (first question) is no longer shown on the site; the post FAQs are inserted only in the main content.
 * The FAQ tools of the post editor are shown only to users who can create FAQs (filter `dotes_faq_capability`).
-* Removed: the "Ativar plugin" option (use the Plugins screen), the "performance indexes" panel (indexes are created on install) and unused AJAX actions.
+* Removed: the "Enable plugin" option (use the Plugins screen), the "performance indexes" panel (indexes are created on install) and unused AJAX actions.
 * Every admin text, including the scripts, is translatable.
 
 = 1.2.1 =

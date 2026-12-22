@@ -53,7 +53,7 @@ class Dotes_FAQ_Admin_Assets {
             DOTES_FAQ_GENERATOR_VERSION,
             true
         );
-        wp_set_script_translations('dotes-faq-admin-js', 'dotes-faq-generator');
+        wp_set_script_translations('dotes-faq-admin-js', 'dotes-faq-generator', dotes_faq_generator_script_translations_path());
         
         // Localize admin script
         wp_localize_script('dotes-faq-admin-js', 'dotesFaqAdmin', array(
@@ -161,7 +161,7 @@ class Dotes_FAQ_Admin_Assets {
             DOTES_FAQ_GENERATOR_VERSION,
             true
         );
-        wp_set_script_translations('dotes-faq-gutenberg', 'dotes-faq-generator');
+        wp_set_script_translations('dotes-faq-gutenberg', 'dotes-faq-generator', dotes_faq_generator_script_translations_path());
         
         wp_enqueue_style(
             'dotes-faq-gutenberg',
@@ -186,7 +186,7 @@ class Dotes_FAQ_Admin_Assets {
         
         echo '<button type="button" id="dotes-faq-classic-button" class="button">';
         echo '<span class="dashicons dashicons-editor-help" style="margin: 3px 4px 0 0;" aria-hidden="true"></span>';
-        echo esc_html__('Inserir FAQ', 'dotes-faq-generator');
+        echo esc_html__('Insert FAQ', 'dotes-faq-generator');
         echo '</button>';
     }
 }

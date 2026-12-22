@@ -59,10 +59,10 @@ class Dotes_FAQ_Settings {
             'secondary_color' => '#25d366',
             
             // Custom texts
-            'search_placeholder' => __('Buscar perguntas...', 'dotes-faq-generator'),
-            'no_results_text' => __('Nenhuma pergunta encontrada.', 'dotes-faq-generator'),
-            'helpful_text' => __('Esta resposta foi útil?', 'dotes-faq-generator'),
-            'thanks_text' => __('Obrigado pelo seu feedback!', 'dotes-faq-generator'),
+            'search_placeholder' => __('Search questions...', 'dotes-faq-generator'),
+            'no_results_text' => __('No questions found.', 'dotes-faq-generator'),
+            'helpful_text' => __('Was this answer helpful?', 'dotes-faq-generator'),
+            'thanks_text' => __('Thank you for your feedback!', 'dotes-faq-generator'),
         );
         
         /**

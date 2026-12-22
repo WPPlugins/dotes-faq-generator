@@ -1,0 +1,2242 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Dotes FAQ Generator 1.3.4\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/dotes-faq-generator\n"
+"POT-Creation-Date: 2026-11-21T13:14:23+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: Portuguese (Brazil)\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n > 1;\n"
+"X-Domain: dotes-faq-generator\n"
+"X-Generator: WP-CLI 2.12.0\n"
+
+#. Plugin Name of the plugin
+#: dotes-faq-generator.php includes/class-dotes-faq-post-metabox.php:144
+#: includes/class-dotes-faq-privacy.php:167
+#: includes/class-dotes-faq-privacy.php:181
+msgid "Dotes FAQ Generator"
+msgstr "Dotes FAQ Generator"
+
+#. Plugin URI of the plugin
+#: dotes-faq-generator.php
+msgid "https://dotes.com.br/plugins/dotes-faq-generator/"
+msgstr "https://dotes.com.br/plugins/dotes-faq-generator/"
+
+#. Description of the plugin
+#: dotes-faq-generator.php
+msgid ""
+"Create FAQ groups and show them as an accordion or open list with a block or "
+"shortcode, FAQPage structured data, \"was this helpful?\" votes and FAQs "
+"selected per post."
+msgstr ""
+"Crie grupos de FAQ e exiba-os como acordeão ou lista aberta com um bloco ou "
+"shortcode, dados estruturados FAQPage, votos \"isso foi útil?\" e FAQs "
+"selecionadas por post."
+
+#. Author of the plugin
+#: dotes-faq-generator.php includes/class-dotes-faq-admin-page.php:151
+msgid "Dotes"
+msgstr "Dotes"
+
+#. Author URI of the plugin
+#: dotes-faq-generator.php
+msgid "https://dotes.com.br/"
+msgstr "https://dotes.com.br/"
+
+#: database/schema.php:139 includes/class-dotes-faq-admin-page.php:34
+msgid "General"
+msgstr "Geral"
+
+#: database/schema.php:141
+msgid "General questions"
+msgstr "Perguntas gerais"
+
+#: database/schema.php:147 includes/class-dotes-faq-admin-page.php:38
+#: templates/admin/tab-suporte.php:13
+msgid "Support"
+msgstr "Suporte"
+
+#: database/schema.php:149
+msgid "Technical support questions"
+msgstr "Perguntas de suporte técnico"
+
+#: database/schema.php:155
+msgid "Sales"
+msgstr "Vendas"
+
+#: database/schema.php:157
+msgid "Questions about sales and pricing"
+msgstr "Perguntas sobre vendas e preços"
+
+#: database/schema.php:257
+msgid ""
+"Dotes FAQ Generator could not create its database tables, so FAQs cannot be "
+"saved. Please check that the database user can create tables, then deactivate"
+" and activate the plugin again."
+msgstr ""
+"O Dotes FAQ Generator não conseguiu criar as tabelas do banco de dados, por "
+"isso as FAQs não podem ser salvas. Verifique se o usuário do banco de dados "
+"tem permissão para criar tabelas e depois desative e ative o plugin "
+"novamente."
+
+#: dotes-faq-generator.php:242
+msgid "Accordion"
+msgstr "Acordeão"
+
+#: dotes-faq-generator.php:243
+msgid "Open list"
+msgstr "Lista aberta"
+
+#: includes/class-dotes-faq-admin-assets.php:189 js/gutenberg-faq-button.js:31
+msgid "Insert FAQ"
+msgstr "Inserir FAQ"
+
+#: includes/class-dotes-faq-admin-page.php:35
+msgid "FAQs"
+msgstr "FAQs"
+
+#: includes/class-dotes-faq-admin-page.php:36
+#: templates/admin/tab-suporte.php:96
+msgid "Categories"
+msgstr "Categorias"
+
+#: includes/class-dotes-faq-admin-page.php:37
+#: templates/admin/tab-pro-showcase.php:209
+msgid "Pro"
+msgstr "Pro"
+
+#: includes/class-dotes-faq-admin-page.php:73
+msgid "Save settings"
+msgstr "Salvar configurações"
+
+#: includes/class-dotes-faq-admin-page.php:106
+#: includes/class-dotes-faq-admin-page.php:107
+#: includes/class-dotes-faq-admin-page.php:155 js/gutenberg-faq-button.js:21
+msgid "FAQ Generator"
+msgstr "FAQ Generator"
+
+#: includes/class-dotes-faq-admin-page.php:156
+msgid "Frequently asked questions with FAQPage schema, votes and search"
+msgstr "Perguntas frequentes com schema FAQPage, votos e busca"
+
+#: includes/class-dotes-faq-admin-page.php:161
+msgid "Pro active"
+msgstr "Pro ativo"
+
+#: includes/class-dotes-faq-admin-page.php:163
+msgid "Activate Pro license"
+msgstr "Ativar licença Pro"
+
+#: includes/class-dotes-faq-admin-page.php:165
+msgid "Discover Pro"
+msgstr "Conhecer o Pro"
+
+#: includes/class-dotes-faq-ajax-categories.php:35
+#: includes/class-dotes-faq-ajax-categories.php:145
+#: includes/class-dotes-faq-ajax-categories.php:193
+#: includes/class-dotes-faq-ajax-groups.php:67
+#: includes/class-dotes-faq-ajax-groups.php:215
+#: includes/class-dotes-faq-ajax-groups.php:289
+#: includes/class-dotes-faq-ajax-groups.php:328
+#: includes/class-dotes-faq-ajax-items.php:33
+#: includes/class-dotes-faq-ajax-items.php:242
+#: includes/class-dotes-faq-ajax-save.php:88
+#: includes/class-dotes-faq-ajax-save.php:343
+msgid "Permission denied."
+msgstr "Permissão negada."
+
+#: includes/class-dotes-faq-ajax-categories.php:48
+msgid "Name is required."
+msgstr "Nome é obrigatório."
+
+#: includes/class-dotes-faq-ajax-categories.php:71
+msgid "Error: the table does not exist and could not be created."
+msgstr "Erro: Tabela não existe e não foi possível criar."
+
+#: includes/class-dotes-faq-ajax-categories.php:108
+msgid "Category updated successfully!"
+msgstr "Categoria atualizada com sucesso!"
+
+#: includes/class-dotes-faq-ajax-categories.php:118
+msgid "Category created successfully!"
+msgstr "Categoria criada com sucesso!"
+
+#. translators: %s: database error message
+#: includes/class-dotes-faq-ajax-categories.php:133
+#, php-format
+msgid "Error saving category: %s"
+msgstr "Erro ao salvar categoria: %s"
+
+#. translators: %s: database error message
+#: includes/class-dotes-faq-ajax-categories.php:133
+msgid "Unknown error"
+msgstr "Erro desconhecido"
+
+#. translators: %s: error message.
+#: includes/class-dotes-faq-ajax-categories.php:176
+#, php-format
+msgid "Database error: %s"
+msgstr "Erro no banco de dados: %s"
+
+#: includes/class-dotes-faq-ajax-categories.php:180
+msgid "Error loading categories"
+msgstr "Erro ao buscar categorias"
+
+#: includes/class-dotes-faq-ajax-categories.php:207
+msgid "A category that has FAQs cannot be deleted."
+msgstr "Não é possível excluir uma categoria que possui FAQs."
+
+#: includes/class-dotes-faq-ajax-categories.php:217
+msgid "Category deleted successfully!"
+msgstr "Categoria excluída com sucesso!"
+
+#: includes/class-dotes-faq-ajax-categories.php:219
+msgid "Error deleting category."
+msgstr "Erro ao excluir categoria."
+
+#: includes/class-dotes-faq-ajax-groups.php:34
+#: templates/admin/tab-suporte.php:20 js/block-faq.js:45
+msgid "FAQ"
+msgstr "FAQ"
+
+#: includes/class-dotes-faq-ajax-groups.php:35
+msgid "Title/Description"
+msgstr "Título/Descrição"
+
+#: includes/class-dotes-faq-ajax-groups.php:36
+msgid "Questions"
+msgstr "Perguntas"
+
+#: includes/class-dotes-faq-ajax-groups.php:37
+#: templates/admin/editor-modal.php:42 templates/admin/modal-faq.php:26
+#: js/block-faq.js:56
+msgid "Category"
+msgstr "Categoria"
+
+#: includes/class-dotes-faq-ajax-groups.php:38
+msgid "Status"
+msgstr "Status"
+
+#: includes/class-dotes-faq-ajax-groups.php:39
+msgid "Votes"
+msgstr "Avaliações"
+
+#: includes/class-dotes-faq-ajax-groups.php:55
+msgid "Actions"
+msgstr "Ações"
+
+#: includes/class-dotes-faq-ajax-groups.php:123
+msgid "Edit FAQ"
+msgstr "Editar FAQ"
+
+#: includes/class-dotes-faq-ajax-groups.php:124
+msgid "FAQ active: click to deactivate"
+msgstr "FAQ ativa: clique para desativar"
+
+#: includes/class-dotes-faq-ajax-groups.php:124
+msgid "FAQ inactive: click to activate"
+msgstr "FAQ inativa: clique para ativar"
+
+#: includes/class-dotes-faq-ajax-groups.php:125
+msgid "Delete FAQ"
+msgstr "Excluir FAQ"
+
+#: includes/class-dotes-faq-ajax-groups.php:137
+msgid "Untitled"
+msgstr "Sem título"
+
+#. translators: %d: number of questions.
+#: includes/class-dotes-faq-ajax-groups.php:152
+#: includes/class-dotes-faq-post-metabox.php:116
+#, php-format
+msgid "%d question"
+msgid_plural "%d questions"
+msgstr[0] "%d pergunta"
+msgstr[1] "%d perguntas"
+
+#: includes/class-dotes-faq-ajax-groups.php:160
+msgid "Active"
+msgstr "Ativa"
+
+#: includes/class-dotes-faq-ajax-groups.php:161
+msgid "Inactive"
+msgstr "Inativa"
+
+#. translators: 1: helpful votes, 2: not helpful votes, 3: share of helpful
+#. votes.
+#: includes/class-dotes-faq-ajax-groups.php:169
+#, php-format
+msgid "%1$d helpful, %2$d not helpful"
+msgstr "%1$d útil, %2$d não útil"
+
+#. translators: 1: helpful votes, 2: not helpful votes, 3: share of helpful
+#. votes.
+#: includes/class-dotes-faq-ajax-groups.php:169
+#, php-format
+msgid "%d%% helpful"
+msgstr "%d%% útil"
+
+#: includes/class-dotes-faq-ajax-groups.php:171
+msgid "No votes"
+msgstr "Sem votos"
+
+#: includes/class-dotes-faq-ajax-groups.php:221
+#: includes/class-dotes-faq-ajax-groups.php:295
+#: includes/class-dotes-faq-ajax-groups.php:334
+msgid "Invalid group ID."
+msgstr "ID do grupo inválido."
+
+#: includes/class-dotes-faq-ajax-groups.php:236
+msgid "Group not found."
+msgstr "Grupo não encontrado."
+
+#: includes/class-dotes-faq-ajax-groups.php:247
+msgid "No questions found in this group."
+msgstr "Nenhuma pergunta encontrada neste grupo."
+
+#: includes/class-dotes-faq-ajax-groups.php:309
+msgid "Error deleting FAQ."
+msgstr "Erro ao excluir FAQ."
+
+#: includes/class-dotes-faq-ajax-groups.php:318 js/admin.js:720
+msgid "FAQ deleted."
+msgstr "FAQ excluída."
+
+#: includes/class-dotes-faq-ajax-groups.php:342
+#: includes/class-dotes-faq-ajax-items.php:227
+#: includes/class-dotes-faq-ajax-items.php:314
+#: includes/class-dotes-faq-ajax-save.php:411
+#: includes/class-dotes-faq-shortcode.php:109
+msgid "FAQ not found."
+msgstr "FAQ não encontrada."
+
+#: includes/class-dotes-faq-ajax-groups.php:349
+msgid "Error updating status."
+msgstr "Erro ao atualizar status."
+
+#: includes/class-dotes-faq-ajax-items.php:39
+#: includes/class-dotes-faq-ajax-items.php:248
+msgid "FAQ ID not provided."
+msgstr "ID da FAQ não fornecido."
+
+#: includes/class-dotes-faq-ajax-items.php:47
+msgid "Category is required."
+msgstr "Categoria é obrigatória."
+
+#: includes/class-dotes-faq-ajax-items.php:54
+msgid "All questions and answers are required."
+msgstr "Todas as perguntas e respostas são obrigatórias."
+
+#: includes/class-dotes-faq-ajax-items.php:59
+#: includes/class-dotes-faq-ajax-save.php:366
+msgid "At least one question is required."
+msgstr "Pelo menos uma pergunta é obrigatória."
+
+#: includes/class-dotes-faq-ajax-items.php:139
+#: includes/class-dotes-faq-ajax-items.php:169
+msgid "FAQ updated successfully!"
+msgstr "FAQ atualizada com sucesso!"
+
+#: includes/class-dotes-faq-ajax-items.php:221
+msgid "FAQ converted to a group and updated successfully!"
+msgstr "FAQ convertida para grupo e atualizada com sucesso!"
+
+#: includes/class-dotes-faq-ajax-save.php:108
+msgid "Invalid data."
+msgstr "Dados inválidos."
+
+#: includes/class-dotes-faq-ajax-save.php:208
+msgid "FAQs updated successfully!"
+msgstr "FAQs atualizadas com sucesso!"
+
+#: includes/class-dotes-faq-ajax-save.php:380
+msgid "Error creating FAQ."
+msgstr "Erro ao criar FAQ."
+
+#: includes/class-dotes-faq-ajax-save.php:395
+msgid "FAQ created successfully!"
+msgstr "FAQ criada com sucesso!"
+
+#: includes/class-dotes-faq-ajax-save.php:403
+msgid "All fields are required."
+msgstr "Todos os campos são obrigatórios."
+
+#: includes/class-dotes-faq-ajax-save.php:447
+msgid "Error saving FAQ."
+msgstr "Erro ao salvar FAQ."
+
+#: includes/class-dotes-faq-ajax-save.php:459
+msgid "FAQ updated."
+msgstr "FAQ atualizada."
+
+#: includes/class-dotes-faq-ajax-save.php:459
+msgid "FAQ created."
+msgstr "FAQ criada."
+
+#: includes/class-dotes-faq-backup.php:31
+msgid "You do not have permission to export data."
+msgstr "Sem permissão para exportar dados."
+
+#: includes/class-dotes-faq-backup.php:35
+#: includes/class-dotes-faq-backup.php:93
+msgid "Invalid security token."
+msgstr "Token de segurança inválido."
+
+#: includes/class-dotes-faq-backup.php:52
+msgid "No data found to export."
+msgstr "Nenhum dado encontrado para exportação."
+
+#. translators: %s: error message.
+#: includes/class-dotes-faq-backup.php:56
+#, php-format
+msgid "Error generating export data: %s"
+msgstr "Erro ao gerar dados de exportação: %s"
+
+#. translators: %s: error message.
+#: includes/class-dotes-faq-backup.php:65
+#, php-format
+msgid "Error converting data to JSON: %s"
+msgstr "Erro ao converter dados para JSON: %s"
+
+#: includes/class-dotes-faq-backup.php:89
+msgid "You do not have permission to import data."
+msgstr "Sem permissão para importar dados."
+
+#: includes/class-dotes-faq-backup.php:97
+msgid "File not found or upload error."
+msgstr "Arquivo não encontrado ou erro no upload."
+
+#: includes/class-dotes-faq-backup.php:106
+msgid "Only JSON files are allowed."
+msgstr "Apenas arquivos JSON são permitidos."
+
+#. translators: %s: value.
+#: includes/class-dotes-faq-backup.php:115
+#, php-format
+msgid "Invalid JSON file: %s"
+msgstr "Arquivo JSON inválido: %s"
+
+#: includes/class-dotes-faq-backup.php:120
+msgid "Invalid backup file structure."
+msgstr "Estrutura do arquivo de backup inválida."
+
+#: includes/class-dotes-faq-backup.php:215
+msgid "Import completed successfully!"
+msgstr "Importação realizada com sucesso!"
+
+#. translators: %s: error message.
+#: includes/class-dotes-faq-backup.php:315
+#, php-format
+msgid "Error during import: %s"
+msgstr "Erro durante a importação: %s"
+
+#: includes/class-dotes-faq-editor-modal.php:111
+msgid "Are you sure you want to delete this FAQ?"
+msgstr "Tem certeza que deseja excluir esta FAQ?"
+
+#: includes/class-dotes-faq-editor-modal.php:112
+msgid "Saving..."
+msgstr "Salvando..."
+
+#: includes/class-dotes-faq-editor-modal.php:113
+msgid "Saved!"
+msgstr "Salvo!"
+
+#: includes/class-dotes-faq-editor-modal.php:114
+msgid "Error!"
+msgstr "Erro!"
+
+#: includes/class-dotes-faq-editor-modal.php:115
+msgid "Success!"
+msgstr "Sucesso!"
+
+#: includes/class-dotes-faq-editor-modal.php:116
+msgid "Loading..."
+msgstr "Carregando..."
+
+#: includes/class-dotes-faq-frontend-assets.php:96
+#: includes/class-dotes-faq-settings.php:63
+msgid "No questions found."
+msgstr "Nenhuma pergunta encontrada."
+
+#: includes/class-dotes-faq-frontend-assets.php:97
+#: includes/class-dotes-faq-settings.php:65
+msgid "Thank you for your feedback!"
+msgstr "Obrigado pelo seu feedback!"
+
+#: includes/class-dotes-faq-frontend-assets.php:98
+msgid "You already rated this FAQ as:"
+msgstr "Você já avaliou esta FAQ como:"
+
+#: includes/class-dotes-faq-frontend-assets.php:99
+msgid "Helpful"
+msgstr "Útil"
+
+#: includes/class-dotes-faq-frontend-assets.php:100
+msgid "Not helpful"
+msgstr "Não útil"
+
+#: includes/class-dotes-faq-frontend-assets.php:101
+#: includes/class-dotes-faq-renderer.php:329
+#: includes/class-dotes-faq-shortcode.php:202
+msgid "Yes"
+msgstr "Sim"
+
+#: includes/class-dotes-faq-frontend-assets.php:102
+#: includes/class-dotes-faq-renderer.php:332
+#: includes/class-dotes-faq-shortcode.php:203
+msgid "No"
+msgstr "Não"
+
+#: includes/class-dotes-faq-frontend-assets.php:103
+msgid "Your vote could not be saved. Please reload the page and try again."
+msgstr ""
+"Não foi possível registrar o seu voto. Recarregue a página e tente de novo."
+
+#: includes/class-dotes-faq-post-metabox.php:33
+msgid "Post FAQ"
+msgstr "FAQ do Post"
+
+#: includes/class-dotes-faq-post-metabox.php:61
+msgid "FAQs for this content"
+msgstr "FAQs deste conteúdo"
+
+#: includes/class-dotes-faq-post-metabox.php:69
+msgid "Insert the selected FAQs"
+msgstr "Inserir as FAQs escolhidas"
+
+#: includes/class-dotes-faq-post-metabox.php:71
+msgid ""
+"Shows the FAQs checked below in this content, with no block or shortcode "
+"needed."
+msgstr ""
+"Mostra as FAQs marcadas abaixo neste conteúdo, sem precisar de bloco ou "
+"shortcode."
+
+#: includes/class-dotes-faq-post-metabox.php:77
+msgid "Position:"
+msgstr "Posição:"
+
+#: includes/class-dotes-faq-post-metabox.php:80
+#: templates/admin/editor-modal.php:140
+msgid "Before the content"
+msgstr "Antes do conteúdo"
+
+#: includes/class-dotes-faq-post-metabox.php:81
+#: templates/admin/editor-modal.php:146 templates/admin/tab-pro-showcase.php:87
+msgid "After the content"
+msgstr "Depois do conteúdo"
+
+#. translators: %d: number of FAQs available.
+#: includes/class-dotes-faq-post-metabox.php:100
+#, php-format
+msgid "Choose FAQs (%d available)"
+msgid_plural "Choose FAQs (%d available)"
+msgstr[0] "Escolher FAQs (%d disponível)"
+msgstr[1] "Escolher FAQs (%d disponíveis)"
+
+#: includes/class-dotes-faq-post-metabox.php:130
+msgid "Selected:"
+msgstr "Escolhidas:"
+
+#: includes/class-dotes-faq-post-metabox.php:137
+msgid "No FAQs available"
+msgstr "Nenhuma FAQ disponível"
+
+#: includes/class-dotes-faq-privacy.php:152
+msgid ""
+"When a visitor votes on a FAQ (\"Was this answer helpful?\"), Dotes FAQ "
+"Generator stores the vote in the site database: the FAQ ID, the vote, the "
+"date, the logged-in user ID (if any) and the visitor IP address."
+msgstr ""
+"Quando um visitante vota numa FAQ (\"Esta resposta foi útil?\"), o Dotes FAQ "
+"Generator guarda o voto no banco de dados do site: o ID da FAQ, o voto, a "
+"data, o ID do usuário logado (se houver) e o endereço IP do visitante."
+
+#: includes/class-dotes-faq-privacy.php:153
+msgid ""
+"By default the visitor IP address is anonymised before it is stored (the last"
+" octet of IPv4 addresses and the last 80 bits of IPv6 addresses are set to "
+"zero). Site administrators can disable IP collection entirely in the plugin "
+"settings."
+msgstr ""
+"Por padrão, o endereço IP do visitante é anonimizado antes de ser guardado (o"
+" último octeto dos endereços IPv4 e os últimos 80 bits dos endereços IPv6 são"
+" zerados). Os administradores do site podem desligar totalmente a coleta de "
+"IP nas configurações do plugin."
+
+#: includes/class-dotes-faq-privacy.php:154
+msgid ""
+"This data is used only to prevent duplicate votes and to count them. It is "
+"not sent to any third party. Registered users can request an export or "
+"erasure of their data through the WordPress privacy tools."
+msgstr ""
+"Esses dados são usados só para evitar votos duplicados e para contá-los. Não "
+"são enviados a terceiros. Usuários cadastrados podem pedir a exportação ou o "
+"apagamento dos seus dados pelas ferramentas de privacidade do WordPress."
+
+#: includes/class-dotes-faq-privacy.php:224
+msgid "FAQ votes"
+msgstr "Votos das FAQs"
+
+#: includes/class-dotes-faq-privacy.php:227
+msgid "FAQ ID"
+msgstr "ID da FAQ"
+
+#: includes/class-dotes-faq-privacy.php:228
+msgid "Vote"
+msgstr "Voto"
+
+#: includes/class-dotes-faq-privacy.php:229
+msgid "IP address"
+msgstr "Endereço IP"
+
+#: includes/class-dotes-faq-privacy.php:230
+msgid "Date"
+msgstr "Data"
+
+#: includes/class-dotes-faq-private-files.php:105
+msgid "Could not create the protected storage directory."
+msgstr "Não foi possível criar a pasta protegida."
+
+#: includes/class-dotes-faq-private-files.php:112
+msgid "Could not write the file."
+msgstr "Não foi possível gravar o arquivo."
+
+#: includes/class-dotes-faq-private-files.php:144
+msgid "You are not allowed to download this file."
+msgstr "Você não tem permissão para baixar este arquivo."
+
+#: includes/class-dotes-faq-private-files.php:151
+msgid "Invalid file."
+msgstr "Arquivo inválido."
+
+#: includes/class-dotes-faq-private-files.php:157
+#: includes/class-dotes-faq-private-files.php:163
+msgid "File not found."
+msgstr "Arquivo não encontrado."
+
+#: includes/class-dotes-faq-renderer.php:326
+#: includes/class-dotes-faq-settings.php:64
+#: includes/class-dotes-faq-shortcode.php:201
+msgid "Was this answer helpful?"
+msgstr "Esta resposta foi útil?"
+
+#: includes/class-dotes-faq-settings.php:62
+msgid "Search questions..."
+msgstr "Buscar perguntas..."
+
+#: includes/class-dotes-faq-shortcode.php:160
+msgid "Search FAQ..."
+msgstr "Pesquisar FAQ..."
+
+#: includes/class-dotes-faq-shortcode.php:185
+#: templates/admin/editor-modal.php:116 templates/admin/modal-faq.php:83
+msgid "Featured"
+msgstr "Destaque"
+
+#: includes/class-dotes-faq-votes.php:43 includes/class-dotes-faq-votes.php:169
+msgid "Invalid parameters."
+msgstr "Parâmetros inválidos."
+
+#: includes/class-dotes-faq-votes.php:49
+msgid "Question not found."
+msgstr "Pergunta não encontrada."
+
+#: includes/class-dotes-faq-votes.php:68
+msgid "You have already rated this question."
+msgstr "Você já avaliou esta pergunta."
+
+#: includes/class-dotes-faq-votes.php:118
+msgid "Vote recorded."
+msgstr "Voto registrado."
+
+#: includes/class-dotes-faq-votes.php:153
+msgid "Invalid request."
+msgstr "Requisição inválida."
+
+#: templates/admin/editor-display-mode.php:13 js/block-faq.js:76
+msgid "Display mode"
+msgstr "Modo de exibição"
+
+#: templates/admin/editor-display-mode.php:16 js/block-faq.js:29
+msgid "Default (plugin settings)"
+msgstr "Padrão das configurações"
+
+#: templates/admin/editor-display-mode.php:21
+msgid ""
+"How this FAQ appears on the site. The shortcode's toggle attribute and the "
+"block can also choose the mode."
+msgstr ""
+"Como esta FAQ aparece no site. O atributo toggle do shortcode e o bloco "
+"também podem escolher o modo."
+
+#: templates/admin/editor-modal.php:16 templates/admin/editor-modal.php:24
+#: js/global-modal.js:158
+msgid "Create new FAQ"
+msgstr "Criar nova FAQ"
+
+#: templates/admin/editor-modal.php:45 templates/admin/modal-faq.php:29
+#: js/admin.js:1233 js/global-modal.js:175
+msgid "Select a category"
+msgstr "Selecione uma categoria"
+
+#: templates/admin/editor-modal.php:48 templates/admin/modal-faq.php:31
+msgid "Category the FAQ will be organized under."
+msgstr "Categoria onde a FAQ será organizada."
+
+#: templates/admin/editor-modal.php:53 templates/admin/modal-faq.php:36
+msgid "FAQ title"
+msgstr "Título da FAQ"
+
+#: templates/admin/editor-modal.php:55 templates/admin/modal-faq.php:38
+msgid "Optional"
+msgstr "Opcional"
+
+#: templates/admin/editor-modal.php:56 templates/admin/modal-faq.php:39
+msgid "Shown above the questions. If left blank, no title is displayed."
+msgstr "Aparece acima das perguntas. Em branco, nenhum título é exibido."
+
+#: templates/admin/editor-modal.php:62 templates/admin/modal-faq.php:45
+msgid "Questions and answers"
+msgstr "Perguntas e respostas"
+
+#: templates/admin/editor-modal.php:68 templates/admin/editor-modal.php:89
+#: templates/admin/modal-faq.php:57 js/admin.js:868 js/admin.js:1333
+#: js/global-modal.js:81
+msgid "Question:"
+msgstr "Pergunta:"
+
+#: templates/admin/editor-modal.php:71 templates/admin/editor-modal.php:92
+#: templates/admin/modal-faq.php:60 js/admin.js:871 js/admin.js:1336
+#: js/global-modal.js:83
+msgid "Answer:"
+msgstr "Resposta:"
+
+#: templates/admin/editor-modal.php:83 templates/admin/modal-faq.php:51
+msgid "Question 1"
+msgstr "Pergunta 1"
+
+#: templates/admin/editor-modal.php:85 templates/admin/modal-faq.php:53
+#: js/admin.js:859 js/admin.js:1324 js/global-modal.js:77
+msgid "Remove"
+msgstr "Remover"
+
+#: templates/admin/editor-modal.php:102 templates/admin/modal-faq.php:70
+msgid "Add question"
+msgstr "Adicionar pergunta"
+
+#: templates/admin/editor-modal.php:107 templates/admin/modal-faq.php:75
+msgid "Group questions on the same topic, up to 10 per FAQ."
+msgstr "Reúna perguntas do mesmo assunto, até 10 por FAQ."
+
+#: templates/admin/editor-modal.php:121 templates/admin/modal-faq.php:88
+msgid "Mark as featured FAQ"
+msgstr "Marcar como FAQ em destaque"
+
+#: templates/admin/editor-modal.php:123 templates/admin/modal-faq.php:90
+msgid ""
+"Shown first in listings, with the \"Featured\" badge, and in the shortcode "
+"with featured=\"true\"."
+msgstr ""
+"Aparece primeiro nas listagens, com o selo \"Destaque\", e no shortcode com "
+"featured=\"true\"."
+
+#: templates/admin/editor-modal.php:131
+msgid "Insert into content"
+msgstr "Inserir no conteúdo"
+
+#: templates/admin/editor-modal.php:152
+msgid "Before and after"
+msgstr "Antes e depois"
+
+#: templates/admin/editor-modal.php:158
+msgid "Do not insert (only show the shortcode)"
+msgstr "Não inserir (só mostrar o shortcode)"
+
+#: templates/admin/editor-modal.php:165
+msgid "Where the new FAQ's shortcode is placed in the post being edited."
+msgstr ""
+"Onde o shortcode da nova FAQ é colocado no post que está sendo editado."
+
+#: templates/admin/editor-modal.php:180 templates/admin/modal-faq.php:111
+#: js/admin.js:1212
+msgid "Save FAQ"
+msgstr "Salvar FAQ"
+
+#: templates/admin/editor-modal.php:183 templates/admin/modal-category.php:98
+#: templates/admin/modal-faq.php:114
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: templates/admin/modal-category.php:16
+msgid "New Category"
+msgstr "Nova Categoria"
+
+#: templates/admin/modal-category.php:17
+msgid "×"
+msgstr "×"
+
+#: templates/admin/modal-category.php:29
+msgid "Category name *"
+msgstr "Nome da Categoria *"
+
+#: templates/admin/modal-category.php:34
+msgid "Category name shown to users."
+msgstr "Nome da categoria que será exibido para os usuários."
+
+#: templates/admin/modal-category.php:42
+msgid "Slug"
+msgstr "Slug"
+
+#: templates/admin/modal-category.php:47
+msgid "Friendly URL (generated automatically if empty)."
+msgstr "URL amigável (será gerado automaticamente se vazio)."
+
+#: templates/admin/modal-category.php:55
+msgid "Description"
+msgstr "Descrição"
+
+#: templates/admin/modal-category.php:60
+msgid "Optional category description."
+msgstr "Descrição opcional da categoria."
+
+#: templates/admin/modal-category.php:68
+msgid "Icon"
+msgstr "Ícone"
+
+#: templates/admin/modal-category.php:72
+msgid "fas fa-question-circle"
+msgstr "fas fa-question-circle"
+
+#: templates/admin/modal-category.php:73
+msgid "Font Awesome icon class (e.g. fas fa-question-circle)."
+msgstr "Classe do ícone FontAwesome (ex: fas fa-question-circle)."
+
+#: templates/admin/modal-category.php:81
+msgid "Color"
+msgstr "Cor"
+
+#: templates/admin/modal-category.php:86
+msgid "Category color for visual identification."
+msgstr "Cor da categoria para identificação visual."
+
+#: templates/admin/modal-category.php:95
+msgid "Save Category"
+msgstr "Salvar Categoria"
+
+#: templates/admin/modal-faq.php:16 js/admin.js:997
+msgid "New FAQ"
+msgstr "Nova FAQ"
+
+#: templates/admin/modal-faq.php:17
+msgid "Close"
+msgstr "Fechar"
+
+#: templates/admin/tab-categorias.php:12
+msgid "Manage categories"
+msgstr "Gerenciar Categorias"
+
+#: templates/admin/tab-categorias.php:17
+msgid "Add new category"
+msgstr "Adicionar Nova Categoria"
+
+#: templates/admin/tab-faq.php:15
+msgid "Add new FAQ"
+msgstr "Adicionar Nova FAQ"
+
+#: templates/admin/tab-faq.php:18
+msgid ""
+"Each FAQ holds up to 10 questions. Show it on the site with the \"FAQ "
+"(Dotes)\" block, the shortcode [dotes_faq id=\"10\"] (the number in the "
+"\"FAQ\" column) or the \"Post FAQ\" box."
+msgstr ""
+"Cada FAQ reúne até 10 perguntas. Mostre no site pelo bloco \"FAQ (Dotes)\", "
+"pelo shortcode [dotes_faq id=\"10\"] (o número da coluna \"FAQ\") ou pela "
+"caixa \"FAQ do Post\"."
+
+#: templates/admin/tab-geral.php:18
+msgid ""
+"How FAQs appear on the site. Each FAQ can have its own display mode in the "
+"editor; the setting here applies to the rest."
+msgstr ""
+"Como as FAQs aparecem no site. Cada FAQ pode ter o próprio modo de exibição "
+"no editor; o que estiver aqui vale para as demais."
+
+#: templates/admin/tab-geral.php:21
+msgid "Display"
+msgstr "Exibição"
+
+#: templates/admin/tab-geral.php:24
+msgid "Default display mode"
+msgstr "Modo de exibição padrão"
+
+#: templates/admin/tab-geral.php:31
+msgid "Accordion: opens one question at a time. List: all answers are visible."
+msgstr ""
+"Acordeão: abre uma pergunta por vez. Lista: todas as respostas ficam "
+"visíveis."
+
+#: templates/admin/tab-geral.php:35
+msgid "First question"
+msgstr "Primeira pergunta"
+
+#: templates/admin/tab-geral.php:38
+msgid "Open the first question automatically"
+msgstr "Abrir a primeira pergunta automaticamente"
+
+#: templates/admin/tab-geral.php:39
+msgid "Accordion mode only."
+msgstr "Só no modo acordeão."
+
+#: templates/admin/tab-geral.php:43
+msgid "Search"
+msgstr "Busca"
+
+#: templates/admin/tab-geral.php:46
+msgid "Show the search field in FAQ listings"
+msgstr "Mostrar o campo de busca nas listagens de FAQs"
+
+#: templates/admin/tab-geral.php:47
+msgid ""
+"Listings by category or of all FAQs ([dotes_faq] without \"id\"). The "
+"search=\"false\" attribute hides the field in a specific listing."
+msgstr ""
+"Listagens por categoria ou de todas as FAQs ([dotes_faq] sem \"id\"). O "
+"atributo search=\"false\" esconde o campo numa listagem específica."
+
+#: templates/admin/tab-geral.php:51
+msgid "Feedback"
+msgstr "Avaliação"
+
+#: templates/admin/tab-geral.php:54
+msgid "Show \"Was this answer helpful?\" with Yes and No buttons"
+msgstr "Mostrar \"Esta resposta foi útil?\" com os botões Sim e Não"
+
+#: templates/admin/tab-geral.php:58
+msgid "Listing limit"
+msgstr "Limite das listagens"
+
+#: templates/admin/tab-geral.php:61
+msgid ""
+"How many questions a listing by category or of all FAQs shows when the "
+"\"limit\" attribute is not set."
+msgstr ""
+"Quantas perguntas uma listagem por categoria ou de todas as FAQs mostra, "
+"quando o atributo \"limit\" não é informado."
+
+#: templates/admin/tab-geral.php:68
+msgid "SEO and privacy"
+msgstr "SEO e privacidade"
+
+#: templates/admin/tab-geral.php:69
+msgid ""
+"The FAQPage schema describes questions and answers for search engines and AI "
+"assistants. Since 2023 Google shows the FAQ rich result only for government "
+"and health websites, but the schema still helps them understand the content. "
+"With Dotes Auto Schema active, the FAQPage is added to its graph."
+msgstr ""
+"O schema FAQPage descreve perguntas e respostas para buscadores e assistentes"
+" de IA. Desde 2023 o Google mostra o resultado de FAQ em destaque só para "
+"sites governamentais e de saúde, mas o schema continua ajudando a entender o "
+"conteúdo. Com o Dotes Auto Schema ativo, o FAQPage entra no grafo dele."
+
+#: templates/admin/tab-geral.php:72
+msgid "Structured data"
+msgstr "Dados estruturados"
+
+#: templates/admin/tab-geral.php:75
+msgid "Generate the FAQPage schema (JSON-LD) on pages with FAQs"
+msgstr "Gerar o schema FAQPage (JSON-LD) nas páginas com FAQs"
+
+#: templates/admin/tab-geral.php:79
+msgid "Visitor IP"
+msgstr "IP dos visitantes"
+
+#: templates/admin/tab-geral.php:82
+msgid "Store anonymized (recommended)"
+msgstr "Guardar anonimizado (recomendado)"
+
+#: templates/admin/tab-geral.php:83
+msgid "Do not store"
+msgstr "Não guardar"
+
+#: templates/admin/tab-geral.php:85
+msgid ""
+"Anonymized: the last block of the IPv4 address (or the last 80 bits of IPv6) "
+"is set to zero. It is used to prevent repeated votes. With \"Do not store\", "
+"only logged-in users are prevented from voting twice."
+msgstr ""
+"Anonimizado: o último bloco do IPv4 (ou os últimos 80 bits do IPv6) é zerado."
+" Serve para impedir votos repetidos. Com \"Não guardar\", só usuários logados"
+" ficam impedidos de votar duas vezes."
+
+#: templates/admin/tab-geral.php:92
+msgid "Appearance"
+msgstr "Aparência"
+
+#: templates/admin/tab-geral.php:95
+msgid "Primary color"
+msgstr "Cor primária"
+
+#: templates/admin/tab-geral.php:98
+msgid "Open question, icons, keyboard focus and feedback buttons."
+msgstr "Pergunta aberta, ícones, foco do teclado e botões de avaliação."
+
+#: templates/admin/tab-geral.php:102
+msgid "Secondary color"
+msgstr "Cor secundária"
+
+#: templates/admin/tab-geral.php:105
+msgid "Hover color for questions and the \"Featured\" badge."
+msgstr "Tom ao passar o mouse sobre as perguntas e selo \"Destaque\"."
+
+#: templates/admin/tab-geral.php:109
+msgid "Custom CSS"
+msgstr "CSS personalizado"
+
+#: templates/admin/tab-geral.php:111
+msgid ""
+"Use WordPress Additional CSS (Appearance > Customize > Additional CSS, or "
+"Styles in the site editor). FAQs use classes that start with .dotes-faq-."
+msgstr ""
+"Use o CSS adicional do WordPress (Aparência > Personalizar > CSS adicional, "
+"ou Estilos no editor do site). As FAQs usam classes que começam com .dotes-"
+"faq-."
+
+#: templates/admin/tab-geral.php:118
+msgid "Texts"
+msgstr "Textos"
+
+#: templates/admin/tab-geral.php:121
+msgid "Search field"
+msgstr "Campo de busca"
+
+#: templates/admin/tab-geral.php:125
+msgid "Search with no results"
+msgstr "Busca sem resultados"
+
+#: templates/admin/tab-geral.php:129
+msgid "Feedback question"
+msgstr "Pergunta da avaliação"
+
+#: templates/admin/tab-geral.php:133
+msgid "Thank-you message after voting"
+msgstr "Agradecimento após o voto"
+
+#: templates/admin/tab-pro-showcase.php:17
+msgid "Example with sample data"
+msgstr "Exemplo com dados fictícios"
+
+#: templates/admin/tab-pro-showcase.php:24
+#: templates/admin/tab-pro-showcase.php:163
+msgid "How long does delivery take?"
+msgstr "Qual o prazo de entrega?"
+
+#: templates/admin/tab-pro-showcase.php:25
+#: templates/admin/tab-pro-showcase.php:169
+msgid "Can I exchange the size?"
+msgstr "Posso trocar o tamanho?"
+
+#: templates/admin/tab-pro-showcase.php:26
+msgid "What payment methods are available?"
+msgstr "Quais as formas de pagamento?"
+
+#: templates/admin/tab-pro-showcase.php:27
+#: templates/admin/tab-pro-showcase.php:170
+msgid "Is shipping free?"
+msgstr "O frete é grátis?"
+
+#: templates/admin/tab-pro-showcase.php:31
+msgid "Unlimited FAQs and categories"
+msgstr "FAQs e categorias sem limite"
+
+#: templates/admin/tab-pro-showcase.php:32
+msgid "Block, shortcode and insertion from the editor"
+msgstr "Bloco, shortcode e inserção pelo editor"
+
+#: templates/admin/tab-pro-showcase.php:33
+msgid "Accordion and list modes"
+msgstr "Modos acordeão e lista"
+
+#: templates/admin/tab-pro-showcase.php:34
+msgid "FAQPage schema (and Auto Schema integration)"
+msgstr "Schema FAQPage (e integração com o Auto Schema)"
+
+#: templates/admin/tab-pro-showcase.php:35
+msgid "Search and \"was this helpful?\" votes"
+msgstr "Busca e votos \"foi útil?\""
+
+#: templates/admin/tab-pro-showcase.php:36
+msgid "Export and import"
+msgstr "Exportar e importar"
+
+#: templates/admin/tab-pro-showcase.php:37
+msgid "Automatic display rules"
+msgstr "Regras de exibição automática"
+
+#: templates/admin/tab-pro-showcase.php:38
+#: templates/admin/tab-pro-showcase.php:178
+msgid "FAQs by category and tag"
+msgstr "FAQs por categoria e tag"
+
+#: templates/admin/tab-pro-showcase.php:39
+msgid "Analytics: most viewed questions, satisfaction and traffic sources"
+msgstr "Analytics: perguntas mais vistas, satisfação e origem"
+
+#: templates/admin/tab-pro-showcase.php:40
+msgid "Per-FAQ styling: colors, fonts, spacing and icons"
+msgstr "Estilo por FAQ: cores, fontes, espaçamento e ícones"
+
+#: templates/admin/tab-pro-showcase.php:41
+msgid "Blocks and tabs modes"
+msgstr "Modos blocos e abas"
+
+#: templates/admin/tab-pro-showcase.php:42
+msgid "FAQs in custom post types and a \"FAQs in this post\" tab"
+msgstr "FAQs em tipos de conteúdo personalizados e aba \"FAQs neste post\""
+
+#: templates/admin/tab-pro-showcase.php:48
+msgid "FAQ Generator Pro"
+msgstr "FAQ Generator Pro"
+
+#: templates/admin/tab-pro-showcase.php:49
+msgid "Your FAQs working on their own, across the whole site."
+msgstr "Suas FAQs trabalhando sozinhas, em todo o site."
+
+#: templates/admin/tab-pro-showcase.php:50
+msgid ""
+"Add them once, show them where it matters and find out which answers solve "
+"your visitors' questions. No more pasting shortcodes post by post."
+msgstr ""
+"Cadastre uma vez, mostre onde importa e descubra quais respostas resolvem a "
+"dúvida do visitante. Sem colar shortcode post por post."
+
+#: templates/admin/tab-pro-showcase.php:54
+msgid "FAQ Generator Pro is installed, but the license is not active."
+msgstr "O FAQ Generator Pro está instalado, mas a licença não está ativa."
+
+#: templates/admin/tab-pro-showcase.php:55
+msgid "Activate license"
+msgstr "Ativar licença"
+
+#: templates/admin/tab-pro-showcase.php:59
+#: templates/admin/tab-pro-showcase.php:237
+msgid "Discover FAQ Generator Pro"
+msgstr "Conhecer o FAQ Generator Pro"
+
+#: templates/admin/tab-pro-showcase.php:60
+msgid "Compare Free and Pro"
+msgstr "Comparar grátis e Pro"
+
+#: templates/admin/tab-pro-showcase.php:65
+msgid "An add-on for the plugin you already use"
+msgstr "Add-on do plugin que você já usa"
+
+#: templates/admin/tab-pro-showcase.php:66
+msgid "Your FAQs and settings stay as they are"
+msgstr "Suas FAQs e configurações continuam como estão"
+
+#: templates/admin/tab-pro-showcase.php:67
+msgid "No migration: activate it and it just works"
+msgstr "Sem migração: ativou, está funcionando"
+
+#: templates/admin/tab-pro-showcase.php:74
+msgid "Display rules"
+msgstr "Regras de exibição"
+
+#: templates/admin/tab-pro-showcase.php:75
+msgid "One FAQ, hundreds of pages, zero manual work"
+msgstr "Uma FAQ, centenas de páginas, zero trabalho manual"
+
+#: templates/admin/tab-pro-showcase.php:77
+msgid ""
+"Choose where the FAQ appears: entire site, post type, category, post, "
+"WooCommerce product or URL."
+msgstr ""
+"Diga onde a FAQ aparece: site inteiro, tipo de conteúdo, categoria, post, "
+"produto do WooCommerce ou URL."
+
+#: templates/admin/tab-pro-showcase.php:78
+msgid "Exceptions are just as easy (e.g. everywhere except checkout)."
+msgstr "Exceções com a mesma facilidade (ex.: menos no checkout)."
+
+#: templates/admin/tab-pro-showcase.php:79
+msgid "Before or after the content, and the schema comes along."
+msgstr "Antes ou depois do conteúdo, e o schema acompanha."
+
+#: templates/admin/tab-pro-showcase.php:85
+msgid "FAQ \"Shipping and delivery\" › Automatic display"
+msgstr "FAQ \"Frete e entregas\" › Exibição automática"
+
+#: templates/admin/tab-pro-showcase.php:87
+msgid "Show on"
+msgstr "Mostrar em"
+
+#: templates/admin/tab-pro-showcase.php:88
+msgid "Products in category"
+msgstr "Produtos da categoria"
+
+#: templates/admin/tab-pro-showcase.php:88
+msgid "Shoes"
+msgstr "Calçados"
+
+#: templates/admin/tab-pro-showcase.php:89
+msgid "Posts in category"
+msgstr "Posts da categoria"
+
+#: templates/admin/tab-pro-showcase.php:89
+msgid "Size guide"
+msgstr "Guia de tamanhos"
+
+#: templates/admin/tab-pro-showcase.php:90
+msgid "Except"
+msgstr "Exceto"
+
+#: templates/admin/tab-pro-showcase.php:91
+msgid "URL"
+msgstr "URL"
+
+#: templates/admin/tab-pro-showcase.php:92
+msgid "Shown on 214 pages"
+msgstr "Aparece em 214 páginas"
+
+#: templates/admin/tab-pro-showcase.php:101
+msgid "Analytics"
+msgstr "Analytics"
+
+#: templates/admin/tab-pro-showcase.php:102
+msgid "Find out which answers help and which ones confuse"
+msgstr "Saiba quais respostas resolvem e quais confundem"
+
+#: templates/admin/tab-pro-showcase.php:104
+msgid "Most viewed and most opened questions, by period."
+msgstr "Perguntas mais vistas e mais abertas, por período."
+
+#: templates/admin/tab-pro-showcase.php:105
+msgid "Satisfaction with each answer from \"was this helpful?\" votes."
+msgstr "Satisfação de cada resposta pelos votos \"foi útil?\"."
+
+#: templates/admin/tab-pro-showcase.php:106
+msgid "Traffic sources, devices and times of day."
+msgstr "Origem das visitas, dispositivos e horários."
+
+#: templates/admin/tab-pro-showcase.php:107
+msgid "Everything in your own database, exportable to CSV."
+msgstr "Tudo no seu próprio banco de dados, exportável em CSV."
+
+#: templates/admin/tab-pro-showcase.php:113
+msgid "Analytics › last 30 days"
+msgstr "Analytics › últimos 30 dias"
+
+#: templates/admin/tab-pro-showcase.php:115
+msgid "questions displayed"
+msgstr "perguntas exibidas"
+
+#: templates/admin/tab-pro-showcase.php:116
+msgid "questions opened"
+msgstr "perguntas abertas"
+
+#: templates/admin/tab-pro-showcase.php:117
+msgid "satisfaction"
+msgstr "satisfação"
+
+#: templates/admin/tab-pro-showcase.php:133
+msgid "Traffic sources"
+msgstr "Origem das visitas"
+
+#: templates/admin/tab-pro-showcase.php:133
+msgid "Google 62% · Direct 21% · Instagram 9%"
+msgstr "Google 62% · Direto 21% · Instagram 9%"
+
+#: templates/admin/tab-pro-showcase.php:134
+msgid "Devices"
+msgstr "Dispositivos"
+
+#: templates/admin/tab-pro-showcase.php:134
+msgid "Mobile 71% · Desktop 26%"
+msgstr "Celular 71% · Computador 26%"
+
+#: templates/admin/tab-pro-showcase.php:137
+msgid "Full report in Pro"
+msgstr "Relatório completo no Pro"
+
+#: templates/admin/tab-pro-showcase.php:146
+msgid "Styling and display modes"
+msgstr "Estilo e modos de exibição"
+
+#: templates/admin/tab-pro-showcase.php:147
+msgid "Each FAQ matching the look of the page it is on"
+msgstr "Cada FAQ com a cara da página onde ela está"
+
+#: templates/admin/tab-pro-showcase.php:149
+msgid "Blocks and tabs modes, in addition to accordion and list."
+msgstr "Modos blocos e abas, além de acordeão e lista."
+
+#: templates/admin/tab-pro-showcase.php:150
+msgid "Custom colors, fonts, spacing and icons for each FAQ."
+msgstr "Cores, fontes, espaçamento e ícones próprios em cada FAQ."
+
+#: templates/admin/tab-pro-showcase.php:151
+msgid "Live preview while you edit."
+msgstr "Prévia ao vivo enquanto você edita."
+
+#: templates/admin/tab-pro-showcase.php:158
+msgid "Delivery"
+msgstr "Entrega"
+
+#: templates/admin/tab-pro-showcase.php:159
+msgid "Exchanges"
+msgstr "Trocas"
+
+#: templates/admin/tab-pro-showcase.php:160
+msgid "Payment"
+msgstr "Pagamento"
+
+#: templates/admin/tab-pro-showcase.php:179
+msgid "Choose it on the category, show it on all of its posts"
+msgstr "Escolha na categoria, apareça em todos os posts dela"
+
+#: templates/admin/tab-pro-showcase.php:181
+msgid "Select FAQs on the screen of each category, tag or taxonomy."
+msgstr "Selecione FAQs na tela de cada categoria, tag ou taxonomia."
+
+#: templates/admin/tab-pro-showcase.php:182
+msgid "They appear in the term's posts and on its archive page."
+msgstr "Elas entram nos posts do termo e na página de arquivo dele."
+
+#: templates/admin/tab-pro-showcase.php:183
+msgid "FAQs in custom post types too."
+msgstr "FAQs também em tipos de conteúdo personalizados."
+
+#: templates/admin/tab-pro-showcase.php:189
+msgid "Category: Recipes"
+msgstr "Categoria: Receitas"
+
+#: templates/admin/tab-pro-showcase.php:191
+msgid "FAQs for this category"
+msgstr "FAQs desta categoria"
+
+#: templates/admin/tab-pro-showcase.php:192
+msgid "Can I freeze the recipes?"
+msgstr "Posso congelar as receitas?"
+
+#: templates/admin/tab-pro-showcase.php:193
+msgid "How do I replace gluten?"
+msgstr "Como substituir o glúten?"
+
+#: templates/admin/tab-pro-showcase.php:194
+msgid "How many servings does each recipe make?"
+msgstr "Quanto rende cada receita?"
+
+#: templates/admin/tab-pro-showcase.php:195
+msgid "Shown in 87 posts and on the category archive"
+msgstr "Mostradas em 87 posts e no arquivo da categoria"
+
+#: templates/admin/tab-pro-showcase.php:203
+msgid "Free or Pro?"
+msgstr "Grátis ou Pro?"
+
+#: templates/admin/tab-pro-showcase.php:207
+msgid "Feature"
+msgstr "Recurso"
+
+#: templates/admin/tab-pro-showcase.php:208
+msgid "Free"
+msgstr "Grátis"
+
+#: templates/admin/tab-pro-showcase.php:219
+msgid "Included"
+msgstr "Incluído"
+
+#: templates/admin/tab-pro-showcase.php:221
+msgid "Not included"
+msgstr "Não incluído"
+
+#: templates/admin/tab-pro-showcase.php:234
+msgid "Ready for your FAQs to work for you?"
+msgstr "Pronto para suas FAQs trabalharem por você?"
+
+#: templates/admin/tab-pro-showcase.php:235
+msgid ""
+"Install Pro alongside this plugin and everything you have already added keeps"
+" working."
+msgstr ""
+"Instale o Pro ao lado deste plugin e tudo o que você já cadastrou continua "
+"valendo."
+
+#: templates/admin/tab-suporte.php:19
+msgid "System"
+msgstr "Sistema"
+
+#: templates/admin/tab-suporte.php:21
+msgid "Backup/Import"
+msgstr "Backup/Import"
+
+#: templates/admin/tab-suporte.php:22
+msgid "Pro support"
+msgstr "Suporte Pro"
+
+#: templates/admin/tab-suporte.php:28
+msgid "System information"
+msgstr "Informações do Sistema"
+
+#: templates/admin/tab-suporte.php:31
+msgid "Plugin"
+msgstr "Plugin"
+
+#: templates/admin/tab-suporte.php:35
+msgid "WordPress"
+msgstr "WordPress"
+
+#: templates/admin/tab-suporte.php:39
+msgid "PHP"
+msgstr "PHP"
+
+#: templates/admin/tab-suporte.php:43
+msgid "Active theme"
+msgstr "Tema Ativo"
+
+#: templates/admin/tab-suporte.php:47
+msgid "Active plugins"
+msgstr "Plugins Ativos"
+
+#: templates/admin/tab-suporte.php:51
+msgid "Site URL"
+msgstr "URL do Site"
+
+#: templates/admin/tab-suporte.php:55
+msgid "Active FAQs"
+msgstr "FAQs Ativas"
+
+#: templates/admin/tab-suporte.php:59
+msgid "Active categories"
+msgstr "Categorias Ativas"
+
+#: templates/admin/tab-suporte.php:66
+msgid "Copy system information"
+msgstr "Copiar Informações do Sistema"
+
+#: templates/admin/tab-suporte.php:69
+msgid "Download as .txt file"
+msgstr "Baixar como arquivo .txt"
+
+#: templates/admin/tab-suporte.php:78
+msgid "Data backup and import"
+msgstr "Backup e Importação de Dados"
+
+#: templates/admin/tab-suporte.php:79
+msgid ""
+"Export your FAQ data for backup or for import into another site. All data, "
+"including FAQs, categories, groups and settings, will be preserved."
+msgstr ""
+"Exporte seus dados do FAQ para backup ou importação em outro site. Todos os "
+"dados incluindo FAQs, categorias, grupos e configurações serão preservados."
+
+#: templates/admin/tab-suporte.php:83 templates/admin/tab-suporte.php:115
+msgid "Export data"
+msgstr "Exportar Dados"
+
+#: templates/admin/tab-suporte.php:84
+msgid "Download a JSON file with all your FAQ data:"
+msgstr "Baixe um arquivo JSON com todos os dados do seu FAQ:"
+
+#: templates/admin/tab-suporte.php:88
+msgid "Include in backup:"
+msgstr "Incluir no backup:"
+
+#: templates/admin/tab-suporte.php:92
+msgid "FAQs and questions"
+msgstr "FAQs e Perguntas"
+
+#. translators: %s: number of items.
+#: templates/admin/tab-suporte.php:92 templates/admin/tab-suporte.php:96
+#, php-format
+msgid "%s item"
+msgid_plural "%s items"
+msgstr[0] "%s item"
+msgstr[1] "%s itens"
+
+#: templates/admin/tab-suporte.php:100
+msgid "Plugin settings"
+msgstr "Configurações do Plugin"
+
+#: templates/admin/tab-suporte.php:120
+msgid "Preparing backup file..."
+msgstr "Preparando arquivo de backup..."
+
+#: templates/admin/tab-suporte.php:127 templates/admin/tab-suporte.php:160
+msgid "Import data"
+msgstr "Importar Dados"
+
+#: templates/admin/tab-suporte.php:128
+msgid "Restore data from a previous backup or import data from another site:"
+msgstr "Restaure dados de um backup anterior ou importe dados de outro site:"
+
+#: templates/admin/tab-suporte.php:131
+msgid "Warning"
+msgstr "Atenção"
+
+#: templates/admin/tab-suporte.php:132
+msgid ""
+"Importing may overwrite existing data. We recommend making a backup before "
+"continuing."
+msgstr ""
+"A importação pode substituir dados existentes. Recomendamos fazer um backup "
+"antes de continuar."
+
+#: templates/admin/tab-suporte.php:137
+msgid "Backup file:"
+msgstr "Arquivo de Backup:"
+
+#: templates/admin/tab-suporte.php:140
+msgid "Select a JSON file generated by this plugin's export."
+msgstr "Selecione um arquivo JSON gerado pela exportação deste plugin."
+
+#: templates/admin/tab-suporte.php:144
+msgid "Import mode:"
+msgstr "Modo de Importação:"
+
+#: templates/admin/tab-suporte.php:148
+msgid "Merge"
+msgstr "Mesclar"
+
+#: templates/admin/tab-suporte.php:148
+msgid "Add to existing data (recommended)"
+msgstr "Adicionar aos dados existentes (recomendado)"
+
+#: templates/admin/tab-suporte.php:152
+msgid "Replace"
+msgstr "Substituir"
+
+#: templates/admin/tab-suporte.php:152
+msgid "Delete existing data and import"
+msgstr "Apagar dados existentes e importar"
+
+#: templates/admin/tab-suporte.php:165
+msgid "Importing data..."
+msgstr "Importando dados..."
+
+#: templates/admin/tab-suporte.php:176
+msgid "Frequently asked questions"
+msgstr "Perguntas frequentes"
+
+#: templates/admin/tab-suporte.php:179
+msgid "Creating and showing FAQs"
+msgstr "Criar e mostrar FAQs"
+
+#: templates/admin/tab-suporte.php:181
+msgid "How do I create a FAQ?"
+msgstr "Como crio uma FAQ?"
+
+#: templates/admin/tab-suporte.php:182
+msgid ""
+"In the \"FAQs\" tab, click \"Add new FAQ\", choose the category and write the"
+" questions and answers (up to 10 per FAQ). The title is optional. You can "
+"also create one right in the post editor, with the \"Insert FAQ\" button "
+"(classic editor) or the \"FAQ Generator\" panel (block editor)."
+msgstr ""
+"Na aba \"FAQs\", clique em \"Adicionar Nova FAQ\", escolha a categoria e "
+"escreva as perguntas e respostas (até 10 por FAQ). O título é opcional. "
+"Também dá para criar direto no editor do post, pelo botão \"Inserir FAQ\" "
+"(editor clássico) ou pelo painel \"FAQ Generator\" (editor de blocos)."
+
+#: templates/admin/tab-suporte.php:185
+msgid "How do I show a FAQ on a page?"
+msgstr "Como mostro uma FAQ numa página?"
+
+#: templates/admin/tab-suporte.php:186
+msgid ""
+"In three ways: the \"FAQ (Dotes)\" block in the block editor; the shortcode "
+"[dotes_faq id=\"123\"]; or the \"Post FAQ\" box on the post edit screen, "
+"which inserts the selected FAQs before or after the content."
+msgstr ""
+"De três jeitos: o bloco \"FAQ (Dotes)\" no editor de blocos; o shortcode "
+"[dotes_faq id=\"123\"]; ou a caixa \"FAQ do Post\", na edição do post, que "
+"insere as FAQs escolhidas antes ou depois do conteúdo."
+
+#: templates/admin/tab-suporte.php:189
+msgid "What are the shortcodes?"
+msgstr "Quais são os shortcodes?"
+
+#: templates/admin/tab-suporte.php:190
+msgid ""
+"[dotes_faq id=\"123\"] shows one FAQ. [dotes_faq category=\"geral\"] shows "
+"the questions of a category (ID or slug). [dotes_faq] shows the questions of "
+"all FAQs, up to the \"Listing limit\" in the General tab. Optional "
+"attributes: limit=\"5\", toggle=\"list\" (or accordion), search=\"false\", "
+"title=\"false\" and featured=\"true\" (featured FAQs only)."
+msgstr ""
+"[dotes_faq id=\"123\"] mostra uma FAQ. [dotes_faq category=\"geral\"] mostra "
+"as perguntas de uma categoria (ID ou slug). [dotes_faq] mostra as perguntas "
+"de todas as FAQs, até o \"Limite das listagens\" da aba Geral. Atributos "
+"opcionais: limit=\"5\", toggle=\"list\" (ou accordion), search=\"false\", "
+"title=\"false\" e featured=\"true\" (só as FAQs em destaque)."
+
+#: templates/admin/tab-suporte.php:193
+msgid "How do I change the colors and look?"
+msgstr "Como mudo as cores e o visual?"
+
+#: templates/admin/tab-suporte.php:194
+msgid ""
+"In the \"General\" tab, \"Appearance\" section: primary color and secondary "
+"color (custom CSS goes in WordPress Additional CSS). Per-FAQ styling (colors,"
+" fonts, spacing, icons) is a Pro feature."
+msgstr ""
+"Na aba \"Geral\", seção \"Aparência\": cor primária e cor secundária (CSS "
+"próprio vai no CSS adicional do WordPress). Estilo próprio em cada FAQ "
+"(cores, fontes, espaçamento, ícones) é recurso do Pro."
+
+#: templates/admin/tab-suporte.php:197
+msgid "SEO, votes and data"
+msgstr "SEO, votos e dados"
+
+#: templates/admin/tab-suporte.php:199
+msgid "Does the plugin generate the FAQPage schema?"
+msgstr "O plugin gera o schema FAQPage?"
+
+#: templates/admin/tab-suporte.php:200
+msgid ""
+"Yes, automatically, on pages with FAQs (block, shortcode with \"id\" or "
+"\"category\", and the \"Post FAQ\" box). Since 2023 Google shows the FAQ rich"
+" result only for government and health websites, but the schema still helps "
+"search engines and AI assistants. With Dotes Auto Schema active, the FAQPage "
+"is added to its graph."
+msgstr ""
+"Sim, automaticamente, nas páginas com FAQ (bloco, shortcode com \"id\" ou "
+"\"category\" e caixa \"FAQ do Post\"). Desde 2023 o Google mostra o resultado"
+" de FAQ em destaque só para sites governamentais e de saúde, mas o schema "
+"continua ajudando buscadores e assistentes de IA. Com o Dotes Auto Schema "
+"ativo, o FAQPage entra no grafo dele."
+
+#: templates/admin/tab-suporte.php:203
+msgid "How do the \"was this helpful?\" votes work?"
+msgstr "Como funcionam os votos \"foi útil?\"?"
+
+#: templates/admin/tab-suporte.php:204
+msgid ""
+"Each visitor votes once per question (by anonymized IP or by logged-in user)."
+" Totals appear in FAQs displayed by \"id\"; reports by period and "
+"satisfaction are in Pro. The buttons are turned on or off in the General tab."
+msgstr ""
+"Cada visitante vota uma vez por pergunta (pelo IP anonimizado ou pelo usuário"
+" logado). Os totais aparecem nas FAQs exibidas por \"id\"; relatórios por "
+"período e satisfação ficam no Pro. Os botões são ligados ou desligados na aba"
+" Geral."
+
+#: templates/admin/tab-suporte.php:207
+msgid "How do I back up my FAQs?"
+msgstr "Como faço backup das FAQs?"
+
+#: templates/admin/tab-suporte.php:208
+msgid ""
+"In Support › Backup/Import: export a .json file and import it into another "
+"site or after a move. \"Merge\" adds what is in the file; \"Replace\" swaps "
+"out the current content."
+msgstr ""
+"Em Suporte › Backup/Import: exporte um arquivo .json e importe-o em outro "
+"site ou depois de uma mudança. \"Mesclar\" adiciona o que está no arquivo; "
+"\"Substituir\" troca o conteúdo atual."
+
+#: templates/admin/tab-suporte.php:211
+msgid "What happens if I remove the plugin?"
+msgstr "O que acontece se eu remover o plugin?"
+
+#: templates/admin/tab-suporte.php:212
+msgid ""
+"Deactivating deletes nothing. Deleting the plugin removes the FAQs, "
+"categories, votes and settings. Make a backup first if you want to keep the "
+"FAQs."
+msgstr ""
+"Desativar não apaga nada. Excluir o plugin apaga as FAQs, categorias, votos e"
+" configurações. Faça um backup antes, se quiser guardar as FAQs."
+
+#: templates/admin/tab-suporte.php:215
+msgid "Pro features"
+msgstr "Recursos do Pro"
+
+#: templates/admin/tab-suporte.php:217
+msgid "Can I show a FAQ on many posts without inserting it into each one?"
+msgstr "Dá para mostrar uma FAQ em vários posts sem inserir em cada um?"
+
+#: templates/admin/tab-suporte.php:218
+msgid ""
+"Yes, with FAQ Generator Pro: in each FAQ's editor you set display rules "
+"(entire site, post type, category, post, WooCommerce product, URL) and "
+"exceptions. You can also choose FAQs on the screen of each category or tag."
+msgstr ""
+"Sim, com o FAQ Generator Pro: no editor de cada FAQ você define regras de "
+"exibição (site inteiro, tipo de conteúdo, categoria, post, produto do "
+"WooCommerce, URL) e exceções. Também dá para escolher FAQs na tela de cada "
+"categoria ou tag."
+
+#: templates/admin/tab-suporte.php:221
+msgid "How do I know which questions are viewed most?"
+msgstr "Como sei quais perguntas são mais vistas?"
+
+#: templates/admin/tab-suporte.php:222
+msgid ""
+"The Pro Analytics tab shows the most viewed and most opened questions, "
+"satisfaction from votes, traffic sources, devices and times of day, with CSV "
+"export."
+msgstr ""
+"A aba Analytics do Pro mostra as perguntas mais vistas e abertas, a "
+"satisfação pelos votos, a origem das visitas, dispositivos e horários, com "
+"exportação em CSV."
+
+#: templates/admin/tab-suporte.php:225
+msgid "I bought Pro. How do I activate it?"
+msgstr "Comprei o Pro. Como ativo?"
+
+#: templates/admin/tab-suporte.php:226
+msgid ""
+"Install and activate the FAQ Generator Pro plugin alongside this one and "
+"paste the license key in Settings › Dotes License. Your FAQs and settings "
+"keep working."
+msgstr ""
+"Instale e ative o plugin FAQ Generator Pro ao lado deste e cole a chave da "
+"licença em Configurações › Dotes License. Suas FAQs e configurações continuam"
+" valendo."
+
+#: templates/admin/tab-suporte.php:241
+msgid "See everything Pro adds"
+msgstr "Ver tudo o que o Pro acrescenta"
+
+#: templates/admin/tab-suporte.php:257
+msgid "Pro only"
+msgstr "Exclusivo do Pro"
+
+#: templates/admin/tab-suporte.php:258
+msgid "Talk directly to the team that builds the plugin"
+msgstr "Fale direto com a equipe que faz o plugin"
+
+#. translators: %s: Pro plugin name.
+#: templates/admin/tab-suporte.php:260
+#, php-format
+msgid ""
+"Subscribers of %s send their question or issue from right here, with the site"
+" information attached, and get the answer from the Dotes team by email."
+msgstr ""
+"Assinantes do %s mandam a dúvida ou o problema daqui mesmo, com as "
+"informações do site anexadas, e recebem a resposta da equipe Dotes por "
+"e-mail."
+
+#: templates/admin/tab-suporte.php:261
+msgid "Type"
+msgstr "Tipo"
+
+#: templates/admin/tab-suporte.php:262
+msgid "Bug"
+msgstr "Bug"
+
+#: templates/admin/tab-suporte.php:263
+msgid "Subject"
+msgstr "Assunto"
+
+#: templates/admin/tab-suporte.php:264
+msgid "The block does not show on mobile"
+msgstr "O bloco não aparece no celular"
+
+#: templates/admin/tab-suporte.php:265
+msgid "Message"
+msgstr "Mensagem"
+
+#: templates/admin/tab-suporte.php:266
+msgid "Since the last theme update, the block is blank on some pages…"
+msgstr ""
+"Desde a última atualização do tema, o bloco fica em branco em algumas "
+"páginas…"
+
+#: templates/admin/tab-suporte.php:267
+msgid "Attach the system information"
+msgstr "Anexar as informações do sistema"
+
+#: templates/admin/tab-suporte.php:268
+msgid "Send to the team"
+msgstr "Enviar para a equipe"
+
+#: templates/admin/tab-suporte.php:269
+msgid "Available in Pro"
+msgstr "Disponível no Pro"
+
+#: templates/admin/tab-suporte.php:270
+msgid "Answer from the team within 2 business days"
+msgstr "Resposta da equipe em até 2 dias úteis"
+
+#: templates/admin/tab-suporte.php:271
+msgid "The people who build the plugin answer, not a bot."
+msgstr "Quem responde é quem desenvolve o plugin, não um robô."
+
+#: templates/admin/tab-suporte.php:272
+msgid "Priority in the queue"
+msgstr "Prioridade na fila"
+
+#: templates/admin/tab-suporte.php:273
+msgid "Subscriber tickets are answered first."
+msgstr "Chamados de assinantes são atendidos primeiro."
+
+#: templates/admin/tab-suporte.php:274
+msgid "Site information in one click"
+msgstr "Informações do site com um clique"
+
+#: templates/admin/tab-suporte.php:275
+msgid ""
+"Versions, theme and plugins go along, if you want: no back-and-forth emails."
+msgstr ""
+"Versões, tema e plugins vão junto, se você quiser: sem ida e volta de "
+"e-mails."
+
+#: templates/admin/tab-suporte.php:276
+msgid "Help with setup"
+msgstr "Ajuda para configurar"
+
+#: templates/admin/tab-suporte.php:277
+msgid "From the first setup to the specific cases of your site."
+msgstr "Da primeira configuração aos casos específicos do seu site."
+
+#: templates/admin/tab-suporte.php:278
+msgid "Automatic updates"
+msgstr "Atualizações automáticas"
+
+#: templates/admin/tab-suporte.php:279
+msgid "Fixes and new features arrive through the WordPress dashboard."
+msgstr "Correções e recursos novos chegam pelo painel do WordPress."
+
+#. translators: %s: Pro plugin name.
+#: templates/admin/tab-suporte.php:281
+#, php-format
+msgid "Discover %s"
+msgstr "Conhecer o %s"
+
+#: templates/admin/tab-suporte.php:282
+msgid "Quick answer"
+msgstr "Resposta rápida"
+
+#: templates/admin/tab-suporte.php:283
+msgid "The most common questions are already answered in the FAQ."
+msgstr "As dúvidas mais comuns já estão respondidas nas perguntas frequentes."
+
+#: templates/admin/tab-suporte.php:284
+msgid "See the FAQ"
+msgstr "Ver perguntas frequentes"
+
+#: templates/admin/tab-suporte.php:285
+msgid "Community forum"
+msgstr "Fórum da comunidade"
+
+#: templates/admin/tab-suporte.php:286
+msgid ""
+"Free and public, on WordPress.org. Include the information from the System "
+"tab in your message."
+msgstr ""
+"Gratuito e público, no WordPress.org. Inclua as informações da aba Sistema na"
+" mensagem."
+
+#: templates/admin/tab-suporte.php:287
+msgid "Open the forum"
+msgstr "Abrir o fórum"
+
+#: js/admin-support.js:82 js/admin-support.js:90
+msgid "Information copied."
+msgstr "Informações copiadas."
+
+#: js/admin-support.js:131
+msgid "Backup created."
+msgstr "Backup criado."
+
+#: js/admin-support.js:132
+#, js-format
+msgid "File: %1$s (%2$s)"
+msgstr "Arquivo: %1$s (%2$s)"
+
+#: js/admin-support.js:133
+#, js-format
+msgid "Items: %d"
+msgstr "Itens: %d"
+
+#: js/admin-support.js:139 js/admin-support.js:205 js/admin.js:1202
+#, js-format
+msgid "Error: %s"
+msgstr "Erro: %s"
+
+#: js/admin-support.js:143
+#, js-format
+msgid "Could not communicate with the server (%s)."
+msgstr "Falha na comunicação com o servidor (%s)."
+
+#: js/admin-support.js:159
+msgid "Select a file to import."
+msgstr "Selecione um arquivo para importar."
+
+#: js/admin-support.js:165
+msgid ""
+"\"Replace\" mode deletes the current FAQs and categories and imports the ones"
+" from the file. This cannot be undone. Continue?"
+msgstr ""
+"O modo \"Substituir\" apaga as FAQs e categorias atuais e importa as do "
+"arquivo. Isso não pode ser desfeito. Continuar?"
+
+#: js/admin-support.js:190
+msgid "Import complete."
+msgstr "Importação concluída."
+
+#: js/admin-support.js:192
+#, js-format
+msgid "Categories: %d"
+msgstr "Categorias: %d"
+
+#: js/admin-support.js:193
+#, js-format
+msgid "FAQs: %d"
+msgstr "FAQs: %d"
+
+#: js/admin-support.js:194
+#, js-format
+msgid "Questions: %d"
+msgstr "Perguntas: %d"
+
+#: js/admin-support.js:195
+msgid "Settings: imported"
+msgstr "Configurações: importadas"
+
+#: js/admin-support.js:195
+msgid "Settings: not included"
+msgstr "Configurações: não incluídas"
+
+#: js/admin-support.js:197
+msgid "Reload the page to see the imported data."
+msgstr "Recarregue a página para ver os dados importados."
+
+#: js/admin-support.js:209
+msgid "Could not communicate with the server."
+msgstr "Falha na comunicação com o servidor."
+
+#: js/admin.js:211
+msgid "Loading categories…"
+msgstr "Carregando categorias…"
+
+#: js/admin.js:221
+#, js-format
+msgid "Error loading categories: %s"
+msgstr "Erro ao carregar categorias: %s"
+
+#: js/admin.js:226
+msgid "Connection error while loading categories."
+msgstr "Erro de conexão ao carregar categorias."
+
+#: js/admin.js:247
+msgid "No categories found."
+msgstr "Nenhuma categoria encontrada."
+
+#: js/admin.js:247
+msgid "Add the first category"
+msgstr "Adicionar a primeira categoria"
+
+#: js/admin.js:271
+msgid "Edit"
+msgstr "Editar"
+
+#: js/admin.js:272
+msgid "Delete"
+msgstr "Excluir"
+
+#: js/admin.js:308
+msgid "Edit category"
+msgstr "Editar categoria"
+
+#: js/admin.js:316
+msgid "New category"
+msgstr "Nova categoria"
+
+#: js/admin.js:407
+msgid "Delete this category? Its FAQs will be left without a category."
+msgstr "Excluir esta categoria? As FAQs dela ficam sem categoria."
+
+#: js/admin.js:424
+#, js-format
+msgid "Error deleting the category: %s"
+msgstr "Erro ao excluir a categoria: %s"
+
+#: js/admin.js:429
+msgid "Connection error while deleting the category."
+msgstr "Erro de conexão ao excluir a categoria."
+
+#: js/admin.js:475
+msgid "Enter the category name."
+msgstr "Informe o nome da categoria."
+
+#: js/admin.js:484
+msgid "The category name must be at least 3 characters long."
+msgstr "O nome da categoria precisa de pelo menos 3 caracteres."
+
+#: js/admin.js:507
+msgid "Enter the category slug."
+msgstr "Informe o slug da categoria."
+
+#: js/admin.js:541 js/admin.js:1175
+msgid "Saving…"
+msgstr "Salvando…"
+
+#: js/admin.js:549
+msgid "Category saved."
+msgstr "Categoria salva."
+
+#: js/admin.js:563 js/admin.js:1202
+msgid "unknown error"
+msgstr "erro desconhecido"
+
+#: js/admin.js:565
+#, js-format
+msgid "Error saving the category: %s"
+msgstr "Erro ao salvar a categoria: %s"
+
+#: js/admin.js:572
+#, js-format
+msgid "Connection error while saving the category: %s"
+msgstr "Erro de conexão ao salvar a categoria: %s"
+
+#: js/admin.js:576
+msgid "Save category"
+msgstr "Salvar categoria"
+
+#: js/admin.js:631
+msgid "Processing…"
+msgstr "Processando…"
+
+#: js/admin.js:632
+msgid "Search:"
+msgstr "Pesquisar:"
+
+#: js/admin.js:633
+msgid "Show _MENU_ per page"
+msgstr "Mostrar _MENU_ por página"
+
+#: js/admin.js:634
+msgid "_START_ to _END_ of _TOTAL_"
+msgstr "_START_ a _END_ de _TOTAL_"
+
+#: js/admin.js:635
+msgid "No FAQs"
+msgstr "Nenhuma FAQ"
+
+#: js/admin.js:636
+msgid "(filtered from _MAX_)"
+msgstr "(filtrado de _MAX_)"
+
+#: js/admin.js:638
+msgid "Loading…"
+msgstr "Carregando…"
+
+#: js/admin.js:639
+msgid "No FAQs found"
+msgstr "Nenhuma FAQ encontrada"
+
+#: js/admin.js:640
+msgid "No FAQs added yet"
+msgstr "Nenhuma FAQ cadastrada ainda"
+
+#: js/admin.js:642
+msgid "First"
+msgstr "Primeira"
+
+#: js/admin.js:643
+msgid "Previous"
+msgstr "Anterior"
+
+#: js/admin.js:644
+msgid "Next"
+msgstr "Próxima"
+
+#: js/admin.js:645
+msgid "Last"
+msgstr "Última"
+
+#: js/admin.js:648
+msgid ": sort ascending"
+msgstr ": ordenar em ordem crescente"
+
+#: js/admin.js:649
+msgid ": sort descending"
+msgstr ": ordenar em ordem decrescente"
+
+#: js/admin.js:704
+msgid "Delete this FAQ and all of its questions? This cannot be undone."
+msgstr ""
+"Excluir esta FAQ e todas as perguntas dela? Isso não pode ser desfeito."
+
+#: js/admin.js:722
+#, js-format
+msgid "Error deleting the FAQ: %s"
+msgstr "Erro ao excluir a FAQ: %s"
+
+#: js/admin.js:726 js/admin.js:752 js/admin.js:790
+msgid "Connection error."
+msgstr "Erro de conexão."
+
+#: js/admin.js:748
+#, js-format
+msgid "Error loading the FAQ: %s"
+msgstr "Erro ao carregar a FAQ: %s"
+
+#: js/admin.js:784
+#, js-format
+msgid "Error changing the status: %s"
+msgstr "Erro ao alterar o status: %s"
+
+#: js/admin.js:864 js/admin.js:1009 js/admin.js:1329 js/admin.js:1430
+#: js/global-modal.js:75 js/global-modal.js:135 js/global-modal.js:220
+#, js-format
+msgid "Question %d"
+msgstr "Pergunta %d"
+
+#: js/admin.js:870 js/admin.js:1335
+msgid "Type the question..."
+msgstr "Digite a pergunta..."
+
+#: js/admin.js:873 js/admin.js:1338
+msgid "Type the answer..."
+msgstr "Digite a resposta..."
+
+#: js/admin.js:911
+#, js-format
+msgid "Edit FAQ #%d"
+msgstr "Editar FAQ #%d"
+
+#: js/admin.js:1057 js/global-modal.js:271
+#, js-format
+msgid "Fill in question %d."
+msgstr "Preencha a pergunta %d."
+
+#: js/admin.js:1064 js/global-modal.js:278
+#, js-format
+msgid "Question %d must be at least 5 characters long."
+msgstr "A pergunta %d precisa de pelo menos 5 caracteres."
+
+#: js/admin.js:1071 js/global-modal.js:286
+#, js-format
+msgid "Fill in answer %d."
+msgstr "Preencha a resposta %d."
+
+#: js/admin.js:1085 js/global-modal.js:293
+#, js-format
+msgid "Answer %d must be at least 10 characters long."
+msgstr "A resposta %d precisa de pelo menos 10 caracteres."
+
+#: js/admin.js:1110 js/global-modal.js:251
+msgid "Choose a category for the FAQ."
+msgstr "Escolha uma categoria para a FAQ."
+
+#: js/admin.js:1116
+msgid "Add at least one question."
+msgstr "Adicione pelo menos uma pergunta."
+
+#: js/admin.js:1181 js/global-modal.js:316
+msgid "FAQ saved."
+msgstr "FAQ salva."
+
+#: js/admin.js:1208
+#, js-format
+msgid "Connection error: %s"
+msgstr "Erro de conexão: %s"
+
+#: js/admin.js:1311
+msgid "Each FAQ allows up to 10 questions."
+msgstr "Cada FAQ aceita até 10 perguntas."
+
+#: js/block-faq.js:27
+msgid "— Select a FAQ —"
+msgstr "— Selecione uma FAQ —"
+
+#: js/block-faq.js:28
+msgid "— All categories —"
+msgstr "— Todas as categorias —"
+
+#: js/block-faq.js:47
+msgid "FAQ group"
+msgstr "Grupo de FAQ"
+
+#: js/block-faq.js:57
+msgid ""
+"Without a group, the block lists the FAQs of this category (or all FAQs)."
+msgstr "Sem grupo, o bloco lista as FAQs desta categoria (ou todas as FAQs)."
+
+#: js/block-faq.js:67
+msgid "Maximum number of questions"
+msgstr "Número máximo de perguntas"
+
+#: js/block-faq.js:68
+msgid "0 uses the plugin setting."
+msgstr "0 usa a configuração do plugin."
+
+#: js/block-faq.js:85
+msgid "Title"
+msgstr "Título"
+
+#: js/block-faq.js:93
+msgid "Show search field"
+msgstr "Mostrar campo de busca"
+
+#: js/block-faq.js:104
+msgid "FAQ (Dotes)"
+msgstr "FAQ (Dotes)"
+
+#: js/global-modal.js:154
+msgid "this page"
+msgstr "esta página"
+
+#: js/global-modal.js:154
+msgid "this post"
+msgstr "este post"
+
+#: js/global-modal.js:155
+#, js-format
+msgid "Create FAQ for: %s"
+msgstr "Criar FAQ para: %s"
+
+#: js/global-modal.js:333
+#, js-format
+msgid "Error saving the FAQ: %s"
+msgstr "Erro ao salvar a FAQ: %s"
+
+#: js/global-modal.js:337
+msgid "Connection error. Please try again."
+msgstr "Erro de conexão. Tente de novo."
+
+#: js/global-modal.js:405
+#, js-format
+msgid "FAQ created. Use the shortcode %s to show it wherever you want."
+msgstr "FAQ criada. Use o shortcode %s para mostrá-la onde quiser."
+
+#: js/gutenberg-faq-button.js:22
+msgid "Create a FAQ or insert an existing one into this content."
+msgstr "Crie uma FAQ ou insira uma existente neste conteúdo."
+
+#: blocks/faq/block.json
+msgctxt "block title"
+msgid "FAQ (Dotes)"
+msgstr "FAQ (Dotes)"
+
+#: blocks/faq/block.json
+msgctxt "block description"
+msgid "Displays a FAQ group or a list of FAQs from a category."
+msgstr "Mostra um grupo de FAQ ou uma lista de FAQs de uma categoria."
+
+#: blocks/faq/block.json
+msgctxt "block keyword"
+msgid "faq"
+msgstr "faq"
+
+#: blocks/faq/block.json
+msgctxt "block keyword"
+msgid "accordion"
+msgstr "acordeão"
+
+#: blocks/faq/block.json
+msgctxt "block keyword"
+msgid "questions"
+msgstr "perguntas"

@@ -9,12 +9,12 @@ if (!defined('ABSPATH')) {
     exit;
 }
 ?>
-                        <h2><i class="fas fa-tags"></i> <?php esc_html_e('Gerenciar Categorias', 'dotes-faq-generator'); ?></h2>
+                        <h2><i class="fas fa-tags"></i> <?php esc_html_e('Manage categories', 'dotes-faq-generator'); ?></h2>
                         
                         <div class="category-management-header">
                             <div class="category-actions">
                                 <button type="button" class="button button-primary" id="add-category-btn">
-                                    <i class="fas fa-plus"></i> <?php esc_html_e('Adicionar Nova Categoria', 'dotes-faq-generator'); ?>
+                                    <i class="fas fa-plus"></i> <?php esc_html_e('Add new category', 'dotes-faq-generator'); ?>
                                 </button>
                             </div>
                         </div>

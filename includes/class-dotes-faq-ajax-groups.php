@@ -32,11 +32,11 @@ class Dotes_FAQ_Ajax_Groups {
     public function get_table_columns() {
         $columns = array(
             'faq' => array('label' => __('FAQ', 'dotes-faq-generator'), 'width' => '120px', 'orderby' => 'g.created_at'),
-            'title' => array('label' => __('Título/Descrição', 'dotes-faq-generator'), 'width' => '', 'orderby' => 'g.title'),
-            'questions' => array('label' => __('Perguntas', 'dotes-faq-generator'), 'width' => '80px', 'orderby' => ''),
-            'category' => array('label' => __('Categoria', 'dotes-faq-generator'), 'width' => '100px', 'orderby' => 'c.name'),
+            'title' => array('label' => __('Title/Description', 'dotes-faq-generator'), 'width' => '', 'orderby' => 'g.title'),
+            'questions' => array('label' => __('Questions', 'dotes-faq-generator'), 'width' => '80px', 'orderby' => ''),
+            'category' => array('label' => __('Category', 'dotes-faq-generator'), 'width' => '100px', 'orderby' => 'c.name'),
             'status' => array('label' => __('Status', 'dotes-faq-generator'), 'width' => '80px', 'orderby' => 'g.is_active'),
-            'votes' => array('label' => __('Avaliações', 'dotes-faq-generator'), 'width' => '120px', 'orderby' => ''),
+            'votes' => array('label' => __('Votes', 'dotes-faq-generator'), 'width' => '120px', 'orderby' => ''),
         );
         
         /**
@@ -52,7 +52,7 @@ class Dotes_FAQ_Ajax_Groups {
             }
         }
         
-        $columns['actions'] = array('label' => __('Ações', 'dotes-faq-generator'), 'width' => '120px', 'orderby' => '');
+        $columns['actions'] = array('label' => __('Actions', 'dotes-faq-generator'), 'width' => '120px', 'orderby' => '');
         
         return $columns;
     }
@@ -64,7 +64,7 @@ class Dotes_FAQ_Ajax_Groups {
         check_ajax_referer('dotes_faq_admin_nonce', 'nonce');
         
         if (!current_user_can(Dotes_FAQ_Generator::capability())) {
-            wp_send_json_error(__('Permissão negada.', 'dotes-faq-generator'));
+            wp_send_json_error(__('Permission denied.', 'dotes-faq-generator'));
         }
         
         global $wpdb;
@@ -120,9 +120,9 @@ class Dotes_FAQ_Ajax_Groups {
         $formatted_data = array();
         foreach ($data as $row) {
             $actions = '<div class="btn-group">';
-            $actions .= '<button class="btn btn-sm btn-primary edit-faq-group" data-id="' . absint($row->id) . '" title="' . esc_attr__('Editar FAQ', 'dotes-faq-generator') . '"><i class="fas fa-edit"></i></button>';
-            $actions .= '<button class="btn btn-sm btn-' . ($row->is_active ? 'success' : 'secondary') . ' toggle-faq-group" data-id="' . absint($row->id) . '" title="' . esc_attr($row->is_active ? __('FAQ ativa: clique para desativar', 'dotes-faq-generator') : __('FAQ inativa: clique para ativar', 'dotes-faq-generator')) . '"><i class="fas fa-' . ($row->is_active ? 'eye' : 'eye-slash') . '"></i></button>';
-            $actions .= '<button class="btn btn-sm btn-danger delete-faq-group" data-id="' . absint($row->id) . '" title="' . esc_attr__('Excluir FAQ', 'dotes-faq-generator') . '"><i class="fas fa-trash"></i></button>';
+            $actions .= '<button class="btn btn-sm btn-primary edit-faq-group" data-id="' . absint($row->id) . '" title="' . esc_attr__('Edit FAQ', 'dotes-faq-generator') . '"><i class="fas fa-edit"></i></button>';
+            $actions .= '<button class="btn btn-sm btn-' . ($row->is_active ? 'success' : 'secondary') . ' toggle-faq-group" data-id="' . absint($row->id) . '" title="' . esc_attr($row->is_active ? __('FAQ active: click to deactivate', 'dotes-faq-generator') : __('FAQ inactive: click to activate', 'dotes-faq-generator')) . '"><i class="fas fa-' . ($row->is_active ? 'eye' : 'eye-slash') . '"></i></button>';
+            $actions .= '<button class="btn btn-sm btn-danger delete-faq-group" data-id="' . absint($row->id) . '" title="' . esc_attr__('Delete FAQ', 'dotes-faq-generator') . '"><i class="fas fa-trash"></i></button>';
             $actions .= '</div>';
             
             // FAQ ID + Data/Hora
@@ -134,7 +134,7 @@ class Dotes_FAQ_Ajax_Groups {
             // Título/Descrição
             $title_preview = $row->title ? 
                 esc_html(mb_strlen($row->title) > 50 ? mb_substr($row->title, 0, 50) . '...' : $row->title) :
-                '<em class="text-muted">' . esc_html__('Sem título', 'dotes-faq-generator') . '</em>';
+                '<em class="text-muted">' . esc_html__('Untitled', 'dotes-faq-generator') . '</em>';
             
             $description_preview = '';
             if ($row->description) {
@@ -149,7 +149,7 @@ class Dotes_FAQ_Ajax_Groups {
             // Quantidade de perguntas
             $question_count = intval($row->question_count);
             /* translators: %d: number of questions. */
-            $questions_badge = '<span class="badge badge-info">' . esc_html(sprintf(_n('%d pergunta', '%d perguntas', $question_count, 'dotes-faq-generator'), $question_count)) . '</span>';
+            $questions_badge = '<span class="badge badge-info">' . esc_html(sprintf(_n('%d question', '%d questions', $question_count, 'dotes-faq-generator'), $question_count)) . '</span>';
             
             // Categoria
             $category_badge = '<span class="badge" style="background-color: ' . esc_attr(sanitize_hex_color($row->category_color) ?: '#075e54') . '; color: white;">' . 
@@ -157,8 +157,8 @@ class Dotes_FAQ_Ajax_Groups {
             
             // Status
             $status_badge = $row->is_active ? 
-                '<span class="badge badge-success"><i class="fas fa-check"></i> ' . esc_html__('Ativa', 'dotes-faq-generator') . '</span>' : 
-                '<span class="badge badge-secondary"><i class="fas fa-pause"></i> ' . esc_html__('Inativa', 'dotes-faq-generator') . '</span>';
+                '<span class="badge badge-success"><i class="fas fa-check"></i> ' . esc_html__('Active', 'dotes-faq-generator') . '</span>' : 
+                '<span class="badge badge-secondary"><i class="fas fa-pause"></i> ' . esc_html__('Inactive', 'dotes-faq-generator') . '</span>';
             
             // Votes "foi útil?" of the questions (all time); reports per period are in the Pro add-on.
             $helpful = (int) $row->helpful_total;
@@ -166,9 +166,9 @@ class Dotes_FAQ_Ajax_Groups {
             if ($helpful + $not_helpful) {
                 $rate = (int) round($helpful / ($helpful + $not_helpful) * 100);
                 /* translators: 1: helpful votes, 2: not helpful votes, 3: share of helpful votes. */
-                $votes_cell = '<span class="dotes-faq-votes" title="' . esc_attr(sprintf(__('%1$d útil, %2$d não útil', 'dotes-faq-generator'), $helpful, $not_helpful)) . '">👍 ' . esc_html(number_format_i18n($helpful)) . ' · 👎 ' . esc_html(number_format_i18n($not_helpful)) . '<br><small class="text-muted">' . esc_html(sprintf(__('%d%% útil', 'dotes-faq-generator'), $rate)) . '</small></span>';
+                $votes_cell = '<span class="dotes-faq-votes" title="' . esc_attr(sprintf(__('%1$d helpful, %2$d not helpful', 'dotes-faq-generator'), $helpful, $not_helpful)) . '">👍 ' . esc_html(number_format_i18n($helpful)) . ' · 👎 ' . esc_html(number_format_i18n($not_helpful)) . '<br><small class="text-muted">' . esc_html(sprintf(__('%d%% helpful', 'dotes-faq-generator'), $rate)) . '</small></span>';
             } else {
-                $votes_cell = '<span class="text-muted">' . esc_html__('Sem votos', 'dotes-faq-generator') . '</span>';
+                $votes_cell = '<span class="text-muted">' . esc_html__('No votes', 'dotes-faq-generator') . '</span>';
             }
             
             $cells = array(
@@ -212,13 +212,13 @@ class Dotes_FAQ_Ajax_Groups {
         check_ajax_referer('dotes_faq_admin_nonce', 'nonce');
         
         if (!current_user_can(Dotes_FAQ_Generator::capability())) {
-            wp_send_json_error(__('Permissão negada.', 'dotes-faq-generator'));
+            wp_send_json_error(__('Permission denied.', 'dotes-faq-generator'));
         }
         
         $group_id = isset($_POST['group_id']) ? absint($_POST['group_id']) : 0;
         
         if (!$group_id) {
-            wp_send_json_error(__('ID do grupo inválido.', 'dotes-faq-generator'));
+            wp_send_json_error(__('Invalid group ID.', 'dotes-faq-generator'));
         }
         
         global $wpdb;
@@ -233,7 +233,7 @@ class Dotes_FAQ_Ajax_Groups {
         ));
         
         if (!$group) {
-            wp_send_json_error(__('Grupo não encontrado.', 'dotes-faq-generator'));
+            wp_send_json_error(__('Group not found.', 'dotes-faq-generator'));
         }
         
         // Get all FAQ items for this group
@@ -244,7 +244,7 @@ class Dotes_FAQ_Ajax_Groups {
         ));
         
         if (empty($faqs)) {
-            wp_send_json_error(__('Nenhuma pergunta encontrada neste grupo.', 'dotes-faq-generator'));
+            wp_send_json_error(__('No questions found in this group.', 'dotes-faq-generator'));
         }
         
         $first_faq = $faqs[0];
@@ -286,13 +286,13 @@ class Dotes_FAQ_Ajax_Groups {
         check_ajax_referer('dotes_faq_admin_nonce', 'nonce');
         
         if (!current_user_can(Dotes_FAQ_Generator::capability())) {
-            wp_send_json_error(__('Permissão negada.', 'dotes-faq-generator'));
+            wp_send_json_error(__('Permission denied.', 'dotes-faq-generator'));
         }
         
         $group_id = isset($_POST['group_id']) ? absint($_POST['group_id']) : 0;
         
         if (!$group_id) {
-            wp_send_json_error(__('ID do grupo inválido.', 'dotes-faq-generator'));
+            wp_send_json_error(__('Invalid group ID.', 'dotes-faq-generator'));
         }
         
         global $wpdb;
@@ -306,7 +306,7 @@ class Dotes_FAQ_Ajax_Groups {
         );
         
         if ($result === false) {
-            wp_send_json_error(__('Erro ao excluir FAQ.', 'dotes-faq-generator'));
+            wp_send_json_error(__('Error deleting FAQ.', 'dotes-faq-generator'));
         }
         
         // The group row goes too (it used to stay behind, empty and still listed).
@@ -325,13 +325,13 @@ class Dotes_FAQ_Ajax_Groups {
         check_ajax_referer('dotes_faq_admin_nonce', 'nonce');
         
         if (!current_user_can(Dotes_FAQ_Generator::capability())) {
-            wp_send_json_error(__('Permissão negada.', 'dotes-faq-generator'));
+            wp_send_json_error(__('Permission denied.', 'dotes-faq-generator'));
         }
         
         $group_id = isset($_POST['group_id']) ? absint($_POST['group_id']) : 0;
         
         if (!$group_id) {
-            wp_send_json_error(__('ID do grupo inválido.', 'dotes-faq-generator'));
+            wp_send_json_error(__('Invalid group ID.', 'dotes-faq-generator'));
         }
         
         global $wpdb;
@@ -339,14 +339,14 @@ class Dotes_FAQ_Ajax_Groups {
         $current = $wpdb->get_var($wpdb->prepare("SELECT is_active FROM %i WHERE id = %d", $table_groups, $group_id));
         
         if (null === $current) {
-            wp_send_json_error(__('FAQ não encontrada.', 'dotes-faq-generator'));
+            wp_send_json_error(__('FAQ not found.', 'dotes-faq-generator'));
         }
         
         // The group status is what the list and the site read. The questions keep their own
         // is_active (0 marks questions removed from the group), so they are not touched.
         $status = $current ? 0 : 1;
         if (false === $wpdb->update($table_groups, array('is_active' => $status, 'updated_at' => current_time('mysql')), array('id' => $group_id), array('%d', '%s'), array('%d'))) {
-            wp_send_json_error(__('Erro ao atualizar status.', 'dotes-faq-generator'));
+            wp_send_json_error(__('Error updating status.', 'dotes-faq-generator'));
         }
         
         /** This action is documented in includes/class-dotes-faq-ajax-save.php */

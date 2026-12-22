@@ -31,11 +31,11 @@ class Dotes_FAQ_Admin_Page {
      */
     public function get_tabs() {
         $tabs = array(
-            'geral' => array('label' => __('Geral', 'dotes-faq-generator'), 'emoji' => '⚙️'),
+            'geral' => array('label' => __('General', 'dotes-faq-generator'), 'emoji' => '⚙️'),
             'faq' => array('label' => __('FAQs', 'dotes-faq-generator'), 'emoji' => '❓'),
-            'categorias' => array('label' => __('Categorias', 'dotes-faq-generator'), 'emoji' => '🏷️'),
+            'categorias' => array('label' => __('Categories', 'dotes-faq-generator'), 'emoji' => '🏷️'),
             'pro' => array('label' => __('Pro', 'dotes-faq-generator'), 'emoji' => '⭐'),
-            'suporte' => array('label' => __('Suporte', 'dotes-faq-generator'), 'emoji' => '🆘'),
+            'suporte' => array('label' => __('Support', 'dotes-faq-generator'), 'emoji' => '🆘'),
         );
         
         /**
@@ -70,7 +70,7 @@ class Dotes_FAQ_Admin_Page {
         <div class="dotes-savebar">
             <button type="submit" class="button button-primary">
                 <span class="dashicons dashicons-saved" aria-hidden="true"></span>
-                <?php echo esc_html($label ?: __('Salvar configurações', 'dotes-faq-generator')); ?>
+                <?php echo esc_html($label ?: __('Save settings', 'dotes-faq-generator')); ?>
             </button>
         </div>
         <?php
@@ -153,16 +153,16 @@ class Dotes_FAQ_Admin_Page {
                     <span class="dotes-header__divider" aria-hidden="true"></span>
                     <div class="dotes-header__title">
                         <h1><?php esc_html_e('FAQ Generator', 'dotes-faq-generator'); ?></h1>
-                        <p><?php esc_html_e('Perguntas frequentes com schema FAQPage, votos e busca', 'dotes-faq-generator'); ?></p>
+                        <p><?php esc_html_e('Frequently asked questions with FAQPage schema, votes and search', 'dotes-faq-generator'); ?></p>
                     </div>
                     <div class="dotes-header__meta">
                         <span class="dotes-header__version">v<?php echo esc_html(DOTES_FAQ_GENERATOR_VERSION); ?><?php if ($pro_installed) : ?> · Pro v<?php echo esc_html(DOTES_FAQ_PRO_VERSION); ?><?php endif; ?></span>
                         <?php if ($pro_active) : ?>
-                            <span class="dotes-header__status is-pro"><?php esc_html_e('Pro ativo', 'dotes-faq-generator'); ?></span>
+                            <span class="dotes-header__status is-pro"><?php esc_html_e('Pro active', 'dotes-faq-generator'); ?></span>
                         <?php elseif ($pro_installed) : ?>
-                            <a class="dotes-header__status is-warning" href="<?php echo esc_url(admin_url('options-general.php?page=dotes-license')); ?>"><?php esc_html_e('Ativar licença Pro', 'dotes-faq-generator'); ?></a>
+                            <a class="dotes-header__status is-warning" href="<?php echo esc_url(admin_url('options-general.php?page=dotes-license')); ?>"><?php esc_html_e('Activate Pro license', 'dotes-faq-generator'); ?></a>
                         <?php else : ?>
-                            <a class="dotes-header__status is-upgrade dotes-tab-link" href="#tab-pro"><?php esc_html_e('Conhecer o Pro', 'dotes-faq-generator'); ?></a>
+                            <a class="dotes-header__status is-upgrade dotes-tab-link" href="#tab-pro"><?php esc_html_e('Discover Pro', 'dotes-faq-generator'); ?></a>
                         <?php endif; ?>
                     </div>
                 </header>
@@ -240,7 +240,7 @@ class Dotes_FAQ_Admin_Page {
         $total_categories = $wpdb->get_var("SELECT COUNT(*) FROM {$wpdb->prefix}dotes_faq_categories WHERE is_active = 1");
         wp_enqueue_style('dotes-faq-admin-support', DOTES_FAQ_GENERATOR_PLUGIN_URL . 'css/admin-support.css', array(), DOTES_FAQ_GENERATOR_VERSION);
         wp_enqueue_script('dotes-faq-admin-support', DOTES_FAQ_GENERATOR_PLUGIN_URL . 'js/admin-support.js', array('jquery', 'wp-i18n'), DOTES_FAQ_GENERATOR_VERSION, true);
-        wp_set_script_translations('dotes-faq-admin-support', 'dotes-faq-generator');
+        wp_set_script_translations('dotes-faq-admin-support', 'dotes-faq-generator', dotes_faq_generator_script_translations_path());
         dotes_support_enqueue('dotes-faq-admin-support', 'dotes-faq-admin-support'); // CSS/JS da subaba "Suporte Pro" (impressos no rodapé).
         ?>
 <?php include DOTES_FAQ_GENERATOR_PLUGIN_PATH . 'templates/admin/tab-suporte.php'; ?>

@@ -208,7 +208,7 @@
             },
             beforeSend: function() {
 
-                $('#categories-list').html('<div class="loading-categories">' + escapeHtml(__('Carregando categorias…', 'dotes-faq-generator')) + '</div>');
+                $('#categories-list').html('<div class="loading-categories">' + escapeHtml(__('Loading categories…', 'dotes-faq-generator')) + '</div>');
             },
             success: function(response) {
 
@@ -218,12 +218,12 @@
                     displayCategories(response.data);
                 } else {
 
-                    $('#categories-list').html('<div class="error-categories">' + escapeHtml(sprintf(__('Erro ao carregar categorias: %s', 'dotes-faq-generator'), response.data)) + '</div>');
+                    $('#categories-list').html('<div class="error-categories">' + escapeHtml(sprintf(__('Error loading categories: %s', 'dotes-faq-generator'), response.data)) + '</div>');
                 }
             },
             error: function(xhr, status, error) {
 
-                $('#categories-list').html('<div class="error-categories">' + escapeHtml(__('Erro de conexão ao carregar categorias.', 'dotes-faq-generator')) + '</div>');
+                $('#categories-list').html('<div class="error-categories">' + escapeHtml(__('Connection error while loading categories.', 'dotes-faq-generator')) + '</div>');
             }
         });
     }
@@ -244,7 +244,7 @@
         
         if (!categories || categories.length === 0) {
 
-            $container.append('<p class="no-categories">' + escapeHtml(__('Nenhuma categoria encontrada.', 'dotes-faq-generator')) + ' <a href="#" id="add-first-category">' + escapeHtml(__('Adicionar a primeira categoria', 'dotes-faq-generator')) + '</a></p>');
+            $container.append('<p class="no-categories">' + escapeHtml(__('No categories found.', 'dotes-faq-generator')) + ' <a href="#" id="add-first-category">' + escapeHtml(__('Add the first category', 'dotes-faq-generator')) + '</a></p>');
             return;
         }
         
@@ -268,8 +268,8 @@
             }
             html += '    </div>';
             html += '    <div class="category-actions">';
-            html += '        <button class="edit-category button button-small" data-id="' + category.id + '">' + escapeHtml(__('Editar', 'dotes-faq-generator')) + '</button>';
-            html += '        <button class="delete-category button button-small" data-id="' + category.id + '">' + escapeHtml(__('Excluir', 'dotes-faq-generator')) + '</button>';
+            html += '        <button class="edit-category button button-small" data-id="' + category.id + '">' + escapeHtml(__('Edit', 'dotes-faq-generator')) + '</button>';
+            html += '        <button class="delete-category button button-small" data-id="' + category.id + '">' + escapeHtml(__('Delete', 'dotes-faq-generator')) + '</button>';
             html += '    </div>';
             html += '</div>';
         });
@@ -305,7 +305,7 @@
         
         // Set modal title and populate form if editing
         if (categoryData) {
-            $('#category-modal-title').text(__('Editar categoria', 'dotes-faq-generator'));
+            $('#category-modal-title').text(__('Edit category', 'dotes-faq-generator'));
             $('#category_id').val(categoryData.id);
             $('#category_name').val(categoryData.name);
             $('#category_slug').val(categoryData.slug);
@@ -313,7 +313,7 @@
             $('#category_icon').val(categoryData.icon || '');
             $('#category_color').val(categoryData.color || '#0073aa');
         } else {
-            $('#category-modal-title').text(__('Nova categoria', 'dotes-faq-generator'));
+            $('#category-modal-title').text(__('New category', 'dotes-faq-generator'));
             $('#category_color').val('#0073aa');
         }
         
@@ -404,7 +404,7 @@
     function deleteCategory(categoryId) {
 
         
-        if (!confirm(__('Excluir esta categoria? As FAQs dela ficam sem categoria.', 'dotes-faq-generator'))) {
+        if (!confirm(__('Delete this category? Its FAQs will be left without a category.', 'dotes-faq-generator'))) {
             return;
         }
         
@@ -421,12 +421,12 @@
                     loadCategories(); // Reload categories list
 
                 } else {
-                    alert(sprintf(__('Erro ao excluir a categoria: %s', 'dotes-faq-generator'), response.data));
+                    alert(sprintf(__('Error deleting the category: %s', 'dotes-faq-generator'), response.data));
                 }
             },
             error: function(xhr, status, error) {
 
-                alert(__('Erro de conexão ao excluir a categoria.', 'dotes-faq-generator'));
+                alert(__('Connection error while deleting the category.', 'dotes-faq-generator'));
             }
         });
     }
@@ -472,7 +472,7 @@
         // Validation
         if (!name || name.trim() === '') {
 
-            showModalNotice(__('Informe o nome da categoria.', 'dotes-faq-generator'), 'error', $modal);
+            showModalNotice(__('Enter the category name.', 'dotes-faq-generator'), 'error', $modal);
             $('#category_name').focus();
             return;
         }
@@ -481,7 +481,7 @@
         
         if (name.length < 3) {
 
-            showModalNotice(__('O nome da categoria precisa de pelo menos 3 caracteres.', 'dotes-faq-generator'), 'error', $modal);
+            showModalNotice(__('The category name must be at least 3 characters long.', 'dotes-faq-generator'), 'error', $modal);
             $('#category_name').focus();
             return;
         }
@@ -504,7 +504,7 @@
         
         if (!slug) {
 
-            showModalNotice(__('Informe o slug da categoria.', 'dotes-faq-generator'), 'error', $modal);
+            showModalNotice(__('Enter the category slug.', 'dotes-faq-generator'), 'error', $modal);
             $('#category_slug').focus();
             return;
         }
@@ -538,7 +538,7 @@
             data: data,
             beforeSend: function() {
                 $modal.data('saving', true);
-                $('#save-category').prop('disabled', true).text(__('Salvando…', 'dotes-faq-generator'));
+                $('#save-category').prop('disabled', true).text(__('Saving…', 'dotes-faq-generator'));
                 $('.save-category').prop('disabled', true);
             },
             success: function(response) {
@@ -546,7 +546,7 @@
                 
                 if (response && response.success) {
 
-                    showModalNotice(__('Categoria salva.', 'dotes-faq-generator'), 'success', $modal);
+                    showModalNotice(__('Category saved.', 'dotes-faq-generator'), 'success', $modal);
                     
                     // Close modal and reload categories after short delay
                     setTimeout(function() {
@@ -560,20 +560,20 @@
                         }, 300);
                     }, 1500);
                 } else {
-                    var errorMessage = response && response.data ? response.data : __('erro desconhecido', 'dotes-faq-generator');
+                    var errorMessage = response && response.data ? response.data : __('unknown error', 'dotes-faq-generator');
 
-                    showModalNotice(sprintf(__('Erro ao salvar a categoria: %s', 'dotes-faq-generator'), errorMessage), 'error', $modal);
+                    showModalNotice(sprintf(__('Error saving the category: %s', 'dotes-faq-generator'), errorMessage), 'error', $modal);
                 }
             },
             error: function(xhr, status, error) {
 
 
 
-                showModalNotice(sprintf(__('Erro de conexão ao salvar a categoria: %s', 'dotes-faq-generator'), error), 'error', $modal);
+                showModalNotice(sprintf(__('Connection error while saving the category: %s', 'dotes-faq-generator'), error), 'error', $modal);
             },
             complete: function() {
                 $modal.data('saving', false);
-                $('#save-category').prop('disabled', false).text(__('Salvar categoria', 'dotes-faq-generator'));
+                $('#save-category').prop('disabled', false).text(__('Save category', 'dotes-faq-generator'));
                 $('.save-category').prop('disabled', false);
             }
         });
@@ -628,25 +628,25 @@
             pageLength: 10,
             lengthMenu: [[10, 25, 50, 100], [10, 25, 50, 100]],
             language: {
-                processing: __('Processando…', 'dotes-faq-generator'),
-                search: __('Pesquisar:', 'dotes-faq-generator'),
-                lengthMenu: __('Mostrar _MENU_ por página', 'dotes-faq-generator'),
-                info: __('_START_ a _END_ de _TOTAL_', 'dotes-faq-generator'),
-                infoEmpty: __('Nenhuma FAQ', 'dotes-faq-generator'),
-                infoFiltered: __('(filtrado de _MAX_)', 'dotes-faq-generator'),
+                processing: __('Processing…', 'dotes-faq-generator'),
+                search: __('Search:', 'dotes-faq-generator'),
+                lengthMenu: __('Show _MENU_ per page', 'dotes-faq-generator'),
+                info: __('_START_ to _END_ of _TOTAL_', 'dotes-faq-generator'),
+                infoEmpty: __('No FAQs', 'dotes-faq-generator'),
+                infoFiltered: __('(filtered from _MAX_)', 'dotes-faq-generator'),
                 infoPostFix: "",
-                loadingRecords: __('Carregando…', 'dotes-faq-generator'),
-                zeroRecords: __('Nenhuma FAQ encontrada', 'dotes-faq-generator'),
-                emptyTable: __('Nenhuma FAQ cadastrada ainda', 'dotes-faq-generator'),
+                loadingRecords: __('Loading…', 'dotes-faq-generator'),
+                zeroRecords: __('No FAQs found', 'dotes-faq-generator'),
+                emptyTable: __('No FAQs added yet', 'dotes-faq-generator'),
                 paginate: {
-                    first: __('Primeira', 'dotes-faq-generator'),
-                    previous: __('Anterior', 'dotes-faq-generator'),
-                    next: __('Próxima', 'dotes-faq-generator'),
-                    last: __('Última', 'dotes-faq-generator')
+                    first: __('First', 'dotes-faq-generator'),
+                    previous: __('Previous', 'dotes-faq-generator'),
+                    next: __('Next', 'dotes-faq-generator'),
+                    last: __('Last', 'dotes-faq-generator')
                 },
                 aria: {
-                    sortAscending: __(': ordenar em ordem crescente', 'dotes-faq-generator'),
-                    sortDescending: __(': ordenar em ordem decrescente', 'dotes-faq-generator')
+                    sortAscending: __(': sort ascending', 'dotes-faq-generator'),
+                    sortDescending: __(': sort descending', 'dotes-faq-generator')
                 }
             },
             dom: '<"row"<"col-sm-12 col-md-6"l><"col-sm-12 col-md-6"f>>' +
@@ -701,7 +701,7 @@
      */
     function deleteFAQGroup(faqGroupId) {
         
-        if (!confirm(__('Excluir esta FAQ e todas as perguntas dela? Isso não pode ser desfeito.', 'dotes-faq-generator'))) {
+        if (!confirm(__('Delete this FAQ and all of its questions? This cannot be undone.', 'dotes-faq-generator'))) {
             return;
         }
         
@@ -717,13 +717,13 @@
                 if (response.success) {
                     // Reload DataTable
                     window.faqDataTable.ajax.reload(null, false);
-                    showModalNotice(__('FAQ excluída.', 'dotes-faq-generator'), 'success', $('#faq-editor-modal'));
+                    showModalNotice(__('FAQ deleted.', 'dotes-faq-generator'), 'success', $('#faq-editor-modal'));
                 } else {
-                    showModalNotice(sprintf(__('Erro ao excluir a FAQ: %s', 'dotes-faq-generator'), response.data), 'error', $('#faq-editor-modal'));
+                    showModalNotice(sprintf(__('Error deleting the FAQ: %s', 'dotes-faq-generator'), response.data), 'error', $('#faq-editor-modal'));
                 }
             },
             error: function() {
-                showModalNotice(__('Erro de conexão.', 'dotes-faq-generator'), 'error', $('#faq-editor-modal'));
+                showModalNotice(__('Connection error.', 'dotes-faq-generator'), 'error', $('#faq-editor-modal'));
             }
         });
     }
@@ -745,11 +745,11 @@
                 if (response.success && response.data) {
                     openFAQModal(response.data);
                 } else {
-                    showModalNotice(sprintf(__('Erro ao carregar a FAQ: %s', 'dotes-faq-generator'), response.data), 'error', $('#faq-editor-modal'));
+                    showModalNotice(sprintf(__('Error loading the FAQ: %s', 'dotes-faq-generator'), response.data), 'error', $('#faq-editor-modal'));
                 }
             },
             error: function() {
-                showModalNotice(__('Erro de conexão.', 'dotes-faq-generator'), 'error', $('#faq-editor-modal'));
+                showModalNotice(__('Connection error.', 'dotes-faq-generator'), 'error', $('#faq-editor-modal'));
             }
         });
     }
@@ -781,13 +781,13 @@
                 } else {
                     // Restore button state
                     $button.html(originalHtml).prop('disabled', false);
-                    showModalNotice(sprintf(__('Erro ao alterar o status: %s', 'dotes-faq-generator'), response.data), 'error', $('#faq-editor-modal'));
+                    showModalNotice(sprintf(__('Error changing the status: %s', 'dotes-faq-generator'), response.data), 'error', $('#faq-editor-modal'));
                 }
             },
             error: function() {
                 // Restore button state
                 $button.html(originalHtml).prop('disabled', false);
-                showModalNotice(__('Erro de conexão.', 'dotes-faq-generator'), 'error', $('#faq-editor-modal'));
+                showModalNotice(__('Connection error.', 'dotes-faq-generator'), 'error', $('#faq-editor-modal'));
             }
         });
     }
@@ -856,21 +856,21 @@
         // Only show remove button if it's not the first question
         var removeButtonHtml = index > 0 ? 
             '<button type="button" class="remove-question button button-secondary" data-index="' + index + '">' +
-                '<i class="fas fa-trash"></i> ' + escapeHtml(__('Remover', 'dotes-faq-generator')) +
+                '<i class="fas fa-trash"></i> ' + escapeHtml(__('Remove', 'dotes-faq-generator')) +
             '</button>' : '';
         
         var questionHtml = '<div class="faq-question-item" data-index="' + index + '"' + (faqId ? ' data-faq-id="' + parseInt(faqId, 10) + '"' : '') + '>' +
             '<div class="faq-question-header">' +
-                '<h4>' + escapeHtml(sprintf(__('Pergunta %d', 'dotes-faq-generator'), index + 1)) + '</h4>' +
+                '<h4>' + escapeHtml(sprintf(__('Question %d', 'dotes-faq-generator'), index + 1)) + '</h4>' +
                 removeButtonHtml +
             '</div>' +
             '<div class="faq-question-fields">' +
-                '<label for="faq_question_' + index + '" class="question-label">' + escapeHtml(__('Pergunta:', 'dotes-faq-generator')) + '</label>' +
+                '<label for="faq_question_' + index + '" class="question-label">' + escapeHtml(__('Question:', 'dotes-faq-generator')) + '</label>' +
                 '<input type="text" name="faq_questions[' + index + '][question]" id="faq_question_' + index + '" ' +
-                    'class="faq-question-input" value="' + escapeHtml(questionText || '') + '" placeholder="Digite a pergunta..." required>' +
-                '<label for="' + editorId + '" class="answer-label">' + escapeHtml(__('Resposta:', 'dotes-faq-generator')) + '</label>' +
+                    'class="faq-question-input" value="' + escapeHtml(questionText || '') + '" placeholder="' + escapeHtml(__('Type the question...', 'dotes-faq-generator')) + '" required>' +
+                '<label for="' + editorId + '" class="answer-label">' + escapeHtml(__('Answer:', 'dotes-faq-generator')) + '</label>' +
                 '<textarea name="faq_questions[' + index + '][answer]" id="' + editorId + '" ' +
-                    'class="faq-answer-textarea" rows="5" placeholder="Digite a resposta..." required>' + escapeHtml(answerText || '') + '</textarea>' +
+                    'class="faq-answer-textarea" rows="5" placeholder="' + escapeHtml(__('Type the answer...', 'dotes-faq-generator')) + '" required>' + escapeHtml(answerText || '') + '</textarea>' +
             '</div>' +
         '</div>';
         
@@ -908,7 +908,7 @@
         closeFAQModal();
         
         if (groupData) {
-            $('#faq-modal-title').text(sprintf(__('Editar FAQ #%d', 'dotes-faq-generator'), parseInt(groupData.group_id, 10)));
+            $('#faq-modal-title').text(sprintf(__('Edit FAQ #%d', 'dotes-faq-generator'), parseInt(groupData.group_id, 10)));
             loadFAQGroupIntoModal(groupData);
         } else {
             populateEditorFields({}, null);
@@ -994,7 +994,7 @@
         }
         $('#faq_id').val('');
         $('#faq_title').val('');
-        $('#faq-modal-title').text(__('Nova FAQ', 'dotes-faq-generator'));
+        $('#faq-modal-title').text(__('New FAQ', 'dotes-faq-generator'));
         
         // Remove all extra questions, keep only the first one
         var $container = $modal.find('#faq-questions-container');
@@ -1006,7 +1006,7 @@
             $firstQuestion.removeAttr('data-faq-id').removeData('faq-id');
             $firstQuestion.find('input').val('').attr('value', '');
             $firstQuestion.find('textarea').val('').text('');
-            $firstQuestion.find('.faq-question-header h4').text(sprintf(__('Pergunta %d', 'dotes-faq-generator'), 1));
+            $firstQuestion.find('.faq-question-header h4').text(sprintf(__('Question %d', 'dotes-faq-generator'), 1));
             $firstQuestion.find('.remove-question').hide(); // Hide remove button for first question
         }
         
@@ -1054,21 +1054,21 @@
             
             // Validate individual question
             if (!question || question.trim() === '') {
-                showModalNotice(sprintf(__('Preencha a pergunta %d.', 'dotes-faq-generator'), index + 1), 'error', $modal);
+                showModalNotice(sprintf(__('Fill in question %d.', 'dotes-faq-generator'), index + 1), 'error', $modal);
                 $item.find('input[name*="[question]"]').focus();
                 hasErrors = true;
                 return false;
             }
             
             if (question.trim().length < 5) {
-                showModalNotice(sprintf(__('A pergunta %d precisa de pelo menos 5 caracteres.', 'dotes-faq-generator'), index + 1), 'error', $modal);
+                showModalNotice(sprintf(__('Question %d must be at least 5 characters long.', 'dotes-faq-generator'), index + 1), 'error', $modal);
                 $item.find('input[name*="[question]"]').focus();
                 hasErrors = true;
                 return false;
             }
             
             if (!answer || answer.trim() === '') {
-                showModalNotice(sprintf(__('Preencha a resposta %d.', 'dotes-faq-generator'), index + 1), 'error', $modal);
+                showModalNotice(sprintf(__('Fill in answer %d.', 'dotes-faq-generator'), index + 1), 'error', $modal);
                 var $answerField = $item.find('textarea[name*="[answer]"]');
                 if ($answerField.length && $answerField.is(':visible')) {
                     try {
@@ -1082,7 +1082,7 @@
             }
             
             if (answer.trim().length < 10) {
-                showModalNotice(sprintf(__('A resposta %d precisa de pelo menos 10 caracteres.', 'dotes-faq-generator'), index + 1), 'error', $modal);
+                showModalNotice(sprintf(__('Answer %d must be at least 10 characters long.', 'dotes-faq-generator'), index + 1), 'error', $modal);
                 var $answerField = $item.find('textarea[name*="[answer]"]');
                 if ($answerField.length && $answerField.is(':visible')) {
                     try {
@@ -1107,13 +1107,13 @@
         }
         
         if (!categoryId) {
-            showModalNotice(__('Escolha uma categoria para a FAQ.', 'dotes-faq-generator'), 'error', $modal);
+            showModalNotice(__('Choose a category for the FAQ.', 'dotes-faq-generator'), 'error', $modal);
             $('#faq_category').focus();
             return;
         }
         
         if (questions.length === 0) {
-            showModalNotice(__('Adicione pelo menos uma pergunta.', 'dotes-faq-generator'), 'error', $modal);
+            showModalNotice(__('Add at least one question.', 'dotes-faq-generator'), 'error', $modal);
             return;
         }
         
@@ -1172,13 +1172,13 @@
             data: data,
             beforeSend: function() {
                 $modal.data('saving', true);
-                $('.save-faq').prop('disabled', true).text(__('Salvando…', 'dotes-faq-generator'));
+                $('.save-faq').prop('disabled', true).text(__('Saving…', 'dotes-faq-generator'));
             },
             success: function(response) {
 
                 
                 if (response && response.success) {
-                    var message = response.data && response.data.message ? response.data.message : __('FAQ salva.', 'dotes-faq-generator');
+                    var message = response.data && response.data.message ? response.data.message : __('FAQ saved.', 'dotes-faq-generator');
                     showModalNotice(message, 'success', $modal);
                     
                     // Close modal after a short delay to show success message
@@ -1199,17 +1199,17 @@
                         }
                     }, 1500);
                 } else {
-                    showModalNotice(sprintf(__('Erro: %s', 'dotes-faq-generator'), response.data || __('erro desconhecido', 'dotes-faq-generator')), 'error', $modal);
+                    showModalNotice(sprintf(__('Error: %s', 'dotes-faq-generator'), response.data || __('unknown error', 'dotes-faq-generator')), 'error', $modal);
                 }
             },
             error: function(xhr, status, error) {
 
 
-                showModalNotice(sprintf(__('Erro de conexão: %s', 'dotes-faq-generator'), error), 'error', $modal);
+                showModalNotice(sprintf(__('Connection error: %s', 'dotes-faq-generator'), error), 'error', $modal);
             },
             complete: function() {
                 $modal.data('saving', false);
-                $('.save-faq').prop('disabled', false).text(__('Salvar FAQ', 'dotes-faq-generator'));
+                $('.save-faq').prop('disabled', false).text(__('Save FAQ', 'dotes-faq-generator'));
             }
         });
     }
@@ -1230,7 +1230,7 @@
             success: function(response) {
                 if (response.success) {
                     var select = $('#faq_category');
-                    select.empty().append('<option value="">Selecione uma categoria</option>');
+                    select.empty().append($('<option value="">').text(__('Select a category', 'dotes-faq-generator')));
                     
                     response.data.forEach(function(category) {
                         select.append($('<option>').val(category.id).text(category.name));
@@ -1308,7 +1308,7 @@
         
         // Check maximum questions limit
         if ($container.find('.faq-question-item').length >= 10) {
-            showModalNotice(__('Cada FAQ aceita até 10 perguntas.', 'dotes-faq-generator'), 'error', $modal);
+            showModalNotice(__('Each FAQ allows up to 10 questions.', 'dotes-faq-generator'), 'error', $modal);
             return;
         }
         
@@ -1321,21 +1321,21 @@
         // Only show remove button if it's not the first question
         var removeButtonHtml = index > 0 ? 
             '<button type="button" class="remove-question button button-secondary" data-index="' + index + '">' +
-                '<i class="fas fa-trash"></i> ' + escapeHtml(__('Remover', 'dotes-faq-generator')) +
+                '<i class="fas fa-trash"></i> ' + escapeHtml(__('Remove', 'dotes-faq-generator')) +
             '</button>' : '';
         
         var newQuestionHtml = '<div class="faq-question-item" data-index="' + index + '">' +
             '<div class="faq-question-header">' +
-                '<h4>' + escapeHtml(sprintf(__('Pergunta %d', 'dotes-faq-generator'), index + 1)) + '</h4>' +
+                '<h4>' + escapeHtml(sprintf(__('Question %d', 'dotes-faq-generator'), index + 1)) + '</h4>' +
                 removeButtonHtml +
             '</div>' +
             '<div class="faq-question-fields">' +
-                '<label for="faq_question_' + index + '" class="question-label">' + escapeHtml(__('Pergunta:', 'dotes-faq-generator')) + '</label>' +
+                '<label for="faq_question_' + index + '" class="question-label">' + escapeHtml(__('Question:', 'dotes-faq-generator')) + '</label>' +
                 '<input type="text" name="faq_questions[' + index + '][question]" id="faq_question_' + index + '" ' +
-                    'class="faq-question-input" placeholder="Digite a pergunta..." required>' +
-                '<label for="' + editorId + '" class="answer-label">' + escapeHtml(__('Resposta:', 'dotes-faq-generator')) + '</label>' +
+                    'class="faq-question-input" placeholder="' + escapeHtml(__('Type the question...', 'dotes-faq-generator')) + '" required>' +
+                '<label for="' + editorId + '" class="answer-label">' + escapeHtml(__('Answer:', 'dotes-faq-generator')) + '</label>' +
                 '<textarea name="faq_questions[' + index + '][answer]" id="' + editorId + '" ' +
-                    'class="faq-answer-textarea" rows="5" placeholder="Digite a resposta..." required></textarea>' +
+                    'class="faq-answer-textarea" rows="5" placeholder="' + escapeHtml(__('Type the answer...', 'dotes-faq-generator')) + '" required></textarea>' +
             '</div>' +
         '</div>';
         
@@ -1427,7 +1427,7 @@
             $item.attr('data-index', newIndex).data('index', newIndex);
             
             // Update header text
-            $item.find('.faq-question-header h4').text(sprintf(__('Pergunta %d', 'dotes-faq-generator'), newIndex + 1));
+            $item.find('.faq-question-header h4').text(sprintf(__('Question %d', 'dotes-faq-generator'), newIndex + 1));
             
             // Update remove button data-index and visibility
             var $removeButton = $item.find('.remove-question');

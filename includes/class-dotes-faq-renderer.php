@@ -323,13 +323,13 @@ class Dotes_FAQ_Renderer {
         $not_helpful_count = intval($faq->not_helpful_count);
         
         $output = '<div class="dotes-faq-helpful">';
-        $output .= '<p class="dotes-faq-helpful-text">' . esc_html(!empty($settings['helpful_text']) ? $settings['helpful_text'] : __('Esta resposta foi útil?', 'dotes-faq-generator')) . '</p>';
+        $output .= '<p class="dotes-faq-helpful-text">' . esc_html(!empty($settings['helpful_text']) ? $settings['helpful_text'] : __('Was this answer helpful?', 'dotes-faq-generator')) . '</p>';
         $output .= '<div class="dotes-faq-helpful-buttons">';
         $output .= '<button type="button" class="dotes-faq-helpful-btn helpful" data-faq-id="' . esc_attr($faq_id) . '" data-action="helpful">';
-        $output .= '👍 ' . esc_html__('Sim', 'dotes-faq-generator') . ' (' . esc_html(number_format_i18n($helpful_count)) . ')';
+        $output .= '👍 ' . esc_html__('Yes', 'dotes-faq-generator') . ' (' . esc_html(number_format_i18n($helpful_count)) . ')';
         $output .= '</button>';
         $output .= '<button type="button" class="dotes-faq-helpful-btn not-helpful" data-faq-id="' . esc_attr($faq_id) . '" data-action="not_helpful">';
-        $output .= '👎 ' . esc_html__('Não', 'dotes-faq-generator') . ' (' . esc_html(number_format_i18n($not_helpful_count)) . ')';
+        $output .= '👎 ' . esc_html__('No', 'dotes-faq-generator') . ' (' . esc_html(number_format_i18n($not_helpful_count)) . ')';
         $output .= '</button>';
         $output .= '</div>';
         $output .= '</div>';

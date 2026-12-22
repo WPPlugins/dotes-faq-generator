@@ -13,8 +13,8 @@ if (!defined('ABSPATH')) {
         <div id="faq-editor-modal" class="dotes-modal" style="display: none;">
             <div class="dotes-modal-content">
                 <div class="dotes-modal-header">
-                    <h3 id="faq-modal-title"><?php esc_html_e('Nova FAQ', 'dotes-faq-generator'); ?></h3>
-                    <button type="button" class="dotes-modal-close" aria-label="<?php esc_attr_e('Fechar', 'dotes-faq-generator'); ?>">×</button>
+                    <h3 id="faq-modal-title"><?php esc_html_e('New FAQ', 'dotes-faq-generator'); ?></h3>
+                    <button type="button" class="dotes-modal-close" aria-label="<?php esc_attr_e('Close', 'dotes-faq-generator'); ?>">×</button>
                 </div>
                 
                 <div class="dotes-modal-body">
@@ -23,41 +23,41 @@ if (!defined('ABSPATH')) {
                         
                         <table class="form-table">
                             <tr>
-                                <th><label for="faq_category"><?php esc_html_e('Categoria', 'dotes-faq-generator'); ?></label></th>
+                                <th><label for="faq_category"><?php esc_html_e('Category', 'dotes-faq-generator'); ?></label></th>
                                 <td>
                                     <select id="faq_category" name="category_id" required>
-                                        <option value=""><?php esc_html_e('Selecione uma categoria', 'dotes-faq-generator'); ?></option>
+                                        <option value=""><?php esc_html_e('Select a category', 'dotes-faq-generator'); ?></option>
                                     </select>
-                                    <p class="description"><?php esc_html_e('Categoria onde a FAQ será organizada.', 'dotes-faq-generator'); ?></p>
+                                    <p class="description"><?php esc_html_e('Category the FAQ will be organized under.', 'dotes-faq-generator'); ?></p>
                                 </td>
                             </tr>
                             
                             <tr>
-                                <th><label for="faq_title"><?php esc_html_e('Título da FAQ', 'dotes-faq-generator'); ?></label></th>
+                                <th><label for="faq_title"><?php esc_html_e('FAQ title', 'dotes-faq-generator'); ?></label></th>
                                 <td>
-                                    <input type="text" id="faq_title" name="faq_title" class="large-text" placeholder="<?php esc_attr_e('Opcional', 'dotes-faq-generator'); ?>">
-                                    <p class="description"><?php esc_html_e('Aparece acima das perguntas. Em branco, nenhum título é exibido.', 'dotes-faq-generator'); ?></p>
+                                    <input type="text" id="faq_title" name="faq_title" class="large-text" placeholder="<?php esc_attr_e('Optional', 'dotes-faq-generator'); ?>">
+                                    <p class="description"><?php esc_html_e('Shown above the questions. If left blank, no title is displayed.', 'dotes-faq-generator'); ?></p>
                                 </td>
                             </tr>
                             
                             <tr>
                                 <th style="vertical-align: top; padding-top: 20px;">
-                                    <label><?php esc_html_e('Perguntas e respostas', 'dotes-faq-generator'); ?></label>
+                                    <label><?php esc_html_e('Questions and answers', 'dotes-faq-generator'); ?></label>
                                 </th>
                                 <td>
                                     <div id="faq-questions-container">
                                         <div class="faq-question-item" data-index="0">
                                             <div class="faq-question-header">
-                                                <h4><?php esc_html_e('Pergunta 1', 'dotes-faq-generator'); ?></h4>
+                                                <h4><?php esc_html_e('Question 1', 'dotes-faq-generator'); ?></h4>
                                                 <button type="button" class="remove-question button-link-delete" style="display: none;">
-                                                    <i class="fas fa-times" aria-hidden="true"></i> <?php esc_html_e('Remover', 'dotes-faq-generator'); ?>
+                                                    <i class="fas fa-times" aria-hidden="true"></i> <?php esc_html_e('Remove', 'dotes-faq-generator'); ?>
                                                 </button>
                                             </div>
                                             <div class="faq-question-fields">
-                                                <label class="question-label"><?php esc_html_e('Pergunta:', 'dotes-faq-generator'); ?></label>
+                                                <label class="question-label"><?php esc_html_e('Question:', 'dotes-faq-generator'); ?></label>
                                                 <input type="text" name="faq_questions[0][question]" class="large-text faq-question-input" required>
                                                 
-                                                <label class="answer-label"><?php esc_html_e('Resposta:', 'dotes-faq-generator'); ?></label>
+                                                <label class="answer-label"><?php esc_html_e('Answer:', 'dotes-faq-generator'); ?></label>
                                                 <div class="answer-editor-container">
                                                     <textarea name="faq_questions[0][answer]" id="faq_answer_0" class="faq-answer-textarea" rows="6" required></textarea>
                                                 </div>
@@ -67,12 +67,12 @@ if (!defined('ABSPATH')) {
                                     
                                     <div class="faq-questions-actions">
                                         <button type="button" id="add-question" class="button button-secondary">
-                                            <i class="fas fa-plus" aria-hidden="true"></i> <?php esc_html_e('Adicionar pergunta', 'dotes-faq-generator'); ?>
+                                            <i class="fas fa-plus" aria-hidden="true"></i> <?php esc_html_e('Add question', 'dotes-faq-generator'); ?>
                                         </button>
                                     </div>
                                     
                                     <p class="description">
-                                        <?php esc_html_e('Reúna perguntas do mesmo assunto, até 10 por FAQ.', 'dotes-faq-generator'); ?>
+                                        <?php esc_html_e('Group questions on the same topic, up to 10 per FAQ.', 'dotes-faq-generator'); ?>
                                     </p>
                                 </td>
                             </tr>
@@ -80,14 +80,14 @@ if (!defined('ABSPATH')) {
                             <tr>
                                 <th>
                                     <i class="fas fa-star" aria-hidden="true"></i>
-                                    <?php esc_html_e('Destaque', 'dotes-faq-generator'); ?>
+                                    <?php esc_html_e('Featured', 'dotes-faq-generator'); ?>
                                 </th>
                                 <td class="fancy_checkbox">
                                     <input type="checkbox" id="faq_featured" name="featured" value="1">
                                     <label for="faq_featured">
-                                        <strong><?php esc_html_e('Marcar como FAQ em destaque', 'dotes-faq-generator'); ?></strong>
+                                        <strong><?php esc_html_e('Mark as featured FAQ', 'dotes-faq-generator'); ?></strong>
                                     </label>
-                                    <p class="description"><?php esc_html_e('Aparece primeiro nas listagens, com o selo "Destaque", e no shortcode com featured="true".', 'dotes-faq-generator'); ?></p>
+                                    <p class="description"><?php esc_html_e('Shown first in listings, with the "Featured" badge, and in the shortcode with featured="true".', 'dotes-faq-generator'); ?></p>
                                 </td>
                             </tr>
                             
@@ -108,10 +108,10 @@ if (!defined('ABSPATH')) {
                 
                 <div class="dotes-modal-footer">
                     <button type="button" class="button button-primary save-faq">
-                        <?php esc_html_e('Salvar FAQ', 'dotes-faq-generator'); ?>
+                        <?php esc_html_e('Save FAQ', 'dotes-faq-generator'); ?>
                     </button>
                     <button type="button" class="button button-secondary dotes-modal-close">
-                        <?php esc_html_e('Cancelar', 'dotes-faq-generator'); ?>
+                        <?php esc_html_e('Cancel', 'dotes-faq-generator'); ?>
                     </button>
                 </div>
             </div>

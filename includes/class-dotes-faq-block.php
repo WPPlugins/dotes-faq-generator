@@ -39,7 +39,7 @@ class Dotes_FAQ_Block {
             true
         );
         if (function_exists('wp_set_script_translations')) {
-            wp_set_script_translations('dotes-faq-block-editor', 'dotes-faq-generator');
+            wp_set_script_translations('dotes-faq-block-editor', 'dotes-faq-generator', dotes_faq_generator_script_translations_path());
         }
         
         register_block_type(DOTES_FAQ_GENERATOR_PLUGIN_PATH . 'blocks/faq', array(

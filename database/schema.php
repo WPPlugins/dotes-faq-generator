@@ -136,25 +136,25 @@ function dotes_faq_generator_create_tables(&$error = '') {
     // Insert default categories
     $default_categories = array(
         array(
-            'name' => 'Geral',
+            'name' => __('General', 'dotes-faq-generator'),
             'slug' => 'geral',
-            'description' => 'Perguntas gerais',
+            'description' => __('General questions', 'dotes-faq-generator'),
             'icon' => 'fas fa-question-circle',
             'color' => '#075e54',
             'sort_order' => 1
         ),
         array(
-            'name' => 'Suporte',
+            'name' => __('Support', 'dotes-faq-generator'),
             'slug' => 'suporte',
-            'description' => 'Perguntas de suporte técnico',
+            'description' => __('Technical support questions', 'dotes-faq-generator'),
             'icon' => 'fas fa-life-ring',
             'color' => '#25d366',
             'sort_order' => 2
         ),
         array(
-            'name' => 'Vendas',
+            'name' => __('Sales', 'dotes-faq-generator'),
             'slug' => 'vendas',
-            'description' => 'Perguntas sobre vendas e preços',
+            'description' => __('Questions about sales and pricing', 'dotes-faq-generator'),
             'icon' => 'fas fa-shopping-cart',
             'color' => '#0073aa',
             'sort_order' => 3

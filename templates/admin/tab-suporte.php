@@ -10,22 +10,22 @@ if (!defined('ABSPATH')) {
 }
 ?>
 
-        <h2><?php esc_html_e('Suporte', 'dotes-faq-generator'); ?></h2>
+        <h2><?php esc_html_e('Support', 'dotes-faq-generator'); ?></h2>
 
         <div class="suporte-container">
             
             <div class="dotes-subtabs">
                 <ul class="dotes-subtabs-nav">
-                    <li><a href="#subtab-sistema" class="active"><i class="fas fa-cogs"></i> <?php esc_html_e('Sistema', 'dotes-faq-generator'); ?></a></li>
+                    <li><a href="#subtab-sistema" class="active"><i class="fas fa-cogs"></i> <?php esc_html_e('System', 'dotes-faq-generator'); ?></a></li>
                     <li><a href="#subtab-faq"><i class="fas fa-question-circle"></i> <?php esc_html_e('FAQ', 'dotes-faq-generator'); ?></a></li>
                     <li><a href="#subtab-backup"><i class="fas fa-download"></i> <?php esc_html_e('Backup/Import', 'dotes-faq-generator'); ?></a></li>
-                    <li><a href="#subtab-suporte-pro"><i class="fas fa-headset"></i> <?php esc_html_e('Suporte Pro', 'dotes-faq-generator'); ?></a></li>
+                    <li><a href="#subtab-suporte-pro"><i class="fas fa-headset"></i> <?php esc_html_e('Pro support', 'dotes-faq-generator'); ?></a></li>
                 </ul>
 
                 <!-- Aba Sistema -->
                 <div id="subtab-sistema" class="subtab-content active">
                     <div class="suporte-section">
-                        <h3><i class="fas fa-cogs"></i> <?php esc_html_e('Informações do Sistema', 'dotes-faq-generator'); ?></h3>
+                        <h3><i class="fas fa-cogs"></i> <?php esc_html_e('System information', 'dotes-faq-generator'); ?></h3>
                         <table class="form-table">
                             <tr>
                                 <th><?php esc_html_e('Plugin', 'dotes-faq-generator'); ?></th>
@@ -40,33 +40,33 @@ if (!defined('ABSPATH')) {
                                 <td><code><?php echo esc_html(PHP_VERSION); ?></code></td>
                             </tr>
                             <tr>
-                                <th><?php esc_html_e('Tema Ativo', 'dotes-faq-generator'); ?></th>
+                                <th><?php esc_html_e('Active theme', 'dotes-faq-generator'); ?></th>
                                 <td><code><?php echo esc_html($theme->get('Name') . ' v' . $theme->get('Version')); ?></code></td>
                             </tr>
                             <tr>
-                                <th><?php esc_html_e('Plugins Ativos', 'dotes-faq-generator'); ?></th>
+                                <th><?php esc_html_e('Active plugins', 'dotes-faq-generator'); ?></th>
                                 <td><code><?php echo esc_html(number_format_i18n((int) $total_plugins)); ?></code></td>
                             </tr>
                             <tr>
-                                <th><?php esc_html_e('URL do Site', 'dotes-faq-generator'); ?></th>
+                                <th><?php esc_html_e('Site URL', 'dotes-faq-generator'); ?></th>
                                 <td><code><?php echo esc_html(get_site_url()); ?></code></td>
                             </tr>
                             <tr>
-                                <th><?php esc_html_e('FAQs Ativas', 'dotes-faq-generator'); ?></th>
+                                <th><?php esc_html_e('Active FAQs', 'dotes-faq-generator'); ?></th>
                                 <td><code><?php echo esc_html(number_format_i18n((int) $total_faqs)); ?></code></td>
                             </tr>
                             <tr>
-                                <th><?php esc_html_e('Categorias Ativas', 'dotes-faq-generator'); ?></th>
+                                <th><?php esc_html_e('Active categories', 'dotes-faq-generator'); ?></th>
                                 <td><code><?php echo esc_html(number_format_i18n((int) $total_categories)); ?></code></td>
                             </tr>
                         </table>
                         
                         <p>
                             <button type="button" class="button" id="copiar-info-sistema">
-                                <i class="fas fa-copy"></i> <?php esc_html_e('Copiar Informações do Sistema', 'dotes-faq-generator'); ?>
+                                <i class="fas fa-copy"></i> <?php esc_html_e('Copy system information', 'dotes-faq-generator'); ?>
                             </button>
                             <button type="button" class="button" id="download-relatorio">
-                                <i class="fas fa-download"></i> <?php esc_html_e('Baixar como arquivo .txt', 'dotes-faq-generator'); ?>
+                                <i class="fas fa-download"></i> <?php esc_html_e('Download as .txt file', 'dotes-faq-generator'); ?>
                             </button>
                         </p>
                     </div>
@@ -75,29 +75,29 @@ if (!defined('ABSPATH')) {
                 <!-- Aba Backup/Import -->
                 <div id="subtab-backup" class="subtab-content">
                     <div class="suporte-section">
-                        <h3><i class="fas fa-download"></i> <?php esc_html_e('Backup e Importação de Dados', 'dotes-faq-generator'); ?></h3>
-                        <p><?php esc_html_e('Exporte seus dados do FAQ para backup ou importação em outro site. Todos os dados incluindo FAQs, categorias, grupos e configurações serão preservados.', 'dotes-faq-generator'); ?></p>
+                        <h3><i class="fas fa-download"></i> <?php esc_html_e('Data backup and import', 'dotes-faq-generator'); ?></h3>
+                        <p><?php esc_html_e('Export your FAQ data for backup or for import into another site. All data, including FAQs, categories, groups and settings, will be preserved.', 'dotes-faq-generator'); ?></p>
                         
                         <div class="backup-import-container">
                             <div class="backup-section">
-                                <h4><i class="fas fa-file-export"></i> <?php esc_html_e('Exportar Dados', 'dotes-faq-generator'); ?></h4>
-                                <p><?php esc_html_e('Baixe um arquivo JSON com todos os dados do seu FAQ:', 'dotes-faq-generator'); ?></p>
+                                <h4><i class="fas fa-file-export"></i> <?php esc_html_e('Export data', 'dotes-faq-generator'); ?></h4>
+                                <p><?php esc_html_e('Download a JSON file with all your FAQ data:', 'dotes-faq-generator'); ?></p>
                                 
                                 <table class="form-table">
                                     <tr>
-                                        <th><?php esc_html_e('Incluir no backup:', 'dotes-faq-generator'); ?></th>
+                                        <th><?php esc_html_e('Include in backup:', 'dotes-faq-generator'); ?></th>
                                         <td>
                                             <label>
                                                 <input type="checkbox" id="export_faqs" checked>
-                                                <?php esc_html_e('FAQs e Perguntas', 'dotes-faq-generator'); ?> <span class="count-badge"><?php /* translators: %s: number of items. */ echo esc_html(sprintf(_n('%s item', '%s items', (int) $total_faqs, 'dotes-faq-generator'), number_format_i18n((int) $total_faqs))); ?></span>
+                                                <?php esc_html_e('FAQs and questions', 'dotes-faq-generator'); ?> <span class="count-badge"><?php /* translators: %s: number of items. */ echo esc_html(sprintf(_n('%s item', '%s items', (int) $total_faqs, 'dotes-faq-generator'), number_format_i18n((int) $total_faqs))); ?></span>
                                             </label><br>
                                             <label>
                                                 <input type="checkbox" id="export_categories" checked>
-                                                <?php esc_html_e('Categorias', 'dotes-faq-generator'); ?> <span class="count-badge"><?php /* translators: %s: number of items. */ echo esc_html(sprintf(_n('%s item', '%s items', (int) $total_categories, 'dotes-faq-generator'), number_format_i18n((int) $total_categories))); ?></span>
+                                                <?php esc_html_e('Categories', 'dotes-faq-generator'); ?> <span class="count-badge"><?php /* translators: %s: number of items. */ echo esc_html(sprintf(_n('%s item', '%s items', (int) $total_categories, 'dotes-faq-generator'), number_format_i18n((int) $total_categories))); ?></span>
                                             </label><br>
                                             <label>
                                                 <input type="checkbox" id="export_settings" checked>
-                                                <?php esc_html_e('Configurações do Plugin', 'dotes-faq-generator'); ?>
+                                                <?php esc_html_e('Plugin settings', 'dotes-faq-generator'); ?>
                                             </label>
                                             <?php
                                             /**
@@ -112,44 +112,44 @@ if (!defined('ABSPATH')) {
                                 
                                 <p>
                                     <button type="button" class="button button-primary" id="export-data-btn">
-                                        <i class="fas fa-download"></i> <?php esc_html_e('Exportar Dados', 'dotes-faq-generator'); ?>
+                                        <i class="fas fa-download"></i> <?php esc_html_e('Export data', 'dotes-faq-generator'); ?>
                                     </button>
                                 </p>
                                 
                                 <div id="export-progress" style="display: none;">
-                                    <p><i class="fas fa-spinner fa-spin"></i> <?php esc_html_e('Preparando arquivo de backup...', 'dotes-faq-generator'); ?></p>
+                                    <p><i class="fas fa-spinner fa-spin"></i> <?php esc_html_e('Preparing backup file...', 'dotes-faq-generator'); ?></p>
                                 </div>
                             </div>
                             
                             <hr style="margin: 30px 0;">
                             
                             <div class="import-section">
-                                <h4><i class="fas fa-file-import"></i> <?php esc_html_e('Importar Dados', 'dotes-faq-generator'); ?></h4>
-                                <p><?php esc_html_e('Restaure dados de um backup anterior ou importe dados de outro site:', 'dotes-faq-generator'); ?></p>
+                                <h4><i class="fas fa-file-import"></i> <?php esc_html_e('Import data', 'dotes-faq-generator'); ?></h4>
+                                <p><?php esc_html_e('Restore data from a previous backup or import data from another site:', 'dotes-faq-generator'); ?></p>
                                 
                                 <div class="import-warning" style="background: #fff3cd; border: 1px solid #ffeaa7; padding: 15px; border-radius: 5px; margin-bottom: 20px;">
-                                    <h4 style="color: #856404; margin-top: 0;"><i class="fas fa-exclamation-triangle"></i> <?php esc_html_e('Atenção', 'dotes-faq-generator'); ?></h4>
-                                    <p style="color: #856404; margin-bottom: 0;"><?php esc_html_e('A importação pode substituir dados existentes. Recomendamos fazer um backup antes de continuar.', 'dotes-faq-generator'); ?></p>
+                                    <h4 style="color: #856404; margin-top: 0;"><i class="fas fa-exclamation-triangle"></i> <?php esc_html_e('Warning', 'dotes-faq-generator'); ?></h4>
+                                    <p style="color: #856404; margin-bottom: 0;"><?php esc_html_e('Importing may overwrite existing data. We recommend making a backup before continuing.', 'dotes-faq-generator'); ?></p>
                                 </div>
                                 
                                 <table class="form-table">
                                     <tr>
-                                        <th><?php esc_html_e('Arquivo de Backup:', 'dotes-faq-generator'); ?></th>
+                                        <th><?php esc_html_e('Backup file:', 'dotes-faq-generator'); ?></th>
                                         <td>
                                             <input type="file" id="import_file" accept=".json" style="margin-bottom: 10px;">
-                                            <p class="description"><?php esc_html_e('Selecione um arquivo JSON gerado pela exportação deste plugin.', 'dotes-faq-generator'); ?></p>
+                                            <p class="description"><?php esc_html_e('Select a JSON file generated by this plugin\'s export.', 'dotes-faq-generator'); ?></p>
                                         </td>
                                     </tr>
                                     <tr>
-                                        <th><?php esc_html_e('Modo de Importação:', 'dotes-faq-generator'); ?></th>
+                                        <th><?php esc_html_e('Import mode:', 'dotes-faq-generator'); ?></th>
                                         <td>
                                             <label>
                                                 <input type="radio" name="import_mode" value="merge" checked>
-                                                <?php esc_html_e('Mesclar', 'dotes-faq-generator'); ?> - <span class="description"><?php esc_html_e('Adicionar aos dados existentes (recomendado)', 'dotes-faq-generator'); ?></span>
+                                                <?php esc_html_e('Merge', 'dotes-faq-generator'); ?> - <span class="description"><?php esc_html_e('Add to existing data (recommended)', 'dotes-faq-generator'); ?></span>
                                             </label><br>
                                             <label>
                                                 <input type="radio" name="import_mode" value="replace">
-                                                <?php esc_html_e('Substituir', 'dotes-faq-generator'); ?> - <span class="description"><?php esc_html_e('Apagar dados existentes e importar', 'dotes-faq-generator'); ?></span>
+                                                <?php esc_html_e('Replace', 'dotes-faq-generator'); ?> - <span class="description"><?php esc_html_e('Delete existing data and import', 'dotes-faq-generator'); ?></span>
                                             </label>
                                         </td>
                                     </tr>
@@ -157,12 +157,12 @@ if (!defined('ABSPATH')) {
                                 
                                 <p>
                                     <button type="button" class="button button-secondary" id="import-data-btn" disabled>
-                                        <i class="fas fa-upload"></i> <?php esc_html_e('Importar Dados', 'dotes-faq-generator'); ?>
+                                        <i class="fas fa-upload"></i> <?php esc_html_e('Import data', 'dotes-faq-generator'); ?>
                                     </button>
                                 </p>
                                 
                                 <div id="import-progress" style="display: none;">
-                                    <p><i class="fas fa-spinner fa-spin"></i> <?php esc_html_e('Importando dados...', 'dotes-faq-generator'); ?></p>
+                                    <p><i class="fas fa-spinner fa-spin"></i> <?php esc_html_e('Importing data...', 'dotes-faq-generator'); ?></p>
                                     <div id="import-status"></div>
                                 </div>
                             </div>
@@ -173,57 +173,57 @@ if (!defined('ABSPATH')) {
                 <!-- Aba FAQ -->
                 <div id="subtab-faq" class="subtab-content">
                     <div class="suporte-section">
-                        <h3><i class="fas fa-question-circle"></i> <?php esc_html_e('Perguntas frequentes', 'dotes-faq-generator'); ?></h3>
+                        <h3><i class="fas fa-question-circle"></i> <?php esc_html_e('Frequently asked questions', 'dotes-faq-generator'); ?></h3>
                         <?php
                         $dotes_faq_help = array(
-                            __('Criar e mostrar FAQs', 'dotes-faq-generator') => array(
+                            __('Creating and showing FAQs', 'dotes-faq-generator') => array(
                                 array(
-                                    __('Como crio uma FAQ?', 'dotes-faq-generator'),
-                                    __('Na aba "FAQs", clique em "Adicionar Nova FAQ", escolha a categoria e escreva as perguntas e respostas (até 10 por FAQ). O título é opcional. Também dá para criar direto no editor do post, pelo botão "Inserir FAQ" (editor clássico) ou pelo painel "FAQ Generator" (editor de blocos).', 'dotes-faq-generator'),
+                                    __('How do I create a FAQ?', 'dotes-faq-generator'),
+                                    __('In the "FAQs" tab, click "Add new FAQ", choose the category and write the questions and answers (up to 10 per FAQ). The title is optional. You can also create one right in the post editor, with the "Insert FAQ" button (classic editor) or the "FAQ Generator" panel (block editor).', 'dotes-faq-generator'),
                                 ),
                                 array(
-                                    __('Como mostro uma FAQ numa página?', 'dotes-faq-generator'),
-                                    __('De três jeitos: o bloco "FAQ (Dotes)" no editor de blocos; o shortcode [dotes_faq id="123"]; ou a caixa "FAQ do Post", na edição do post, que insere as FAQs escolhidas antes ou depois do conteúdo.', 'dotes-faq-generator'),
+                                    __('How do I show a FAQ on a page?', 'dotes-faq-generator'),
+                                    __('In three ways: the "FAQ (Dotes)" block in the block editor; the shortcode [dotes_faq id="123"]; or the "Post FAQ" box on the post edit screen, which inserts the selected FAQs before or after the content.', 'dotes-faq-generator'),
                                 ),
                                 array(
-                                    __('Quais são os shortcodes?', 'dotes-faq-generator'),
-                                    __('[dotes_faq id="123"] mostra uma FAQ. [dotes_faq category="geral"] mostra as perguntas de uma categoria (ID ou slug). [dotes_faq] mostra as perguntas de todas as FAQs, até o "Limite das listagens" da aba Geral. Atributos opcionais: limit="5", toggle="list" (ou accordion), search="false", title="false" e featured="true" (só as FAQs em destaque).', 'dotes-faq-generator'),
+                                    __('What are the shortcodes?', 'dotes-faq-generator'),
+                                    __('[dotes_faq id="123"] shows one FAQ. [dotes_faq category="geral"] shows the questions of a category (ID or slug). [dotes_faq] shows the questions of all FAQs, up to the "Listing limit" in the General tab. Optional attributes: limit="5", toggle="list" (or accordion), search="false", title="false" and featured="true" (featured FAQs only).', 'dotes-faq-generator'),
                                 ),
                                 array(
-                                    __('Como mudo as cores e o visual?', 'dotes-faq-generator'),
-                                    __('Na aba "Geral", seção "Aparência": cor primária e cor secundária (CSS próprio vai no CSS adicional do WordPress). Estilo próprio em cada FAQ (cores, fontes, espaçamento, ícones) é recurso do Pro.', 'dotes-faq-generator'),
-                                ),
-                            ),
-                            __('SEO, votos e dados', 'dotes-faq-generator') => array(
-                                array(
-                                    __('O plugin gera o schema FAQPage?', 'dotes-faq-generator'),
-                                    __('Sim, automaticamente, nas páginas com FAQ (bloco, shortcode com "id" ou "category" e caixa "FAQ do Post"). Desde 2023 o Google mostra o resultado de FAQ em destaque só para sites governamentais e de saúde, mas o schema continua ajudando buscadores e assistentes de IA. Com o Dotes Auto Schema ativo, o FAQPage entra no grafo dele.', 'dotes-faq-generator'),
-                                ),
-                                array(
-                                    __('Como funcionam os votos "foi útil?"?', 'dotes-faq-generator'),
-                                    __('Cada visitante vota uma vez por pergunta (pelo IP anonimizado ou pelo usuário logado). Os totais aparecem nas FAQs exibidas por "id"; relatórios por período e satisfação ficam no Pro. Os botões são ligados ou desligados na aba Geral.', 'dotes-faq-generator'),
-                                ),
-                                array(
-                                    __('Como faço backup das FAQs?', 'dotes-faq-generator'),
-                                    __('Em Suporte › Backup/Import: exporte um arquivo .json e importe-o em outro site ou depois de uma mudança. "Mesclar" adiciona o que está no arquivo; "Substituir" troca o conteúdo atual.', 'dotes-faq-generator'),
-                                ),
-                                array(
-                                    __('O que acontece se eu remover o plugin?', 'dotes-faq-generator'),
-                                    __('Desativar não apaga nada. Excluir o plugin apaga as FAQs, categorias, votos e configurações. Faça um backup antes, se quiser guardar as FAQs.', 'dotes-faq-generator'),
+                                    __('How do I change the colors and look?', 'dotes-faq-generator'),
+                                    __('In the "General" tab, "Appearance" section: primary color and secondary color (custom CSS goes in WordPress Additional CSS). Per-FAQ styling (colors, fonts, spacing, icons) is a Pro feature.', 'dotes-faq-generator'),
                                 ),
                             ),
-                            __('Recursos do Pro', 'dotes-faq-generator') => array(
+                            __('SEO, votes and data', 'dotes-faq-generator') => array(
                                 array(
-                                    __('Dá para mostrar uma FAQ em vários posts sem inserir em cada um?', 'dotes-faq-generator'),
-                                    __('Sim, com o FAQ Generator Pro: no editor de cada FAQ você define regras de exibição (site inteiro, tipo de conteúdo, categoria, post, produto do WooCommerce, URL) e exceções. Também dá para escolher FAQs na tela de cada categoria ou tag.', 'dotes-faq-generator'),
+                                    __('Does the plugin generate the FAQPage schema?', 'dotes-faq-generator'),
+                                    __('Yes, automatically, on pages with FAQs (block, shortcode with "id" or "category", and the "Post FAQ" box). Since 2023 Google shows the FAQ rich result only for government and health websites, but the schema still helps search engines and AI assistants. With Dotes Auto Schema active, the FAQPage is added to its graph.', 'dotes-faq-generator'),
                                 ),
                                 array(
-                                    __('Como sei quais perguntas são mais vistas?', 'dotes-faq-generator'),
-                                    __('A aba Analytics do Pro mostra as perguntas mais vistas e abertas, a satisfação pelos votos, a origem das visitas, dispositivos e horários, com exportação em CSV.', 'dotes-faq-generator'),
+                                    __('How do the "was this helpful?" votes work?', 'dotes-faq-generator'),
+                                    __('Each visitor votes once per question (by anonymized IP or by logged-in user). Totals appear in FAQs displayed by "id"; reports by period and satisfaction are in Pro. The buttons are turned on or off in the General tab.', 'dotes-faq-generator'),
                                 ),
                                 array(
-                                    __('Comprei o Pro. Como ativo?', 'dotes-faq-generator'),
-                                    __('Instale e ative o plugin FAQ Generator Pro ao lado deste e cole a chave da licença em Configurações › Dotes License. Suas FAQs e configurações continuam valendo.', 'dotes-faq-generator'),
+                                    __('How do I back up my FAQs?', 'dotes-faq-generator'),
+                                    __('In Support › Backup/Import: export a .json file and import it into another site or after a move. "Merge" adds what is in the file; "Replace" swaps out the current content.', 'dotes-faq-generator'),
+                                ),
+                                array(
+                                    __('What happens if I remove the plugin?', 'dotes-faq-generator'),
+                                    __('Deactivating deletes nothing. Deleting the plugin removes the FAQs, categories, votes and settings. Make a backup first if you want to keep the FAQs.', 'dotes-faq-generator'),
+                                ),
+                            ),
+                            __('Pro features', 'dotes-faq-generator') => array(
+                                array(
+                                    __('Can I show a FAQ on many posts without inserting it into each one?', 'dotes-faq-generator'),
+                                    __('Yes, with FAQ Generator Pro: in each FAQ\'s editor you set display rules (entire site, post type, category, post, WooCommerce product, URL) and exceptions. You can also choose FAQs on the screen of each category or tag.', 'dotes-faq-generator'),
+                                ),
+                                array(
+                                    __('How do I know which questions are viewed most?', 'dotes-faq-generator'),
+                                    __('The Pro Analytics tab shows the most viewed and most opened questions, satisfaction from votes, traffic sources, devices and times of day, with CSV export.', 'dotes-faq-generator'),
+                                ),
+                                array(
+                                    __('I bought Pro. How do I activate it?', 'dotes-faq-generator'),
+                                    __('Install and activate the FAQ Generator Pro plugin alongside this one and paste the license key in Settings › Dotes License. Your FAQs and settings keep working.', 'dotes-faq-generator'),
                                 ),
                             ),
                         );
@@ -238,7 +238,7 @@ if (!defined('ABSPATH')) {
                                     </div>
                                 <?php endforeach; ?>
                             <?php endforeach; ?>
-                            <p class="faq-more"><a href="#tab-pro" class="dotes-tab-link"><?php esc_html_e('Ver tudo o que o Pro acrescenta', 'dotes-faq-generator'); ?> →</a></p>
+                            <p class="faq-more"><a href="#tab-pro" class="dotes-tab-link"><?php esc_html_e('See everything Pro adds', 'dotes-faq-generator'); ?> →</a></p>
                         </div>
                     </div>
                 </div>

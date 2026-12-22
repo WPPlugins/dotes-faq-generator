@@ -85,7 +85,7 @@ class Dotes_FAQ_Ajax_Save {
         check_ajax_referer('dotes_faq_admin_nonce', 'nonce');
 
         if (!current_user_can(Dotes_FAQ_Generator::capability())) {
-            wp_send_json_error(__('Permissão negada.', 'dotes-faq-generator'));
+            wp_send_json_error(__('Permission denied.', 'dotes-faq-generator'));
         }
 
         $category_id = isset($_POST['category_id']) ? absint($_POST['category_id']) : 0;
@@ -105,7 +105,7 @@ class Dotes_FAQ_Ajax_Save {
         // Validate: this action only updates an existing group (new FAQs go through
         // dotes_faq_save_item); without a group the questions would be stored as orphans.
         if (empty($category_id) || empty($questions) || !$group) {
-            wp_send_json_error(__('Dados inválidos.', 'dotes-faq-generator'));
+            wp_send_json_error(__('Invalid data.', 'dotes-faq-generator'));
         }
 
         // Per-FAQ fields merged into what is stored (fields of inactive extensions are kept).
@@ -205,7 +205,7 @@ class Dotes_FAQ_Ajax_Save {
         }
 
         wp_send_json_success(array(
-            'message' => __('FAQs atualizadas com sucesso!', 'dotes-faq-generator'),
+            'message' => __('FAQs updated successfully!', 'dotes-faq-generator'),
             'group_id' => $group_id,
             'updated_count' => count($updated_faqs),
             'created_count' => count($created_faqs),
@@ -340,7 +340,7 @@ class Dotes_FAQ_Ajax_Save {
         check_ajax_referer('dotes_faq_admin_nonce', 'nonce');
 
         if (!current_user_can(Dotes_FAQ_Generator::capability())) {
-            wp_send_json_error(__('Permissão negada.', 'dotes-faq-generator'));
+            wp_send_json_error(__('Permission denied.', 'dotes-faq-generator'));
         }
 
         $category_id = isset($_POST['category_id']) ? absint($_POST['category_id']) : 0;
@@ -363,7 +363,7 @@ class Dotes_FAQ_Ajax_Save {
             }
 
             if (empty($category_id) || empty($first_question)) {
-                wp_send_json_error(__('Pelo menos uma pergunta é necessária.', 'dotes-faq-generator'));
+                wp_send_json_error(__('At least one question is required.', 'dotes-faq-generator'));
             }
 
             // Use custom title or fallback to first question
@@ -377,7 +377,7 @@ class Dotes_FAQ_Ajax_Save {
             $group_id = $this->save_faq_group($category_id, $group_title, $group_questions, $featured, $style_fields);
 
             if (!$group_id) {
-                wp_send_json_error(__('Erro ao criar FAQ.', 'dotes-faq-generator'));
+                wp_send_json_error(__('Error creating FAQ.', 'dotes-faq-generator'));
             }
 
             /**
@@ -392,7 +392,7 @@ class Dotes_FAQ_Ajax_Save {
             do_action('dotes_faq_group_saved', (int) $group_id, array());
 
             wp_send_json_success(array(
-                'message' => __('FAQ criada com sucesso!', 'dotes-faq-generator'),
+                'message' => __('FAQ created successfully!', 'dotes-faq-generator'),
                 'faq_id' => $group_id, // Return group ID for editor context
                 'group_id' => $group_id
             ));
@@ -400,7 +400,7 @@ class Dotes_FAQ_Ajax_Save {
 
         // Basic validation
         if (empty($category_id) || empty($question) || empty($answer)) {
-            wp_send_json_error(__('Todos os campos são obrigatórios.', 'dotes-faq-generator'));
+            wp_send_json_error(__('All fields are required.', 'dotes-faq-generator'));
         }
 
         global $wpdb;
@@ -408,7 +408,7 @@ class Dotes_FAQ_Ajax_Save {
 
         $existing = $faq_id ? $wpdb->get_row($wpdb->prepare("SELECT slug, meta_data FROM %i WHERE id = %d", $table, $faq_id)) : null;
         if ($faq_id && !$existing) {
-            wp_send_json_error(__('FAQ não encontrada.', 'dotes-faq-generator'));
+            wp_send_json_error(__('FAQ not found.', 'dotes-faq-generator'));
         }
 
         // Unique slug for new items
@@ -444,7 +444,7 @@ class Dotes_FAQ_Ajax_Save {
         }
 
         if (false === $result || !$insert_id) {
-            wp_send_json_error(__('Erro ao salvar FAQ.', 'dotes-faq-generator'));
+            wp_send_json_error(__('Error saving FAQ.', 'dotes-faq-generator'));
         }
 
         /**

@@ -40,13 +40,13 @@ class Dotes_FAQ_Votes {
         $valid_votes = array('helpful', 'not-helpful', 'not_helpful');
         
         if (!$faq_id || !in_array($vote_type, $valid_votes, true)) {
-            wp_send_json_error(__('Parâmetros inválidos.', 'dotes-faq-generator'));
+            wp_send_json_error(__('Invalid parameters.', 'dotes-faq-generator'));
         }
 
         // Only questions that exist and are published can receive votes.
         $table_items = $wpdb->prefix . 'dotes_faq_items';
         if (!$wpdb->get_var($wpdb->prepare("SELECT id FROM %i WHERE id = %d AND is_active = 1", $table_items, $faq_id))) {
-            wp_send_json_error(__('Pergunta não encontrada.', 'dotes-faq-generator'));
+            wp_send_json_error(__('Question not found.', 'dotes-faq-generator'));
         }
         
         // Normalizar vote_type para consistência
@@ -65,7 +65,7 @@ class Dotes_FAQ_Votes {
         ));
         
         if ($existing_vote) {
-            wp_send_json_error(__('Você já avaliou esta pergunta.', 'dotes-faq-generator'));
+            wp_send_json_error(__('You have already rated this question.', 'dotes-faq-generator'));
         }
         
         // Update FAQ item counts
@@ -115,7 +115,7 @@ class Dotes_FAQ_Votes {
         
         
         wp_send_json_success(array(
-            'message' => __('Voto registrado.', 'dotes-faq-generator'),
+            'message' => __('Vote recorded.', 'dotes-faq-generator'),
             'vote_type' => $vote_type,
             'faq_id' => $faq_id,
             'helpful_count' => $updated_faq ? intval($updated_faq->helpful_count) : 0,
@@ -166,7 +166,7 @@ class Dotes_FAQ_Votes {
         $ids = array_slice(array_values(array_unique(array_filter($ids))), 0, 200);
 
         if (!$ids) {
-            wp_send_json_error(__('Parâmetros inválidos.', 'dotes-faq-generator'));
+            wp_send_json_error(__('Invalid parameters.', 'dotes-faq-generator'));
         }
 
         global $wpdb;

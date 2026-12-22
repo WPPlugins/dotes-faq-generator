@@ -13,7 +13,7 @@ if (!defined('ABSPATH')) {
         <div id="category-editor-modal" class="dotes-modal" style="display: none;">
             <div class="dotes-modal-content">
                 <div class="dotes-modal-header">
-                    <h3 id="category-modal-title"><?php esc_html_e('Nova Categoria', 'dotes-faq-generator'); ?></h3>
+                    <h3 id="category-modal-title"><?php esc_html_e('New Category', 'dotes-faq-generator'); ?></h3>
                     <button type="button" class="dotes-modal-close"><?php esc_html_e('×', 'dotes-faq-generator'); ?></button>
                 </div>
                 
@@ -26,12 +26,12 @@ if (!defined('ABSPATH')) {
                                 <th>
                                     <label for="category_name">
                                         <i class="fas fa-tag"></i>
-                                        <?php esc_html_e('Nome da Categoria *', 'dotes-faq-generator'); ?>
+                                        <?php esc_html_e('Category name *', 'dotes-faq-generator'); ?>
                                     </label>
                                 </th>
                                 <td>
                                     <input type="text" name="category_name" id="category_name" class="regular-text" required>
-                                    <p class="description"><?php esc_html_e('Nome da categoria que será exibido para os usuários.', 'dotes-faq-generator'); ?></p>
+                                    <p class="description"><?php esc_html_e('Category name shown to users.', 'dotes-faq-generator'); ?></p>
                                 </td>
                             </tr>
                             
@@ -44,7 +44,7 @@ if (!defined('ABSPATH')) {
                                 </th>
                                 <td>
                                     <input type="text" name="category_slug" id="category_slug" class="regular-text">
-                                    <p class="description"><?php esc_html_e('URL amigável (será gerado automaticamente se vazio).', 'dotes-faq-generator'); ?></p>
+                                    <p class="description"><?php esc_html_e('Friendly URL (generated automatically if empty).', 'dotes-faq-generator'); ?></p>
                                 </td>
                             </tr>
                             
@@ -52,12 +52,12 @@ if (!defined('ABSPATH')) {
                                 <th>
                                     <label for="category_description">
                                         <i class="fas fa-align-left"></i>
-                                        <?php esc_html_e('Descrição', 'dotes-faq-generator'); ?>
+                                        <?php esc_html_e('Description', 'dotes-faq-generator'); ?>
                                     </label>
                                 </th>
                                 <td>
                                     <textarea name="category_description" id="category_description" rows="3" class="large-text"></textarea>
-                                    <p class="description"><?php esc_html_e('Descrição opcional da categoria.', 'dotes-faq-generator'); ?></p>
+                                    <p class="description"><?php esc_html_e('Optional category description.', 'dotes-faq-generator'); ?></p>
                                 </td>
                             </tr>
                             
@@ -65,12 +65,12 @@ if (!defined('ABSPATH')) {
                                 <th>
                                     <label for="category_icon">
                                         <i class="fas fa-icons"></i>
-                                        <?php esc_html_e('Ícone', 'dotes-faq-generator'); ?>
+                                        <?php esc_html_e('Icon', 'dotes-faq-generator'); ?>
                                     </label>
                                 </th>
                                 <td>
                                     <input type="text" name="category_icon" id="category_icon" class="regular-text" placeholder="<?php esc_attr_e('fas fa-question-circle', 'dotes-faq-generator'); ?>">
-                                    <p class="description"><?php esc_html_e('Classe do ícone FontAwesome (ex: fas fa-question-circle).', 'dotes-faq-generator'); ?></p>
+                                    <p class="description"><?php esc_html_e('Font Awesome icon class (e.g. fas fa-question-circle).', 'dotes-faq-generator'); ?></p>
                                 </td>
                             </tr>
                             
@@ -78,12 +78,12 @@ if (!defined('ABSPATH')) {
                                 <th>
                                     <label for="category_color">
                                         <i class="fas fa-palette"></i>
-                                        <?php esc_html_e('Cor', 'dotes-faq-generator'); ?>
+                                        <?php esc_html_e('Color', 'dotes-faq-generator'); ?>
                                     </label>
                                 </th>
                                 <td>
                                     <input type="color" name="category_color" id="category_color" value="#0073aa">
-                                    <p class="description"><?php esc_html_e('Cor da categoria para identificação visual.', 'dotes-faq-generator'); ?></p>
+                                    <p class="description"><?php esc_html_e('Category color for visual identification.', 'dotes-faq-generator'); ?></p>
                                 </td>
                             </tr>
                         </table>
@@ -92,10 +92,10 @@ if (!defined('ABSPATH')) {
                 
                 <div class="dotes-modal-footer">
                     <button type="button" id="save-category" class="button button-primary save-category">
-                        <?php esc_html_e('Salvar Categoria', 'dotes-faq-generator'); ?>
+                        <?php esc_html_e('Save Category', 'dotes-faq-generator'); ?>
                     </button>
                     <button type="button" class="button button-secondary dotes-modal-close">
-                        <?php esc_html_e('Cancelar', 'dotes-faq-generator'); ?>
+                        <?php esc_html_e('Cancel', 'dotes-faq-generator'); ?>
                     </button>
                 </div>
             </div>

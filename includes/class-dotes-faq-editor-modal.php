@@ -73,7 +73,7 @@ class Dotes_FAQ_Editor_Modal {
             DOTES_FAQ_GENERATOR_VERSION,
             true
         );
-        wp_set_script_translations('dotes-faq-global-modal', 'dotes-faq-generator');
+        wp_set_script_translations('dotes-faq-global-modal', 'dotes-faq-generator', dotes_faq_generator_script_translations_path());
         
         // Get current context
         global $pagenow;
@@ -108,12 +108,12 @@ class Dotes_FAQ_Editor_Modal {
                 'pagenow' => $pagenow
             ),
             'strings' => array(
-                'confirm_delete' => __('Tem certeza que deseja excluir esta FAQ?', 'dotes-faq-generator'),
-                'saving' => __('Salvando...', 'dotes-faq-generator'),
-                'saved' => __('Salvo!', 'dotes-faq-generator'),
-                'error' => __('Erro!', 'dotes-faq-generator'),
-                'success' => __('Sucesso!', 'dotes-faq-generator'),
-                'loading' => __('Carregando...', 'dotes-faq-generator')
+                'confirm_delete' => __('Are you sure you want to delete this FAQ?', 'dotes-faq-generator'),
+                'saving' => __('Saving...', 'dotes-faq-generator'),
+                'saved' => __('Saved!', 'dotes-faq-generator'),
+                'error' => __('Error!', 'dotes-faq-generator'),
+                'success' => __('Success!', 'dotes-faq-generator'),
+                'loading' => __('Loading...', 'dotes-faq-generator')
             )
         );
         wp_add_inline_script(

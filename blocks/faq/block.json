@@ -7,7 +7,7 @@
 	"category": "widgets",
 	"icon": "editor-help",
 	"description": "Displays a FAQ group or a list of FAQs from a category.",
-	"keywords": [ "faq", "accordion", "perguntas" ],
+	"keywords": [ "faq", "accordion", "questions" ],
 	"textdomain": "dotes-faq-generator",
 	"attributes": {
 		"id": { "type": "number", "default": 0 },

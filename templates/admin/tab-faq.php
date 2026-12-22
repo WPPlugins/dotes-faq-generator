@@ -12,10 +12,10 @@ if (!defined('ABSPATH')) {
                         <div class="faq-management-header">
                             <div class="faq-actions">
                                 <button type="button" class="button button-primary" id="add-faq-btn">
-                                    <i class="fas fa-plus" aria-hidden="true"></i> <?php esc_html_e('Adicionar Nova FAQ', 'dotes-faq-generator'); ?>
+                                    <i class="fas fa-plus" aria-hidden="true"></i> <?php esc_html_e('Add new FAQ', 'dotes-faq-generator'); ?>
                                 </button>
                             </div>
-                            <p class="description"><?php esc_html_e('Cada FAQ reúne até 10 perguntas. Mostre no site pelo bloco "FAQ (Dotes)", pelo shortcode [dotes_faq id="10"] (o número da coluna "FAQ") ou pela caixa "FAQ do Post".', 'dotes-faq-generator'); ?></p>
+                            <p class="description"><?php esc_html_e('Each FAQ holds up to 10 questions. Show it on the site with the "FAQ (Dotes)" block, the shortcode [dotes_faq id="10"] (the number in the "FAQ" column) or the "Post FAQ" box.', 'dotes-faq-generator'); ?></p>
                         </div>
 
                         <div id="faq-list-container">

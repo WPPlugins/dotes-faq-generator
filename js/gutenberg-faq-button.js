@@ -19,7 +19,7 @@
 
     function FaqPanel() {
         return el(Panel, { name: 'dotes-faq-panel', title: __('FAQ Generator', 'dotes-faq-generator'), className: 'dotes-faq-panel' },
-            el('p', null, __('Crie uma FAQ ou insira uma existente neste conteúdo.', 'dotes-faq-generator')),
+            el('p', null, __('Create a FAQ or insert an existing one into this content.', 'dotes-faq-generator')),
             el(wp.components.Button, {
                 variant: 'primary',
                 icon: 'editor-help',
@@ -28,7 +28,7 @@
                         window.dotesFaqOpenModal();
                     }
                 }
-            }, __('Inserir FAQ', 'dotes-faq-generator'))
+            }, __('Insert FAQ', 'dotes-faq-generator'))
         );
     }
 

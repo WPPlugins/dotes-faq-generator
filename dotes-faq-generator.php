@@ -3,7 +3,7 @@
  * Plugin Name:       Dotes FAQ Generator
  * Plugin URI:        https://dotes.com.br/plugins/dotes-faq-generator/
  * Description:       Create FAQ groups and show them as an accordion or open list with a block or shortcode, FAQPage structured data, "was this helpful?" votes and FAQs selected per post.
- * Version:           1.3.3
+ * Version:           1.3.4
  * Requires at least: 6.3
  * Requires PHP:      7.4
  * Author:            Dotes
@@ -11,6 +11,7 @@
  * License:           GPLv2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       dotes-faq-generator
+ * Domain Path:       /languages
  *
  * @package Dotes_FAQ_Generator
  */
@@ -21,7 +22,7 @@ if (!defined('ABSPATH')) {
 }
 
 // Plugin constants
-define('DOTES_FAQ_GENERATOR_VERSION', '1.3.3');
+define('DOTES_FAQ_GENERATOR_VERSION', '1.3.4');
 define('DOTES_FAQ_GENERATOR_DB_VERSION', '1.10.0');
 define('DOTES_FAQ_GENERATOR_PLUGIN_URL', plugin_dir_url(__FILE__));
 define('DOTES_FAQ_GENERATOR_PLUGIN_PATH', plugin_dir_path(__FILE__));
@@ -49,6 +50,27 @@ require_once DOTES_FAQ_GENERATOR_PLUGIN_PATH . 'includes/class-dotes-faq-block.p
 require_once DOTES_FAQ_GENERATOR_PLUGIN_PATH . 'includes/class-dotes-faq-schema.php';
 require_once DOTES_FAQ_GENERATOR_PLUGIN_PATH . 'includes/class-dotes-faq-votes.php';
 require_once DOTES_FAQ_GENERATOR_PLUGIN_PATH . 'includes/class-dotes-faq-content-injector.php';
+/**
+ * The pt_BR translation ships with the plugin. WordPress prefers the language pack of
+ * translate.wordpress.org when the site has one; before WordPress 6.8 the "Domain Path"
+ * header alone does not load the bundled files.
+ */
+function dotes_faq_generator_load_textdomain() {
+    load_plugin_textdomain('dotes-faq-generator', false, dirname(plugin_basename(DOTES_FAQ_GENERATOR_PLUGIN_PATH . 'dotes-faq-generator.php')) . '/languages'); // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- bundled pt_BR on WordPress before 6.8.
+}
+add_action('init', 'dotes_faq_generator_load_textdomain', 0);
+
+/**
+ * Folder of the bundled script translations, or '' when the site has the language pack
+ * (with a folder, WordPress would prefer the bundled file over the pack).
+ *
+ * @return string
+ */
+function dotes_faq_generator_script_translations_path() {
+    $pack = WP_LANG_DIR . '/plugins/dotes-faq-generator-' . determine_locale() . '.mo';
+    return file_exists($pack) ? '' : DOTES_FAQ_GENERATOR_PLUGIN_PATH . 'languages';
+}
+
 Dotes_FAQ_Private_Files::register();
 Dotes_FAQ_Privacy::register();
 // Create/upgrade tables only when the stored DB version differs.
@@ -239,8 +261,8 @@ class Dotes_FAQ_Generator {
      */
     public function get_display_modes() {
         $modes = array(
-            'accordion' => __('Acordeão', 'dotes-faq-generator'),
-            'list' => __('Lista aberta', 'dotes-faq-generator'),
+            'accordion' => __('Accordion', 'dotes-faq-generator'),
+            'list' => __('Open list', 'dotes-faq-generator'),
         );
         
         /**

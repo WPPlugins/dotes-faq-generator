@@ -30,7 +30,7 @@ class Dotes_FAQ_Post_Metabox {
         foreach ($this->get_post_types() as $post_type) {
             add_meta_box(
                 'dotes-faq-metabox',
-                __('FAQ do Post', 'dotes-faq-generator'),
+                __('Post FAQ', 'dotes-faq-generator'),
                 array($this, 'render_faq_metabox'),
                 $post_type,
                 'side',
@@ -58,7 +58,7 @@ class Dotes_FAQ_Post_Metabox {
         echo '<div style="margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid #ddd;">';
         echo '<h4 style="margin: 0; color: #0073aa; display: flex; align-items: center; font-size: 14px;">';
         echo '<span class="dashicons dashicons-admin-settings" style="margin-right: 8px; font-size: 16px;"></span>';
-        echo esc_html__('FAQs deste conteúdo', 'dotes-faq-generator');
+        echo esc_html__('FAQs for this content', 'dotes-faq-generator');
         echo '</h4>';
         echo '</div>';
         
@@ -66,19 +66,19 @@ class Dotes_FAQ_Post_Metabox {
         echo '<div class="fancy_checkbox" style="margin-bottom: 15px;">';
         echo '<input type="checkbox" id="dotes_faq_auto_insert_post" name="dotes_faq_auto_insert" value="1" ' . checked($auto_insert, '1', false) . '>';
         echo '<label for="dotes_faq_auto_insert_post">';
-        echo '<strong>' . esc_html__('Inserir as FAQs escolhidas', 'dotes-faq-generator') . '</strong>';
+        echo '<strong>' . esc_html__('Insert the selected FAQs', 'dotes-faq-generator') . '</strong>';
         echo '</label>';
-        echo '<p class="description" style="margin: 5px 0 0 0; font-size: 11px;">' . esc_html__('Mostra as FAQs marcadas abaixo neste conteúdo, sem precisar de bloco ou shortcode.', 'dotes-faq-generator') . '</p>';
+        echo '<p class="description" style="margin: 5px 0 0 0; font-size: 11px;">' . esc_html__('Shows the FAQs checked below in this content, with no block or shortcode needed.', 'dotes-faq-generator') . '</p>';
         echo '</div>';
         
         // Position option
         echo '<div style="margin-bottom: 15px; background: white; padding: 10px; border-radius: 4px; border: 1px solid #ddd;">';
         echo '<label style="font-weight: 600; display: block; margin-bottom: 5px; color: #444; font-size: 12px;">';
-        echo '<span class="dashicons dashicons-admin-appearance" style="margin-right: 5px; font-size: 14px;"></span>' . esc_html__('Posição:', 'dotes-faq-generator');
+        echo '<span class="dashicons dashicons-admin-appearance" style="margin-right: 5px; font-size: 14px;"></span>' . esc_html__('Position:', 'dotes-faq-generator');
         echo '</label>';
         echo '<select name="dotes_faq_position" style="width: 100%;">';
-        echo '<option value="before"' . selected($position, 'before', false) . '>' . esc_html__('Antes do conteúdo', 'dotes-faq-generator') . '</option>';
-        echo '<option value="after"' . selected($position, 'after', false) . '>' . esc_html__('Depois do conteúdo', 'dotes-faq-generator') . '</option>';
+        echo '<option value="before"' . selected($position, 'before', false) . '>' . esc_html__('Before the content', 'dotes-faq-generator') . '</option>';
+        echo '<option value="after"' . selected($position, 'after', false) . '>' . esc_html__('After the content', 'dotes-faq-generator') . '</option>';
         echo '</select>';
         echo '</div>';
         
@@ -97,7 +97,7 @@ class Dotes_FAQ_Post_Metabox {
             echo '<h5 style="margin: 0 0 10px 0; color: #444; font-size: 12px;">';
             echo '<span class="dashicons dashicons-list-view" style="margin-right: 5px; color: #0073aa; font-size: 14px;"></span>';
             /* translators: %d: number of FAQs available. */
-            echo esc_html(sprintf(_n('Escolher FAQs (%d disponível)', 'Escolher FAQs (%d disponíveis)', count($faqs), 'dotes-faq-generator'), count($faqs)));
+            echo esc_html(sprintf(_n('Choose FAQs (%d available)', 'Choose FAQs (%d available)', count($faqs), 'dotes-faq-generator'), count($faqs)));
             echo '</h5>';
             
             echo '<div style="max-height: 180px; overflow-y: auto; border: 1px solid #e1e1e1; background: #fafafa; border-radius: 3px;">';
@@ -113,7 +113,7 @@ class Dotes_FAQ_Post_Metabox {
                 echo '<span style="font-size: 10px; color: #666;">';
                 echo '<span class="dashicons dashicons-editor-help" style="font-size: 10px; margin-right: 2px;"></span>';
                 /* translators: %d: number of questions. */
-                echo esc_html(sprintf(_n('%d pergunta', '%d perguntas', (int) $faq->question_count, 'dotes-faq-generator'), (int) $faq->question_count));
+                echo esc_html(sprintf(_n('%d question', '%d questions', (int) $faq->question_count, 'dotes-faq-generator'), (int) $faq->question_count));
                 echo '</span>';
                 echo '</div>';
                 if ($checked) {
@@ -127,14 +127,14 @@ class Dotes_FAQ_Post_Metabox {
             // Counter
             echo '<div style="margin-top: 8px; padding: 5px 8px; background: #e7f3ff; border-radius: 3px; font-size: 10px; color: #0073aa;">';
             echo '<span class="dashicons dashicons-info" style="font-size: 12px; margin-right: 3px; vertical-align: middle;"></span>';
-            echo '<strong>' . esc_html__('Escolhidas:', 'dotes-faq-generator') . '</strong> <span id="selected-count-post-' . absint($post->ID) . '">' . absint(count($selected_faqs)) . '</span> / ' . absint(count($faqs));
+            echo '<strong>' . esc_html__('Selected:', 'dotes-faq-generator') . '</strong> <span id="selected-count-post-' . absint($post->ID) . '">' . absint(count($selected_faqs)) . '</span> / ' . absint(count($faqs));
             echo '</div>';
             
             echo '</div>';
         } else {
             echo '<div style="background: #fff3cd; border: 1px solid #ffeaa7; color: #856404; padding: 10px; border-radius: 4px; text-align: center; font-size: 11px;">';
             echo '<span class="dashicons dashicons-warning" style="margin-right: 5px;"></span>';
-            echo '<strong>' . esc_html__('Nenhuma FAQ disponível', 'dotes-faq-generator') . '</strong>';
+            echo '<strong>' . esc_html__('No FAQs available', 'dotes-faq-generator') . '</strong>';
             echo '</div>';
         }
         

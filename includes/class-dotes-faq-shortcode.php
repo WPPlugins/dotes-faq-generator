@@ -106,7 +106,7 @@ class Dotes_FAQ_Shortcode {
                 }
             }
             
-            return '<p>' . esc_html__('FAQ não encontrada.', 'dotes-faq-generator') . '</p>';
+            return '<p>' . esc_html__('FAQ not found.', 'dotes-faq-generator') . '</p>';
         }
         
         // Listing: optional filters are switched on/off by flags so the SQL stays a single literal.
@@ -157,7 +157,7 @@ class Dotes_FAQ_Shortcode {
         // Add search if enabled
         if ($atts['search'] === 'true' || $atts['search'] === true) {
             $output .= '<div class="dotes-faq-search-container">';
-            $output .= '<input type="text" class="dotes-faq-search" placeholder="' . esc_attr(!empty($settings['search_placeholder']) ? $settings['search_placeholder'] : __('Pesquisar FAQ...', 'dotes-faq-generator')) . '" />';
+            $output .= '<input type="text" class="dotes-faq-search" placeholder="' . esc_attr(!empty($settings['search_placeholder']) ? $settings['search_placeholder'] : __('Search FAQ...', 'dotes-faq-generator')) . '" />';
             $output .= '</div>';
         }
         
@@ -182,7 +182,7 @@ class Dotes_FAQ_Shortcode {
             
             // Featured badge
             if ($faq->featured) {
-                $output .= '<span class="dotes-faq-featured-badge">' . esc_html__('Destaque', 'dotes-faq-generator') . '</span>';
+                $output .= '<span class="dotes-faq-featured-badge">' . esc_html__('Featured', 'dotes-faq-generator') . '</span>';
             }
             
             $output .= $this->plugin->renderer->icon_html('chevron');
@@ -198,9 +198,9 @@ class Dotes_FAQ_Shortcode {
             // Helpful buttons if enabled
             if ($settings['show_helpful_buttons']) {
                 $output .= '<div class="dotes-faq-helpful">';
-                $output .= '<span class="dotes-faq-helpful-text">' . esc_html(!empty($settings['helpful_text']) ? $settings['helpful_text'] : __('Esta resposta foi útil?', 'dotes-faq-generator')) . '</span>';
-                $output .= '<button type="button" class="dotes-faq-helpful-btn" data-action="helpful" data-faq-id="' . esc_attr($faq->id) . '">' . esc_html__('Sim', 'dotes-faq-generator') . '</button>';
-                $output .= '<button type="button" class="dotes-faq-helpful-btn" data-action="not-helpful" data-faq-id="' . esc_attr($faq->id) . '">' . esc_html__('Não', 'dotes-faq-generator') . '</button>';
+                $output .= '<span class="dotes-faq-helpful-text">' . esc_html(!empty($settings['helpful_text']) ? $settings['helpful_text'] : __('Was this answer helpful?', 'dotes-faq-generator')) . '</span>';
+                $output .= '<button type="button" class="dotes-faq-helpful-btn" data-action="helpful" data-faq-id="' . esc_attr($faq->id) . '">' . esc_html__('Yes', 'dotes-faq-generator') . '</button>';
+                $output .= '<button type="button" class="dotes-faq-helpful-btn" data-action="not-helpful" data-faq-id="' . esc_attr($faq->id) . '">' . esc_html__('No', 'dotes-faq-generator') . '</button>';
                 $output .= '</div>';
             }
             

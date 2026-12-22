@@ -30,13 +30,13 @@ class Dotes_FAQ_Ajax_Items {
         check_ajax_referer('dotes_faq_admin_nonce', 'nonce');
         
         if (!current_user_can(Dotes_FAQ_Generator::capability())) {
-            wp_send_json_error(__('Permissão negada.', 'dotes-faq-generator'));
+            wp_send_json_error(__('Permission denied.', 'dotes-faq-generator'));
         }
         
         $faq_id = isset($_POST['faq_id']) ? absint($_POST['faq_id']) : 0;
         
         if (!$faq_id) {
-            wp_send_json_error(__('ID da FAQ não fornecido.', 'dotes-faq-generator'));
+            wp_send_json_error(__('FAQ ID not provided.', 'dotes-faq-generator'));
         }
         
         // Get form data (the post editor modal sends "faq_title").
@@ -44,19 +44,19 @@ class Dotes_FAQ_Ajax_Items {
         $category_id = isset($_POST['category_id']) ? absint($_POST['category_id']) : 0;
         
         if (!$category_id) {
-            wp_send_json_error(__('Categoria é obrigatória.', 'dotes-faq-generator'));
+            wp_send_json_error(__('Category is required.', 'dotes-faq-generator'));
         }
         
         // Validate and process questions (sanitized by the reader).
         $questions = $this->plugin->ajax_save->posted_questions('global_faq_questions');
         foreach ($questions as $q) {
             if (empty($q['question']) || empty($q['answer'])) {
-                wp_send_json_error(__('Todas as perguntas e respostas são obrigatórias.', 'dotes-faq-generator'));
+                wp_send_json_error(__('All questions and answers are required.', 'dotes-faq-generator'));
             }
         }
         
         if (empty($questions)) {
-            wp_send_json_error(__('Pelo menos uma pergunta é obrigatória.', 'dotes-faq-generator'));
+            wp_send_json_error(__('At least one question is required.', 'dotes-faq-generator'));
         }
         
         global $wpdb;
@@ -136,7 +136,7 @@ class Dotes_FAQ_Ajax_Items {
             do_action('dotes_faq_group_saved', (int) $faq_id, array());
             
             wp_send_json_success(array(
-                'message' => __('FAQ atualizada com sucesso!', 'dotes-faq-generator'),
+                'message' => __('FAQ updated successfully!', 'dotes-faq-generator'),
                 'faq_id' => $faq_id
             ));
             
@@ -166,7 +166,7 @@ class Dotes_FAQ_Ajax_Items {
                     do_action('dotes_faq_item_saved', (int) $faq_id, array());
                     
                     wp_send_json_success(array(
-                        'message' => __('FAQ atualizada com sucesso!', 'dotes-faq-generator'),
+                        'message' => __('FAQ updated successfully!', 'dotes-faq-generator'),
                         'faq_id' => $faq_id
                     ));
                     
@@ -218,13 +218,13 @@ class Dotes_FAQ_Ajax_Items {
                     do_action('dotes_faq_group_saved', (int) $group_id, array());
                     
                     wp_send_json_success(array(
-                        'message' => __('FAQ convertida para grupo e atualizada com sucesso!', 'dotes-faq-generator'),
+                        'message' => __('FAQ converted to a group and updated successfully!', 'dotes-faq-generator'),
                         'faq_id' => $group_id
                     ));
                 }
                 
             } else {
-                wp_send_json_error(__('FAQ não encontrada.', 'dotes-faq-generator'));
+                wp_send_json_error(__('FAQ not found.', 'dotes-faq-generator'));
             }
         }
     }
@@ -239,13 +239,13 @@ class Dotes_FAQ_Ajax_Items {
         check_ajax_referer('dotes_faq_admin_nonce', 'nonce');
         
         if (!current_user_can(Dotes_FAQ_Generator::capability())) {
-            wp_send_json_error(__('Permissão negada.', 'dotes-faq-generator'));
+            wp_send_json_error(__('Permission denied.', 'dotes-faq-generator'));
         }
         
         $faq_id = isset($_POST['id']) ? absint($_POST['id']) : (isset($_POST['faq_id']) ? absint($_POST['faq_id']) : 0);
         
         if (!$faq_id) {
-            wp_send_json_error(__('ID da FAQ não fornecido.', 'dotes-faq-generator'));
+            wp_send_json_error(__('FAQ ID not provided.', 'dotes-faq-generator'));
         }
         
         global $wpdb;
@@ -311,7 +311,7 @@ class Dotes_FAQ_Ajax_Items {
                 
                 wp_send_json_success($faq_data);
             } else {
-                wp_send_json_error(__('FAQ não encontrada.', 'dotes-faq-generator'));
+                wp_send_json_error(__('FAQ not found.', 'dotes-faq-generator'));
             }
         }
     }
