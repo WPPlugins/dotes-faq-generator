@@ -1,0 +1,36 @@
+/**
+ * Dotes FAQ Generator - "FAQ Generator" panel in the post editor sidebar.
+ * The button opens the FAQ modal printed in the admin footer (editor-modal.php).
+ */
+(function (wp) {
+    'use strict';
+
+    if (!wp || !wp.plugins || !wp.element || !wp.components) {
+        return;
+    }
+
+    var el = wp.element.createElement;
+    var __ = wp.i18n.__;
+    var Panel = (wp.editor && wp.editor.PluginDocumentSettingPanel) || (wp.editPost && wp.editPost.PluginDocumentSettingPanel);
+
+    if (!Panel) {
+        return;
+    }
+
+    function FaqPanel() {
+        return el(Panel, { name: 'dotes-faq-panel', title: __('FAQ Generator', 'dotes-faq-generator'), className: 'dotes-faq-panel' },
+            el('p', null, __('Crie uma FAQ ou insira uma existente neste conteúdo.', 'dotes-faq-generator')),
+            el(wp.components.Button, {
+                variant: 'primary',
+                icon: 'editor-help',
+                onClick: function () {
+                    if (typeof window.dotesFaqOpenModal === 'function') {
+                        window.dotesFaqOpenModal();
+                    }
+                }
+            }, __('Inserir FAQ', 'dotes-faq-generator'))
+        );
+    }
+
+    wp.plugins.registerPlugin('dotes-faq-inserter', { render: FaqPanel });
+})(window.wp);

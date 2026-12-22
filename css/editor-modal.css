@@ -1,0 +1,21 @@
+/**
+ * Post editor: FAQ modal tabs.
+ */
+/* Global Modal Tabs */
+.global-modal-tabs {
+    margin-bottom: 20px;
+}
+
+.global-modal-tabs .nav-tab-wrapper {
+    border-bottom: 1px solid #ccd0d4;
+    margin: 0 0 20px;
+    padding: 0;
+}
+
+.global-tab-content {
+    display: none;
+}
+
+.global-tab-content.active {
+    display: block;
+}

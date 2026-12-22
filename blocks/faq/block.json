@@ -1,0 +1,25 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "dotes-faq/faq",
+	"version": "1.1.0",
+	"title": "FAQ (Dotes)",
+	"category": "widgets",
+	"icon": "editor-help",
+	"description": "Displays a FAQ group or a list of FAQs from a category.",
+	"keywords": [ "faq", "accordion", "perguntas" ],
+	"textdomain": "dotes-faq-generator",
+	"attributes": {
+		"id": { "type": "number", "default": 0 },
+		"category": { "type": "string", "default": "" },
+		"limit": { "type": "number", "default": 0 },
+		"toggle": { "type": "string", "default": "" },
+		"title": { "type": "string", "default": "" },
+		"search": { "type": "boolean", "default": true }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	},
+	"editorScript": "dotes-faq-block-editor"
+}

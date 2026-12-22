@@ -1,0 +1,2062 @@
+/* Admin styles for Dotes FAQ Generator - Following dotes-base patterns */
+
+/* Form Table - Portabilidade para WordPress Settings API */
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .tab-content .form-table,
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .form-table {
+    clear: both;
+    margin-top: 0 !important;
+    width: 100%;
+    background: transparent;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .tab-content .form-table th,
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .form-table th {
+    background: #f1f1f1;
+    text-align: left !important;
+    font-weight: bold;
+    text-transform: uppercase;
+    padding: 20px 10px;
+    color: #888 !important;
+    white-space: nowrap;
+    vertical-align: top;
+    width: 200px;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .tab-content .form-table td,
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .form-table td {
+    padding: 15px 10px;
+    line-height: 1.3;
+    vertical-align: middle;
+    border-bottom: 1px solid #eeeeee80;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .tab-content .form-table tr:hover,
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .form-table tr:hover {
+    background: #FFDE2120;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .tab-content .form-table tr:hover td,
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .tab-content .form-table tr:hover th,
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .form-table tr:hover td,
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .form-table tr:hover th {
+    border-color: transparent;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .tab-content .form-table .description,
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .form-table .description {
+    margin-top: 8px;
+    color: #666;
+    font-style: italic;
+    font-size: 13px;
+}
+
+/* Layout flex */
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .flex {
+    border-bottom: 1px solid #CCC;
+    display: flex;
+    padding-bottom: 20px;
+    gap: 20px;
+    border: none;
+    min-height: 100%;
+    margin: 0;
+    padding: 10px 0;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .flex > div {
+    min-width: 180px;
+}
+
+/* Modal Global - Padrão WordPress System */
+.dotes-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 999999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dotes-modal-content {
+    background: #fff;
+    max-width: 850px;
+    width: 90%;
+    max-height: 90vh;
+    border-radius: 4px;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+    border: 1px solid #ccd0d4;
+    display: flex;
+    flex-direction: column;
+}
+
+.dotes-modal-header {
+    background: #f9f9f9;
+    color: #23282d;
+    padding: 16px 20px;
+    border-bottom: 1px solid #ddd;
+    border-radius: 4px 4px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    position: relative;
+    z-index: 5;
+}
+
+.dotes-modal-header h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #23282d;
+    line-height: 1.4;
+}
+
+.dotes-modal-close {
+    background: none;
+    border: none;
+    color: #666;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 4px;
+    min-width: 28px;
+    min-height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 2px;
+    transition: all 0.2s ease;
+}
+
+/* Para botões de fechar apenas com símbolo (×) */
+.dotes-modal-header .dotes-modal-close {
+    width: 28px;
+    height: 28px;
+}
+
+/* Para botões de fechar com texto (Cancelar) */
+.dotes-modal-footer .dotes-modal-close {
+    width: auto;
+    height: auto;
+    padding: 6px 12px;
+    min-width: auto;
+    min-height: auto;
+}
+
+.dotes-modal-close:hover {
+    background: #f0f0f1;
+    color: #0073aa;
+}
+
+.dotes-modal-close:focus {
+    box-shadow: 0 0 0 1px #5b9dd9, 0 0 2px 1px rgba(30, 140, 190, 0.8);
+    outline: none;
+}
+
+.dotes-modal-body {
+    padding: 20px;
+    background: #fff;
+    flex: 1;
+    overflow-y: auto;
+    max-height: calc(90vh - 140px);
+}
+
+.dotes-modal-footer {
+    background: #f9f9f9;
+    padding: 16px 20px;
+    border-top: 1px solid #ddd;
+    border-radius: 0 0 4px 4px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    align-items: center;
+    flex-shrink: 0;
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Botões - Padrão WordPress System */
+.dotes-modal-footer .button {
+    height: 32px;
+    line-height: 30px;
+    padding: 0 12px;
+    font-size: 13px;
+    border-radius: 3px;
+    text-decoration: none;
+    cursor: pointer;
+    border-width: 1px;
+    border-style: solid;
+    transition: all 0.1s ease-in-out;
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.dotes-modal-footer .button-primary {
+    background: #0073aa;
+    border-color: #0073aa;
+    color: #fff;
+    font-weight: 500;
+}
+
+.dotes-modal-footer .button-primary:hover {
+    background: #005a87;
+    border-color: #005a87;
+    color: #fff;
+}
+
+.dotes-modal-footer .button-primary:focus {
+    background: #005a87;
+    border-color: #005a87;
+    color: #fff;
+    box-shadow: 0 0 0 1px #5b9dd9, 0 0 2px 1px rgba(30, 140, 190, 0.8);
+    outline: none;
+}
+
+.dotes-modal-footer .button-primary:active {
+    background: #005a87;
+    border-color: #005a87;
+    transform: translateY(1px);
+}
+
+.dotes-modal-footer .button-secondary {
+    background: #f6f7f7;
+    border-color: #ddd;
+    color: #555;
+    font-weight: 400;
+}
+
+.dotes-modal-footer .button-secondary:hover {
+    background: #f0f0f1;
+    border-color: #999;
+    color: #23282d;
+}
+
+.dotes-modal-footer .button-secondary:focus {
+    background: #f0f0f1;
+    border-color: #999;
+    color: #23282d;
+    box-shadow: 0 0 0 1px #5b9dd9, 0 0 2px 1px rgba(30, 140, 190, 0.8);
+    outline: none;
+}
+
+.dotes-modal-footer .button:disabled,
+.dotes-modal-footer .button[disabled] {
+    color: #a0a5aa !important;
+    border-color: #ddd !important;
+    background: #f6f7f7 !important;
+    box-shadow: none !important;
+    cursor: default;
+    transform: none !important;
+}
+
+/* FAQ Question Items - Padrão WordPress */
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .faq-question-item {
+    background: #fff;
+    border: 1px solid #c3c4c7;
+    border-radius: 4px;
+    padding: 0;
+    margin-bottom: 16px;
+    position: relative;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .faq-question-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0;
+    padding: 12px 16px;
+    background: #f6f7f7;
+    border-bottom: 1px solid #c3c4c7;
+    border-radius: 4px 4px 0 0;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .faq-question-header h4 {
+    margin: 0;
+    color: #1d2327;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .faq-question-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .faq-question-fields .question-label,
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .faq-question-fields .answer-label {
+    font-weight: 600;
+    color: #1d2327;
+    margin-bottom: 6px;
+    display: block;
+    font-size: 13px;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .faq-question-input,
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .faq-answer-textarea {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #8c8f94;
+    border-radius: 4px;
+    font-size: 13px;
+    line-height: 1.4;
+    transition: border-color 0.1s ease-in-out;
+    box-shadow: 0 0 0 transparent;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .faq-question-input:focus,
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .faq-answer-textarea:focus {
+    border-color: #2271b1;
+    outline: none;
+    box-shadow: 0 0 0 1px #2271b1;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .faq-questions-actions {
+    margin-top: 20px;
+    padding: 16px;
+    background: #f6f7f7;
+    border-top: 1px solid #c3c4c7;
+    border-radius: 0 0 4px 4px;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) #add-question,
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) #global-add-question {
+    background: #f6f7f7;
+    border-color: #8c8f94;
+    color: #2c3338;
+    font-weight: 400;
+    height: 32px;
+    line-height: 30px;
+    padding: 0 12px;
+    font-size: 13px;
+    border-radius: 3px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.1s ease-in-out;
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08);
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) #add-question:hover,
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) #global-add-question:hover {
+    background: #f0f0f1;
+    border-color: #8c8f94;
+    color: #1d2327;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) #add-question:focus,
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) #global-add-question:focus {
+    background: #f0f0f1;
+    border-color: #8c8f94;
+    color: #1d2327;
+    box-shadow: 0 0 0 1px #2271b1, 0 0 2px 1px rgba(34, 113, 177, 0.8);
+    outline: none;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .remove-question {
+    background: #b32d2e;
+    color: #fff;
+    border: 1px solid #b32d2e;
+    padding: 4px 8px;
+    border-radius: 3px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.1s ease-in-out;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    line-height: 1;
+    height: auto;
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08);
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .remove-question:hover {
+    background: #8a2424;
+    border-color: #8a2424;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .remove-question:focus {
+    background: #8a2424;
+    border-color: #8a2424;
+    box-shadow: 0 0 0 1px #dc3232, 0 0 2px 1px rgba(220, 50, 50, 0.8);
+    outline: none;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .remove-question i {
+    font-size: 10px;
+}
+
+/* Checkbox estilizado (fancy_checkbox) */
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .fancy_checkbox td {
+    padding: 10px;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .fancy_checkbox th {
+    padding: 10px 10px 0 0;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .fancy_checkbox input[type="checkbox"] {
+    display: none;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .fancy_checkbox input[type="checkbox"] + label {
+    display: block;
+    position: relative;
+    width: 3em;
+    height: 1.6em;
+    margin: 10px 0;
+    border-radius: 1em;
+    background: #f0f0f1;
+    box-shadow: inset 0px 0px 5px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    -webkit-transition: background 0.1s ease-in-out;
+    transition: background 0.1s ease-in-out;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .fancy_checkbox input[type="checkbox"] + label:before {
+    content: "";
+    display: block;
+    width: 1.2em;
+    height: 1.2em;
+    border-radius: 1em;
+    background: #fff;
+    box-shadow: 2px 0px 5px rgba(0, 0, 0, 0.2);
+    position: absolute;
+    left: 0.2em;
+    top: 0.2em;
+    -webkit-transition: all 0.2s ease-in-out;
+    transition: all 0.2s ease-in-out;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .fancy_checkbox input[type="checkbox"]:checked + label {
+    background: #47cf73;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .fancy_checkbox input[type="checkbox"]:checked + label:before {
+    box-shadow: -2px 0px 5px rgba(0, 0, 0, 0.2);
+    left: 1.6em;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .fancy_checkbox input[type="checkbox"]:checked + label strong {
+    font-weight: bold;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .fancy_checkbox label strong {
+    position: absolute;
+    left: 115%;
+    white-space: nowrap;
+    font-weight: normal;
+    transition: .2s;
+    top: 2px;
+}
+
+/* Radio estilizado (fancy_radio) - Versão melhorada */
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .fancy_radio {
+    margin-bottom: 12px;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .fancy_radio input[type="radio"] {
+    display: none;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .fancy_radio input[type="radio"] + label {
+    display: inline-block;
+    position: relative;
+    padding: 12px 15px 12px 45px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #333;
+    background: #f9f9f9;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    width: 100%;
+    box-sizing: border-box;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    line-height: 1.4;
+    margin-bottom: 0;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .fancy_radio input[type="radio"] + label:hover {
+    background: #f0f6ff;
+    border-color: #2271b1;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(34, 113, 177, 0.1);
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .fancy_radio input[type="radio"] + label:before {
+    content: "";
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    border: 2px solid #ddd;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: inset 0px 0px 3px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .fancy_radio input[type="radio"]:checked + label {
+    background: #e7f3ff;
+    border-color: #2271b1;
+    color: #1d2327;
+    font-weight: 500;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .fancy_radio input[type="radio"]:checked + label:before {
+    border-color: #47cf73;
+    background: #47cf73;
+    box-shadow: 0 0 0 3px rgba(71, 207, 115, 0.2);
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .fancy_radio input[type="radio"]:checked + label:after {
+    content: "";
+    position: absolute;
+    left: 21px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 8px;
+    height: 8px;
+    background: #fff;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .fancy_radio input[type="radio"]:hover + label:before {
+    border-color: #47cf73;
+    transform: translateY(-50%) scale(1.1);
+}
+
+/* Variação compacta para espaços menores */
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .fancy_radio.compact input[type="radio"] + label {
+    padding: 8px 12px 8px 35px;
+    font-size: 13px;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .fancy_radio.compact input[type="radio"] + label:before {
+    width: 16px;
+    height: 16px;
+    left: 10px;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .fancy_radio.compact input[type="radio"]:checked + label:after {
+    width: 6px;
+    height: 6px;
+    left: 15px;
+}
+
+/* Modal grande para global FAQ */
+.dotes-modal-large .dotes-modal-content {
+    max-width: 90%;
+    width: 1000px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.dotes-modal-large .dotes-modal-body {
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+/* Status Indicators */
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .status-badge {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .status-badge.active {
+    background: #28a745;
+    color: #fff;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .status-badge.inactive {
+    background: #dc3545;
+    color: #fff;
+}
+
+/* FAQ Management Interface - WordPress System */
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .faq-management-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 16px;
+    background: #f6f7f7;
+    border: 1px solid #c3c4c7;
+    border-radius: 4px;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .faq-actions {
+    display: flex;
+    gap: 10px;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .faq-filters {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .faq-filters input,
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .faq-filters select {
+    margin: 0;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .category-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 12px;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+/* Notice styling */
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .notice {
+    margin: 15px 0;
+    padding: 10px 15px;
+    border-left: 4px solid;
+    border-radius: 4px;
+    background: #fff;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .notice-success {
+    border-left-color: #47cf73;
+    background: #e8f5e8;
+    color: #155724;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .notice-error {
+    border-left-color: #dc3545;
+    background: #f8d7da;
+    color: #721c24;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .notice.is-dismissible {
+    position: relative;
+    padding-right: 38px;
+}
+
+/* Settings form styling */
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .settings-actions {
+    margin-top: 20px;
+    padding: 15px;
+    background: #f1f1f1;
+    border-radius: 4px;
+    display: flex;
+    gap: 10px;
+    border-top: 1px solid #ddd;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .settings-actions .button {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .form-table th i {
+    margin-right: 5px;
+    color: #666;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .cache-duration-row {
+    transition: all 0.3s ease;
+}
+
+/* Tab content styling */
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .tab-content h2 {
+    margin-top: 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #ddd;
+    color: #333;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .tab-content h2 i {
+    margin-right: 8px;
+    color: #075e54;
+}
+
+/* FAQ list table styling */
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) #faq-list-container .wp-list-table {
+    margin-top: 0;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) #faq-list-container .no-items {
+    text-align: center;
+    padding: 40px 20px;
+    color: #666;
+    font-style: italic;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) #faq-list-container .no-items a {
+    color: #075e54;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) #faq-list-container .no-items a:hover {
+    text-decoration: underline;
+}
+
+/* Button styling improvements - WordPress System */
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .button.button-primary {
+    background: #0073aa;
+    border-color: #0073aa;
+    text-shadow: none;
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08);
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .button.button-primary:hover,
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .button.button-primary:focus {
+    background: #005a87;
+    border-color: #005a87;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .button.button-primary:focus {
+    box-shadow: 0 0 0 1px #5b9dd9, 0 0 2px 1px rgba(30, 140, 190, 0.8);
+    outline: none;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .button i {
+    margin-right: 5px;
+}
+
+/* Loading states */
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .fa-spinner {
+    animation: dotes-faq-spin 1s linear infinite;
+}
+
+@keyframes dotes-faq-spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Section Headers */
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .section-header h3,
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .section-header h4 {
+    margin: 0;
+    padding: 10px 0;
+    color: #075e54;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .section-description {
+    color: #666;
+    font-style: italic;
+    margin-bottom: 10px;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .info-box {
+    background: #f9f9f9;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    padding: 15px;
+    margin-top: 10px;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .info-box h4 {
+    margin: 0 0 10px 0;
+    color: #075e54;
+    font-size: 14px;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .info-box ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .info-box li {
+    color: #555;
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+/* Color picker improvements */
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .wp-picker-container {
+    margin-top: 5px;
+}
+
+/* Section header styling */
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .form-table .section-header {
+    background: #fff !important;;
+    border-left: 4px solid #FFF;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .form-table .section-header th {
+    padding: 15px 20px;
+    background: transparent;
+}
+
+/* Tab content styling */
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .tab-content h2 {
+    margin-top: 0;
+    padding: 20px 0;
+    border-bottom: 1px solid #ddd;
+    color: #333;
+}
+
+/* First h2 in each tab gets extra top padding */
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .tab-content h2:first-of-type {
+    padding-top: 30px;
+}
+
+/* Form Validation Styles */
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .form-field-error {
+    border-color: #dc3232 !important;
+    box-shadow: 0 0 0 1px #dc3232 !important;
+    background-color: #ffebee !important;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .field-error {
+    color: #dc3232;
+    font-size: 12px;
+    margin-top: 5px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .field-error i {
+    font-size: 14px;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .validation-summary {
+    background: #ffebee;
+    border: 1px solid #dc3232;
+    border-radius: 4px;
+    padding: 12px;
+    margin: 15px 0;
+    color: #721c24;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .validation-summary p {
+    margin: 0;
+    font-weight: 600;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .validation-summary i {
+    margin-right: 8px;
+    color: #dc3232;
+}
+
+/* Success validation styles */
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .form-field-valid {
+    border-color: #47cf73 !important;
+    box-shadow: 0 0 0 1px #47cf73 !important;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .field-success {
+    color: #155724;
+    font-size: 12px;
+    margin-top: 5px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .field-success i {
+    color: #47cf73;
+    font-size: 14px;
+}
+
+/* Character counter styles */
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .char-counter {
+    font-size: 11px;
+    margin-top: 3px;
+    font-style: italic;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .char-counter-valid {
+    color: #47cf73;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .char-counter-invalid {
+    color: #dc3232;
+}
+
+/* Form field focus states */
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .faq-question-input:focus,
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .faq-answer-textarea:focus {
+    border-color: #075e54;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(7, 94, 84, 0.1);
+}
+
+/* Enhanced modal form styling */
+#faq-editor-modal .form-table th {
+    vertical-align: top;
+    padding-top: 15px;
+}
+
+#faq-editor-modal .form-table td {
+    position: relative;
+}
+
+/* Improved button states */
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .save-faq:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .save-faq .fa-spinner {
+    animation: dotes-faq-spin 1s linear infinite;
+}
+
+@keyframes dotes-faq-spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .dotes-modal-content {
+        width: 95%;
+        margin: 10px;
+    }
+    
+    :where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .tab-content .form-table th {
+        width: 150px;
+        padding: 15px 8px;
+    }
+    
+    :where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .tab-content .form-table td {
+        padding: 12px 8px;
+    }
+    
+    :where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .faq-question-item {
+        padding: 12px;
+    }
+    
+    :where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .faq-management-header {
+        flex-direction: column;
+        gap: 15px;
+        align-items: stretch;
+    }
+    
+    :where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .faq-filters {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    :where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .faq-filters input,
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .faq-filters select {
+        width: 100%;
+    }
+}
+
+/* Modal Notices - Avisos dentro da modal */
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .modal-notice {
+    margin: 0 0 20px 0;
+    padding: 0;
+    border: none;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    animation: dotes-faq-slideDown 0.3s ease-out;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .modal-notice-content {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    border-radius: 4px;
+    border-left: 4px solid #ddd;
+    background: #f9f9f9;
+    font-size: 14px;
+    line-height: 1.4;
+    position: relative;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .modal-notice-success .modal-notice-content {
+    border-left-color: #46b450;
+    background: #f7fff7;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .modal-notice-error .modal-notice-content {
+    border-left-color: #dc3232;
+    background: #fff7f7;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .modal-notice-warning .modal-notice-content {
+    border-left-color: #ffb900;
+    background: #fffcf5;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .modal-notice-info .modal-notice-content {
+    border-left-color: #0073aa;
+    background: #f7f9fc;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .modal-notice-content i {
+    font-size: 16px;
+    margin-right: 12px;
+    flex-shrink: 0;
+    line-height: 1;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .modal-notice-success i {
+    color: #46b450;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .modal-notice-error i {
+    color: #dc3232;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .modal-notice-warning i {
+    color: #ffb900;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .modal-notice-info i {
+    color: #0073aa;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .modal-notice-message {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 500;
+    color: #333;
+    margin: 0;
+    line-height: 1.4;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .modal-notice-close {
+    background: none;
+    border: none;
+    font-size: 18px;
+    font-weight: bold;
+    color: #666;
+    cursor: pointer;
+    padding: 0;
+    margin-left: 12px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .modal-notice-close:hover {
+    background: rgba(0,0,0,0.1);
+    color: #333;
+}
+
+@keyframes dotes-faq-slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* DataTables Customization */
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) #faq-datatable {
+    border-collapse: collapse !important;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) #faq-datatable thead th {
+    background-color: #f8f9fa;
+    border-bottom: 2px solid #dee2e6;
+    font-weight: 600;
+    color: #495057;
+    padding: 12px 8px;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) #faq-datatable tbody td {
+    padding: 12px 8px;
+    vertical-align: middle;
+    border-top: 1px solid #dee2e6;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) #faq-datatable tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+/* Bootstrap button styling for DataTables */
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .btn-group {
+    display: flex;
+    gap: 2px;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .btn {
+    padding: 4px 8px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: all 0.2s ease;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .btn-sm {
+    padding: 2px 6px;
+    font-size: 11px;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .btn-primary {
+    background-color: #007bff;
+    color: white;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .btn-primary:hover {
+    background-color: #0056b3;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .btn-success {
+    background-color: #28a745;
+    color: white;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .btn-success:hover {
+    background-color: #1e7e34;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .btn-warning {
+    background-color: #ffc107;
+    color: #212529;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .btn-warning:hover {
+    background-color: #e0a800;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .btn-danger {
+    background-color: #dc3545;
+    color: white;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .btn-danger:hover {
+    background-color: #c82333;
+}
+
+/* Badge styling */
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .badge {
+    display: inline-block;
+    padding: 4px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: baseline;
+    border-radius: 4px;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .badge-success {
+    background-color: #28a745;
+    color: white;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .badge-secondary {
+    background-color: #6c757d;
+    color: white;
+}
+
+/* DataTables wrapper improvements - WordPress Style */
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .dt-container {
+    margin-top: 20px;
+    margin-bottom: 80px; /* Espaço para o wpfooter */
+    position: relative;
+    z-index: 1;
+}
+
+/* Fix para wpfooter não sobrepor a DataTable */
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) #wpfooter {
+    position: relative !important;
+    z-index: auto !important;
+}
+
+/* Garantir que a página tenha padding suficiente */
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .wrap {
+    padding-bottom: 40px;
+}
+
+/* Layout flex para primeiro e último row - controles e paginação */
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .dt-container .row:first-child,
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .dt-container .row:last-child {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 0 16px 0;
+    gap: 16px;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .dt-container .row:first-child .col-sm-12.col-md-6,
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .dt-container .row:last-child .col-sm-12.col-md-6 {
+    flex: 0 0 50%;
+    margin: 0;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .dt-container .row:first-child .col-sm-12.col-md-6:first-child,
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .dt-container .row:last-child .col-sm-12.col-md-6:first-child {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .dt-container .row:first-child .col-sm-12.col-md-6:last-child,
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .dt-container .row:last-child .col-sm-12.col-md-6:last-child {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .dt-container .dt-length {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .dt-container .dt-length label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 13px;
+    color: #1d2327;
+    font-weight: 500;
+}
+
+/* Categories Grid */
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .category-item {
+    background: #fff;
+    border: 1px solid #c3c4c7;
+    border-radius: 4px;
+    padding: 20px;
+    transition: all 0.2s ease;
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .category-item:hover {
+    border-color: #3c434a;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .category-icon {
+    font-size: 24px;
+    color: #666;
+    min-width: 40px;
+    text-align: center;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .category-info {
+    flex: 1;
+    min-width: 0;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .category-info h3 {
+    margin: 0 0 8px 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #1d2327;
+    word-wrap: break-word;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .category-slug {
+    margin: 0 0 8px 0;
+    font-size: 13px;
+    color: #646970;
+    font-family: 'Courier New', monospace;
+    background: #f6f7f7;
+    padding: 2px 6px;
+    border-radius: 3px;
+    display: inline-block;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .category-description {
+    margin: 0;
+    font-size: 13px;
+    color: #50575e;
+    line-height: 1.4;
+    word-wrap: break-word;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .category-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 60px;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .category-actions .button-small {
+    padding: 4px 8px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .no-categories {
+    text-align: center;
+    padding: 40px 20px;
+    color: #646970;
+    font-size: 14px;
+    background: #f9f9f9;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    margin: 20px 0;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .no-categories a {
+    color: #2271b1;
+    text-decoration: none;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .no-categories a:hover {
+    text-decoration: underline;
+}
+
+/* Category Modal Specific Styles */
+#category-editor-modal .dotes-modal-content {
+    max-width: 500px;
+}
+
+#category-editor-modal .form-table th {
+    width: 120px;
+    padding: 15px 10px 15px 0;
+    vertical-align: middle;
+}
+
+#category-editor-modal .form-table td {
+    padding: 15px 10px;
+}
+
+#category-editor-modal .form-table input[type="text"],
+#category-editor-modal .form-table textarea {
+    width: 100%;
+    max-width: 350px;
+}
+
+#category-editor-modal .form-table input[type="color"] {
+    width: 60px;
+    height: 30px;
+    border: 1px solid #8c8f94;
+    border-radius: 3px;
+    vertical-align: middle;
+}
+
+#category-editor-modal .form-table .description {
+    font-size: 12px;
+    color: #646970;
+    margin-top: 5px;
+    font-style: italic;
+}
+
+#category-editor-modal .color-preview {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 1px solid #8c8f94;
+    border-radius: 3px;
+    margin-left: 8px;
+    vertical-align: middle;
+}
+
+/* Category Tab Header */
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) #tab-categorias .tab-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) #tab-categorias .tab-header h2 {
+    margin: 0;
+    font-size: 18px;
+    color: #1d2327;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) #add-category-btn {
+    background: #2271b1;
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    transition: background 0.2s ease;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) #add-category-btn:hover {
+    background: #135e96;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    :where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .categories-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    :where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .category-item {
+        flex-direction: column;
+        gap: 12px;
+    }
+    
+    :where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .category-actions {
+        flex-direction: row;
+        justify-content: flex-start;
+    }
+    
+    :where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) #tab-categorias .tab-header {
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-start;
+    }
+}
+
+/* Loading and Error States */
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .loading-categories,
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .error-categories {
+    text-align: center;
+    padding: 40px 20px;
+    font-size: 14px;
+    background: #f9f9f9;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    margin: 20px 0;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .loading-categories {
+    color: #646970;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .error-categories {
+    color: #d63638;
+    background: #fef7f7;
+    border-color: #d63638;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .loading-categories:before {
+    content: "⏳ ";
+    margin-right: 8px;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .error-categories:before {
+    content: "❌ ";
+    margin-right: 8px;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .dt-container .dt-length select {
+    padding: 4px 8px;
+    border: 1px solid #8c8f94;
+    border-radius: 4px;
+    background-color: #fff;
+    font-size: 13px;
+    min-width: 60px;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .dt-container .dt-search {
+    margin: 0;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .dt-container .dt-search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 13px;
+    color: #1d2327;
+    font-weight: 500;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .dt-container .dt-search input {
+    padding: 6px 12px;
+    border: 1px solid #8c8f94;
+    border-radius: 4px;
+    width: 200px;
+    font-size: 13px;
+    transition: border-color 0.1s ease-in-out;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .dt-container .dt-search input:focus {
+    border-color: #2271b1;
+    outline: none;
+    box-shadow: 0 0 0 1px #2271b1;
+}
+
+/* Info and Pagination row */
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .dt-container .row:last-child {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #c3c4c7;
+}
+
+/* Info styling */
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .dt-container .dt-info {
+    font-size: 13px;
+    color: #646970;
+    margin: 0;
+    padding: 8px 0;
+}
+
+/* Pagination styling */
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .dt-container .dt-paging {
+    margin: 0;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .dt-container .dt-paging .page-link {
+    padding: 6px 12px;
+    margin: 0 2px;
+    border: 1px solid #c3c4c7;
+    border-radius: 3px;
+    background: #f6f7f7;
+    color: #2c3338;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.4;
+    transition: all 0.1s ease-in-out;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    height: 32px;
+    box-sizing: border-box;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .dt-container .dt-paging .page-link:hover {
+    background: #f0f0f1;
+    border-color: #8c8f94;
+    color: #1d2327;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .dt-container .dt-paging .page-item.active .page-link {
+    background: #0073aa;
+    border-color: #0073aa;
+    color: #fff;
+    font-weight: 500;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .dt-container .dt-paging .page-item.active .page-link:hover {
+    background: #005a87;
+    border-color: #005a87;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .dt-container .dt-paging .page-item.disabled .page-link {
+    color: #a7aaad;
+    cursor: not-allowed;
+    background: #f6f7f7;
+    border-color: #dcdcde;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .dt-container .dt-paging .page-item.disabled .page-link:hover {
+    background: #f6f7f7;
+    color: #a7aaad;
+    border-color: #dcdcde;
+}
+
+/* Special styling for Previous/Next buttons */
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .dt-container .dt-paging .page-link.previous,
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .dt-container .dt-paging .page-link.next {
+    font-weight: 500;
+    padding: 6px 16px;
+}
+
+/* Custom pagination info styling */
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) #faq-datatable_info {
+    background: #f6f7f7;
+    padding: 8px 12px;
+    border-radius: 4px;
+    border: 1px solid #c3c4c7;
+    font-size: 13px;
+    color: #1d2327;
+    font-weight: 500;
+}
+
+/* Custom pagination container */
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .dt-paging .pagination {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .dt-paging .page-link {
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08);
+}
+
+/* Processing indicator */
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .dt-processing {
+    background-color: rgba(255, 255, 255, 0.95);
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 20px;
+    text-align: center;
+    font-size: 14px;
+    color: #666;
+}
+
+/* Responsive improvements */
+@media (max-width: 768px) {
+    /* Modal adjustments */
+    .dotes-modal-content {
+        width: 95%;
+        margin: 10px;
+        max-height: 95vh;
+    }
+    
+    /* DataTable responsive adjustments */
+    :where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .dt-container .row:first-child,
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .dt-container .row:last-child {
+        flex-direction: column !important;
+        gap: 12px;
+    }
+    
+    :where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .dt-container .row:first-child .col-sm-12.col-md-6,
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .dt-container .row:last-child .col-sm-12.col-md-6 {
+        flex: 1 1 100% !important;
+    }
+    
+    :where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .dt-container .row:first-child .col-sm-12.col-md-6:first-child,
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .dt-container .row:first-child .col-sm-12.col-md-6:last-child,
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .dt-container .row:last-child .col-sm-12.col-md-6:first-child,
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .dt-container .row:last-child .col-sm-12.col-md-6:last-child {
+        justify-content: center;
+    }
+    
+    :where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .dt-container .dt-length {
+        justify-content: center;
+    }
+    
+    :where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .dt-container .dt-search {
+        text-align: center;
+    }
+    
+    :where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .dt-container .dt-search input {
+        width: 100%;
+        max-width: 280px;
+    }
+    
+    /* Pagination adjustments */
+    :where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .dt-paging .pagination {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 2px;
+    }
+    
+    :where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .dt-container .dt-paging .page-link {
+        padding: 4px 8px;
+        font-size: 12px;
+        min-width: 28px;
+        height: 28px;
+    }
+    
+    :where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .dt-container .dt-paging .page-link.previous,
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .dt-container .dt-paging .page-link.next {
+        padding: 4px 12px;
+    }
+    
+    /* Info styling mobile */
+    :where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) #faq-datatable_info {
+        text-align: center;
+        font-size: 12px;
+    }
+    
+    :where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .btn-group {
+        flex-direction: column;
+        gap: 1px;
+    }
+    
+    :where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .btn-sm {
+        padding: 6px 8px;
+        font-size: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    :where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .dt-container .dt-search input {
+        max-width: 100%;
+    }
+    
+    :where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .dt-container .dt-paging .page-link {
+        padding: 3px 6px;
+        font-size: 11px;
+        min-width: 24px;
+        height: 24px;
+        margin: 0 1px;
+    }
+}
+
+/* ================================
+   DOTES TABS NAVIGATION - WordPress Style
+   ================================ */
+
+/* Base tab navigation styles */
+.dotes-tabs-nav,
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .dotes-subtabs-nav,
+.dotes-tabs-nav ul,
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .dotes-subtabs-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+
+}
+
+.dotes-tabs-nav li,
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .dotes-subtabs-nav li,
+.dotes-tabs-nav ul li,
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .dotes-subtabs-nav ul li {
+    margin: 0;
+}
+
+.dotes-tabs-nav a,
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .dotes-subtabs-nav a {
+    letter-spacing: .4px;
+    display: block;
+    box-shadow: none;
+    z-index: 1!important;
+    text-transform: uppercase;
+    transition: .2s;
+    font-weight: bold;
+    padding: 10px 20px;
+    top: 1px;
+    position: relative;
+    box-shadow: 0px 1px 5px #00000010 inset;
+    text-decoration: none;
+    color: #888;
+    border: 1px solid #ddd;
+    margin: 0 5px;
+    border-bottom: none;
+    border-radius: 3px 3px 0 0;
+    background: #f1f1f1;
+}
+
+.dotes-tabs-nav a:hover,
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .dotes-subtabs-nav a:hover {
+    background: #FFF;
+    box-shadow: 0px 1px 5px #00000020 inset;
+    color: #60676b;
+    border: 1px solid #88888890;
+    border-bottom: none;
+}
+
+.dotes-tabs-nav a.active,
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .dotes-subtabs-nav a.active {
+    background: #fff;
+    border-color: #ccc;
+    border-bottom-color: #fff;
+    border-bottom: none;
+    color: #23282d;
+    box-shadow: none;
+    padding: 13px 22px;
+    top: -5px;
+    margin-bottom: -8px;
+}
+
+.dotes-tabs-nav a i,
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .dotes-subtabs-nav a i {
+    margin-right: 8px;
+}
+
+/* Conteúdo das abas */
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .tab-content {
+    box-shadow: 0 0 10px #eeeeee;
+    display: none;
+    padding: 10px 20px 20px 20px;
+    border: 1px solid #fff;
+    border-radius: 0 3px 3px 3px;
+    background: #fff;
+    -webkit-border-radius: 5px;
+    -webkit-border-top-left-radius: 0;
+    -moz-border-radius: 5px;
+    -moz-border-radius-topleft: 0;
+    border-radius: 5px;
+    border-top-left-radius: 0;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .tab-content.active {
+    display: block;
+}
+
+/* ================================
+   RADIO BUTTONS WITH FANCY_CHECKBOX STYLING - POSITION MODE
+   ================================ */
+
+/* Radio buttons with fancy_checkbox styling for position selection */
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .position-mode-table .fancy_checkbox input[type="radio"] {
+    display: none;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .position-mode-table .fancy_checkbox input[type="radio"] + label {
+    display: block;
+    position: relative;
+    width: 3em;
+    height: 1.6em;
+    margin: 10px 0;
+    border-radius: 1em;
+    background: #f0f0f1;
+    box-shadow: inset 0px 0px 5px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    -webkit-transition: background 0.1s ease-in-out;
+    transition: background 0.1s ease-in-out;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .position-mode-table .fancy_checkbox input[type="radio"] + label:before {
+    content: "";
+    display: block;
+    width: 1.2em;
+    height: 1.2em;
+    border-radius: 1em;
+    background: #fff;
+    box-shadow: 2px 0px 5px rgba(0, 0, 0, 0.2);
+    position: absolute;
+    left: 0.2em;
+    top: 0.2em;
+    -webkit-transition: all 0.2s ease-in-out;
+    transition: all 0.2s ease-in-out;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .position-mode-table .fancy_checkbox input[type="radio"]:checked + label {
+    background: #47cf73;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .position-mode-table .fancy_checkbox input[type="radio"]:checked + label:before {
+    box-shadow: -2px 0px 5px rgba(0, 0, 0, 0.2);
+    left: 1.6em;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .position-mode-table .fancy_checkbox input[type="radio"]:checked + label strong {
+    font-weight: bold;
+    color: #000;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .position-mode-table .fancy_checkbox label strong {
+    position: absolute;
+    left: 115%;
+    white-space: nowrap;
+    font-weight: normal;
+    transition: .2s;
+    top: 2px;
+    color: #666;
+}
+
+/* Table styling for position mode */
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .position-mode-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 10px;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .position-mode-table .fancy_checkbox {
+    border: none;
+    background: transparent;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .position-mode-table .fancy_checkbox td {
+    padding: 8px 0;
+    border: none;
+    background: transparent;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .position-mode-table .fancy_checkbox:hover {
+    background: transparent;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .position-mode-table .fancy_checkbox:hover td {
+    background: transparent;
+    border: none;
+}
+
+/* Taxonomy FAQ Interface Styles */
+.dotes-faq-taxonomy-container .fancy_checkbox,
+.dotes-faq-metabox .fancy_checkbox {
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.dotes-faq-taxonomy-container .fancy_checkbox:hover,
+.dotes-faq-metabox .fancy_checkbox:hover {
+    transform: translateX(3px);
+    background-color: #f0f8ff !important;
+}
+
+/* Fancy checkbox styles for taxonomy/post contexts (div-based, not table-based) */
+.dotes-faq-taxonomy-container .fancy_checkbox input[type="checkbox"],
+.dotes-faq-metabox .fancy_checkbox input[type="checkbox"] {
+    display: none !important;
+}
+
+
+.dotes-faq-taxonomy-container .fancy_checkbox input[type="checkbox"] + label:before,
+.dotes-faq-metabox .fancy_checkbox input[type="checkbox"] + label:before {
+    content: "" !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 3em !important;
+    height: 1.6em !important;
+    background: #ccc !important;
+    border-radius: 1em !important;
+    transition: .2s !important;
+    box-shadow: inset 0px 0px 5px rgba(0, 0, 0, 0.2) !important;
+}
+
+.dotes-faq-taxonomy-container .fancy_checkbox input[type="checkbox"] + label:after,
+.dotes-faq-metabox .fancy_checkbox input[type="checkbox"] + label:after {
+    content: "" !important;
+    position: absolute !important;
+    left: 0.2em !important;
+    top: 0.2em !important;
+    width: 1.2em !important;
+    height: 1.2em !important;
+    background: #fff !important;
+    border-radius: 1em !important;
+    transition: .2s !important;
+    box-shadow: 2px 0px 5px rgba(0, 0, 0, 0.2) !important;
+}
+
+.dotes-faq-taxonomy-container .fancy_checkbox input[type="checkbox"]:checked + label:before,
+.dotes-faq-metabox .fancy_checkbox input[type="checkbox"]:checked + label:before {
+    background: #47cf73 !important;
+}
+
+.dotes-faq-taxonomy-container .fancy_checkbox input[type="checkbox"]:checked + label:after,
+.dotes-faq-metabox .fancy_checkbox input[type="checkbox"]:checked + label:after {
+    left: 1.6em !important;
+    box-shadow: -2px 0px 5px rgba(0, 0, 0, 0.2) !important;
+}
+
+.dotes-faq-taxonomy-container .fancy_checkbox input[type="checkbox"]:checked + label strong,
+.dotes-faq-metabox .fancy_checkbox input[type="checkbox"]:checked + label strong {
+    font-weight: bold;
+    color: #2c5e00;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) .highlight-update {
+    animation: dotes-faq-highlightPulse 0.6s ease-in-out;
+}
+
+/* Extra specificity for WordPress admin - ensure fancy checkboxes work in taxonomy pages */
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) body.wp-admin .dotes-faq-taxonomy-container .fancy_checkbox input[type="checkbox"] {
+    display: none !important;
+    opacity: 0 !important;
+    width: 0 !important;
+    height: 0 !important;
+}
+
+/* Ensure text doesn't overlap toggle switch - more specific selectors */
+.dotes-faq-taxonomy-container .fancy_checkbox label div[style*="flex: 1"],
+.dotes-faq-metabox .fancy_checkbox label div[style*="flex: 1"] {
+    padding-left: 4.5em !important;
+    position: relative !important;
+}
+
+/* Position the toggle switch correctly for taxonomy/metabox contexts */
+.dotes-faq-taxonomy-container .fancy_checkbox label,
+.dotes-faq-metabox .fancy_checkbox label {
+    position: relative !important;
+}
+
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) body.wp-admin .dotes-faq-taxonomy-container .fancy_checkbox input[type="checkbox"] + label:before {
+    content: "" !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 3em !important;
+    height: 1.6em !important;
+    background: #ccc !important;
+    border-radius: 1em !important;
+    transition: all 0.2s ease !important;
+    box-shadow: inset 0px 0px 5px rgba(0, 0, 0, 0.2) !important;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) body.wp-admin .dotes-faq-taxonomy-container .fancy_checkbox input[type="checkbox"] + label:after {
+    content: "" !important;
+    position: absolute !important;
+    left: 0.2em !important;
+    top: 0.2em !important;
+    width: 1.2em !important;
+    height: 1.2em !important;
+    background: #fff !important;
+    border-radius: 1em !important;
+    transition: all 0.2s ease !important;
+    box-shadow: 2px 0px 5px rgba(0, 0, 0, 0.2) !important;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) body.wp-admin .dotes-faq-taxonomy-container .fancy_checkbox input[type="checkbox"]:checked + label:before {
+    background: #47cf73 !important;
+}
+
+:where(.dotes-faq-tabs, .dotes-modal, .dotes-faq-metabox) body.wp-admin .dotes-faq-taxonomy-container .fancy_checkbox input[type="checkbox"]:checked + label:after {
+    left: 1.6em !important;
+    box-shadow: -2px 0px 5px rgba(0, 0, 0, 0.2) !important;
+}
+
+@keyframes dotes-faq-highlightPulse {
+    0% { background-color: #e7f3ff; }
+    50% { background-color: #0073aa; color: white; }
+    100% { background-color: #e7f3ff; }
+}
+
+.dotes-faq-taxonomy-container .button-primary:hover {
+    background-color: #005a87;
+    border-color: #005a87;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.dotes-faq-taxonomy-container .dashicons {
+    transition: all 0.2s ease;
+}
+
+.dotes-faq-taxonomy-container:hover .dashicons-admin-settings {
+    transform: rotate(45deg);
+}
